@@ -374,4 +374,4 @@ private fun nameOptions(): List<NameOption> {
     return known.distinct().map { NameOption.Named(it) } + NameOption.Other + NameOption.LeaveOut
 }
 
-private const val SOURCE = "https://github.com/Omega-Destroyer/PairFree"
+private const val SOURCE = "https://github.com/H-Ossama/PeatsC30"

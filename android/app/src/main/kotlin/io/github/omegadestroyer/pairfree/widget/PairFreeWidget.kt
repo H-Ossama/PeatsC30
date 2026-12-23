@@ -118,6 +118,7 @@ class PairFreeWidget : AppWidgetProvider() {
         private val REFRESH_STEPS_MS = listOf(2_000L, 5_000L, 9_000L, 15_000L, 25_000L)
 
         fun refreshAll(context: Context) {
+            C30Widgets.refresh(context)
             val ids = AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, PairFreeWidget::class.java))
             if (ids.isNotEmpty()) refresh(context, ids)
         }

@@ -491,7 +491,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
 
     private companion object {
         const val KEY_LAST = WidgetTargets.LAST
-        const val ISSUES = "https://github.com/Omega-Destroyer/PairFree/issues"
+        const val ISSUES = "https://github.com/H-Ossama/PeatsC30/issues"
 
         /** GitHub refuses links much longer than this; a longer report is pasted instead. */
         const val MAX_LINK = 8000

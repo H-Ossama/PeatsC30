@@ -99,16 +99,15 @@
 
         <!-- The home screen widget (docs/DESIGN.md, Widget): its provider, the setup screen Android opens when it is added, and the
              service that applies a tap while PairFree is closed. -->
-        <receiver
-            android:name=".widget.PairFreeWidget"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_info" />
+        <receiver android:name=".widget.C30BatteryWidget" android:label="Peats C30 · Battery" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/c30_widget_compact" />
         </receiver>
+        <receiver android:name=".widget.C30SoundWidget" android:label="Peats C30 · Sound" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/c30_widget_controls" />
+        </receiver>
+        <receiver android:name=".widget.C30WidgetAction" android:exported="false" />
 
         <activity
             android:name=".widget.WidgetConfigActivity"

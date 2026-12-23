@@ -769,7 +769,7 @@ class DesktopApp(
         val now = kotlin.time.Clock.System.now().toString()
         val date = now.take(16).replace('T', ' ') + " UTC"
         val d = (connection.status.value as? LinkStatus.Connected)?.device
-        val info = ReportInfo(d, APP_VERSION, date, "https://github.com/Omega-Destroyer/PairFree/issues", connection.platform)
+        val info = ReportInfo(d, APP_VERSION, date, "https://github.com/H-Ossama/PeatsC30/issues", connection.platform)
         return connection.driver?.report(info) ?: SoundpeatsDriver.plainReport(info, connection.lastReplies, connection.state.value)
     }
 

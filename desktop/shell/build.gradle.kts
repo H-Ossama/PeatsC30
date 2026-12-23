@@ -13,7 +13,7 @@ apply(from = "art.gradle.kts")
 // A fork's builds check the fork's releases, not upstream's. GitHub Actions sets GITHUB_REPOSITORY; PAIRFREE_UPDATE_REPOSITORY overrides it.
 val updateRepository = providers.environmentVariable("PAIRFREE_UPDATE_REPOSITORY")
     .orElse(providers.environmentVariable("GITHUB_REPOSITORY"))
-    .orElse("Omega-Destroyer/PairFree")
+    .orElse("H-Ossama/PeatsC30")
 val generateUpdateRepository = tasks.register("generateUpdateRepository") {
     val repository = updateRepository
     val output = layout.buildDirectory.dir("generated/update-repository")
