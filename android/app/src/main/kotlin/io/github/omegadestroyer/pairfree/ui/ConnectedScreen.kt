@@ -337,16 +337,12 @@ private data class Battery(@StringRes val label: Int, val reading: BatteryLevel?
 @Composable
 private fun BatteryItem(battery: Battery, modifier: Modifier = Modifier) = Reading {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (battery.drawing != null) {
-            Image(
-                deviceArtPainter(battery.drawing),
-                contentDescription = null,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
-                    .graphicsLayer(scaleX = if (battery.mirrored) -1f else 1f),
-            )
+        val image = when (battery.label) {
+            R.string.left -> C30MediaAssets.Image.LEFT
+            R.string.right -> C30MediaAssets.Image.RIGHT
+            else -> C30MediaAssets.Image.CASE_OPEN
         }
+        C30MediaAssets.Placeholder(image, Modifier.fillMaxWidth().height(52.dp))
         Label(stringResource(battery.label))
         val reading = battery.reading
         val level = reading?.level

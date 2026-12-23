@@ -80,7 +80,6 @@ internal fun ControlsScreen(
     val hasKeys = state.supports(Command.CUSTOM_KEYS)
     val hasTouchSwitch = state.supports(Command.TOUCH_DISABLED)
     val inverted = (model ?: modelOf(device, state))?.touchInverted == true
-    val art = remember(state.firmware?.code, device.name) { deviceArt(state.firmware?.code, device.name) }
 
     TabContent {
         Text(stringResource(R.string.tab_controls), style = Look.type.title)
@@ -89,7 +88,7 @@ internal fun ControlsScreen(
         }
         if (hasKeys) {
             Physical {
-                PairDrawing(art.bud, side)
+                PairDrawing(side)
                 Physical { Segmented(Side.entries, side, { sideName(it) }, { side = it }) }
             }
             val gestures = remember(side, keys) {
@@ -158,7 +157,6 @@ private fun SoundcoreControls(device: Paired, state: EarbudState, touch: Soundco
     var editing by remember { mutableStateOf<Pair<SoundcoreButtonGroup, TouchButton>?>(null) }
     var confirmReset by remember { mutableStateOf(false) }
     val twoSides = touch?.groups.orEmpty().any { (_, buttons) -> buttons.any { it.side == TouchSide.RIGHT } }
-    val art = remember(state.firmware?.code, device.name) { deviceArt(state.firmware?.code, device.name) }
 
     TabContent {
         Text(stringResource(R.string.tab_controls), style = Look.type.title)
@@ -168,7 +166,7 @@ private fun SoundcoreControls(device: Paired, state: EarbudState, touch: Soundco
             Text(stringResource(R.string.no_controls), color = Look.colors.secondaryText)
         } else {
             if (twoSides) {
-                PairDrawing(art.bud, side)
+                PairDrawing(side)
                 Segmented(Side.entries, side, { sideName(it) }, { side = it })
             }
             val wanted = if (side == Side.LEFT) TouchSide.LEFT else TouchSide.RIGHT
@@ -295,7 +293,7 @@ private fun FixedRow(title: String, value: String) {
 
 /** Both earbuds, the chosen one in full and underlined, the other faded. */
 @Composable
-private fun PairDrawing(bud: Int, side: Side) {
+private fun PairDrawing(side: Side) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally)) {
         for (s in Side.entries) {
             val on = s == side
@@ -304,10 +302,9 @@ private fun PairDrawing(bud: Int, side: Side) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Image(
-                    deviceArtPainter(bud),
-                    contentDescription = null,
-                    modifier = Modifier
+                C30MediaAssets.Placeholder(
+                    if (s == Side.LEFT) C30MediaAssets.Image.LEFT else C30MediaAssets.Image.RIGHT,
+                    Modifier
                         .fillMaxWidth()
                         .height(88.dp)
                         .graphicsLayer(scaleX = if (s == Side.RIGHT) -1f else 1f, alpha = if (on) 1f else 0.35f),

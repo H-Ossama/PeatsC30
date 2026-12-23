@@ -3294,7 +3294,7 @@ abstract class GenerateBrandTables : DefaultTask() {
     @TaskAction
     fun generate() {
         @Suppress("UNCHECKED_CAST")
-        val data = JsonSlurper().parse(commandsJson.get().asFile) as Map<String, Any?>
+        val data = JsonSlurper().parseText(commandsJson.get().asFile.readText(Charsets.UTF_8)) as Map<String, Any?>
         val b = brandClass.get()
         fun str(v: Any?) = "\"" + (v as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
         fun num(v: Any?) = (v as Number).toInt()

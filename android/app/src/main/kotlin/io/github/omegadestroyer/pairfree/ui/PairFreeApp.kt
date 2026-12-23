@@ -125,14 +125,6 @@ private fun NotConnectedScreen(vm: AppViewModel, status: LinkStatus) {
     val paired by vm.paired.collectAsStateWithLifecycle()
     val bluetoothOn by vm.bluetoothOn.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    // JBL's LE models may need a scan to be found (docs/jbl/PROTOCOL.md section 3), and QCY's always do
-    // (docs/qcy/PROTOCOL.md section 2). The permission is asked for only here, when the user opens one, and
-    // connecting goes ahead whatever the answer.
-    var opening by remember { mutableStateOf<Paired?>(null) }
-    val scan = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        opening?.let(vm::connect)
-        opening = null
-    }
     Column(
         Modifier
             .fillMaxSize()
@@ -140,10 +132,9 @@ private fun NotConnectedScreen(vm: AppViewModel, status: LinkStatus) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Image(
-            deviceArtPainter(R.drawable.device_h3_case),
-            contentDescription = null,
-            modifier = Modifier
+        C30MediaAssets.Placeholder(
+            C30MediaAssets.Image.CASE_OPEN,
+            Modifier
                 .align(Alignment.CenterHorizontally)
                 .size(width = 150.dp, height = 120.dp),
         )
@@ -173,20 +164,10 @@ private fun NotConnectedScreen(vm: AppViewModel, status: LinkStatus) {
             paired.isEmpty() -> Text(stringResource(R.string.no_paired))
             else -> Panel {
                 for (device in paired) {
-                    PairedRow(device, connecting = (status as? LinkStatus.Connecting)?.device == device) {
-                        val needsScan = Brands[device.brand].needsScan(device) &&
-                            ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED
-                        if (needsScan) {
-                            opening = device
-                            scan.launch(Manifest.permission.BLUETOOTH_SCAN)
-                        } else {
-                            vm.connect(device)
-                        }
-                    }
+                    PairedRow(device, connecting = (status as? LinkStatus.Connecting)?.device == device) { vm.connect(device) }
                 }
             }
         }
-        if (bluetoothOn) MissingDevice(vm)
         LanguageButton(Modifier.fillMaxWidth())
         LookButton(Modifier.fillMaxWidth())
         AppButton(

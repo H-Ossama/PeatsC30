@@ -18,6 +18,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import io.github.omegadestroyer.pairfree.bluetooth.AudioLinks
 import io.github.omegadestroyer.pairfree.brands.Brands
+import io.github.omegadestroyer.pairfree.brands.SoundpeatsSpec
 import io.github.omegadestroyer.pairfree.bluetooth.AndroidTransport
 import io.github.omegadestroyer.pairfree.bluetooth.EarbudsConnection
 import io.github.omegadestroyer.pairfree.bluetooth.androidPlatform
@@ -267,10 +268,8 @@ class Hub(private val app: Application) {
     private fun listing(d: BluetoothDevice): Pair<Paired?, String> {
         val name = d.name ?: d.address
         val uuids = d.uuids.orEmpty().map { it.uuid.toString() }
-        // The brand first (Identify, data/identify.json), then that brand's own code picks the model and the
-        // service to open ([io.github.omegadestroyer.pairfree.brands.BrandSpec.paired]); a brand's earbuds it cannot
-        // control (Sony's LE side, 1MORE's Tuya models, EarFun's on other chips) drop out there.
-        val spec = Identify.maker(name, uuids)?.let { Brands[it] } ?: return listPlaced(d, uuids)
+        if (!C30DeviceSelection.matches(name)) return null to "Outside the C30 device selection"
+        val spec = SoundpeatsSpec
         val major = d.bluetoothClass?.majorDeviceClass
         val brand = spec.brand.name.lowercase()
         if (!spec.listedForClass(major)) return null to "taken for $brand, but Android classes it as 0x%04x (${classWord(major)}), not as audio".format(major ?: 0)
@@ -285,6 +284,7 @@ class Hub(private val app: Application) {
     @SuppressLint("MissingPermission") // the callers checked
     private fun listPlaced(d: BluetoothDevice, uuids: List<String>): Pair<Paired?, String> {
         val placed = placedOf(d.address) ?: return null to NO_BRAND
+        if (placed.maker != Maker.SOUNDPEATS || !C30DeviceSelection.matches(placed.name)) return null to NO_BRAND
         val spec = Brands[placed.maker]
         val major = d.bluetoothClass?.majorDeviceClass
         if (!spec.listedForClass(major)) return null to "placed as ${placed.maker.name.lowercase()} by a scan, but Android classes it as 0x%04x, not as audio".format(major ?: 0)
