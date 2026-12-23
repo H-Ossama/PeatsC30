@@ -17,6 +17,8 @@
          lets it start when the earbuds connect with PairFree closed only once the user has
          linked PairFree to them as their companion app. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
@@ -60,6 +62,18 @@
             android:name=".status.StatusService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
+
+        <service android:name=".status.C30CompanionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_COMPANION_DEVICE_SERVICE">
+            <intent-filter>
+                <action android:name="android.companion.CompanionDeviceService" />
+            </intent-filter>
+        </service>
+
+        <activity android:name=".status.C30PopupActivity" android:exported="false"
+            android:theme="@style/C30PopupTheme"
+            android:excludeFromRecents="true" />
 
         <!-- Earbuds connecting or disconnecting. Only the system can send these protected
              broadcasts, so the receiver needs no permission of its own. -->

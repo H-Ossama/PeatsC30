@@ -47,6 +47,7 @@ class StatusService : Service() {
     private var foregroundStarted = false
     private var receiverRegistered = false
     private var lastNotice: BudsUiState? = null
+    private lateinit var popup: C30PopupOverlay
 
     private val screen = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -59,6 +60,7 @@ class StatusService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        popup = C30PopupOverlay(this)
         createChannel(this)
         interactive.value = getSystemService(PowerManager::class.java).isInteractive
         ContextCompat.registerReceiver(this, screen, IntentFilter().apply {
@@ -84,6 +86,7 @@ class StatusService : Service() {
             return START_NOT_STICKY
         }
         device = target
+        C30CompanionService.observe(this, target.address)
         hub.prefs.edit().putString(KEY_ADDRESS, target.address).apply()
         hub.notification(holds = true)
         when (intent?.action) {
@@ -91,6 +94,7 @@ class StatusService : Service() {
             ACTION_AMBIENT -> hub.c30Repository.setMode(BudsAncMode.AMBIENT)
             ACTION_OFF -> hub.c30Repository.setMode(BudsAncMode.OFF)
             ACTION_RECONNECT -> hub.connection.connect(target)
+            ACTION_POPUP -> popup.show(hub.c30Repository.uiState.value)
             else -> if (currentAddress() != target.address) hub.connection.connect(target)
         }
         if (!watching) {
@@ -111,6 +115,7 @@ class StatusService : Service() {
         val repository = hub.c30Repository
         scope.launch {
             repository.uiState.collect { state ->
+                popup.render(state)
                 if (state != lastNotice && canNotify(this@StatusService)) {
                     lastNotice = state
                     @SuppressLint("MissingPermission")
@@ -125,6 +130,7 @@ class StatusService : Service() {
                 if (connected) {
                     yield()
                     hub.connection.pollTelemetry()
+                    popup.show(repository.uiState.value)
                 }
             }
         }
@@ -144,6 +150,7 @@ class StatusService : Service() {
 
     override fun onDestroy() {
         scope.cancel()
+        popup.hide()
         if (receiverRegistered) unregisterReceiver(screen)
         hub.notification(holds = false)
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -161,6 +168,7 @@ class StatusService : Service() {
         internal const val ACTION_AMBIENT = "io.github.omegadestroyer.pairfree.c30.AMBIENT"
         internal const val ACTION_OFF = "io.github.omegadestroyer.pairfree.c30.OFF"
         internal const val ACTION_RECONNECT = "io.github.omegadestroyer.pairfree.c30.RECONNECT"
+        internal const val ACTION_POPUP = "io.github.omegadestroyer.pairfree.c30.POPUP"
 
         fun createChannel(context: Context) {
             val channel = NotificationChannel(CHANNEL, context.getString(R.string.status_channel), NotificationManager.IMPORTANCE_LOW)
@@ -243,7 +251,7 @@ internal object C30Notification {
             setOnClickPendingIntent(R.id.c30_reconnect, action(StatusService.ACTION_RECONNECT))
         }
         val open = PendingIntent.getActivity(context, 0,
-            Intent(context, MainActivity::class.java).setAction("io.github.omegadestroyer.pairfree.OPEN_C30_PANEL"),
+            Intent(context, C30PopupActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         return NotificationCompat.Builder(context, StatusService.CHANNEL)
             .setSmallIcon(R.drawable.ic_status)

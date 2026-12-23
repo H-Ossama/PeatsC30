@@ -73,6 +73,7 @@ internal fun DeviceScreen(
             }
         }
         RenameSection(device, shownName) { shownName = it }
+        C30PopupSetup(device.address)
 
         val connection = remember(state, model) {
             listOf(

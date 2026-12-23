@@ -11,6 +11,7 @@ import io.github.omegadestroyer.pairfree.ui.theme.Look
 
 /** Central location for the C30 artwork. Asset names are reserved for future artwork. */
 internal object C30MediaAssets {
+    const val popupPlaceholderLabel = "C30 case"
     enum class Image { LEFT, CASE_OPEN, RIGHT }
     val files = mapOf(Image.LEFT to "c30_left.png", Image.CASE_OPEN to "c30_case_open.png", Image.RIGHT to "c30_right.png")
     const val FRAME_PATTERN = "frame_%03d.webp"

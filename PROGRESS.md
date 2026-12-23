@@ -81,3 +81,24 @@ Channel `c30_connection` uses low importance, no badge, and a silent ongoing not
 - [ ] Play media and verify Ambient pauses it from both the notification and app controls.
 - [ ] Check the lock screen with public notifications enabled and tap the notification body.
 - [ ] Turn the screen off and on, then disconnect and reconnect. Verify the notification and telemetry recover.
+
+## Phase 3 — Companion presence and popup
+
+- The Device screen offers C30 association through Android's confirmation dialog and a link to Display over other apps settings.
+- The companion service observes the associated address and starts the connected-device service when it appears. Bluetooth ACL broadcasts are matched to the paired C30. Android controls background start eligibility.
+- With overlay permission, the foreground service displays a bottom card on connection and on notification tap. It dismisses after 4.5 seconds or an outside touch. The card uses the C30 placeholder and shared controls.
+- Without overlay permission, tapping the notification opens the transparent dialog activity. Android may prevent an automatic activity launch from the background, so the notification remains available for manual opening.
+- The popup cannot determine lid state from the known C30 replies. It appears on connection, not on a confirmed lid-open event.
+
+### Verification
+
+`assembleDebug` passed. The merged manifest was checked for the companion service, overlay and presence permissions, and the connected-device service type.
+
+### Manual S24 Ultra checklist
+
+- [ ] Set Battery to **Unrestricted**, grant Nearby devices and notifications, and associate the C30 in Device settings.
+- [ ] Allow Display over other apps. Connect the C30 and confirm the card appears over another app.
+- [ ] Tap outside and check the 4.5-second dismissal. Test all four controls.
+- [ ] Tap the persistent notification and confirm the same card opens.
+- [ ] Lock and unlock the phone, reconnect the earbuds, and check the popup and notification.
+- [ ] Revoke overlay permission and confirm the notification opens the dialog fallback.

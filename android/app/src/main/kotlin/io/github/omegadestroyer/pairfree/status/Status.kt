@@ -181,7 +181,9 @@ object CompanionLink {
                 main,
                 object : CompanionDeviceManager.Callback() {
                     override fun onAssociationPending(intentSender: IntentSender) = onPrompt(intentSender)
-                    override fun onAssociationCreated(associationInfo: AssociationInfo) = Unit
+                    override fun onAssociationCreated(associationInfo: AssociationInfo) {
+                        C30CompanionService.observe(context, address)
+                    }
                     override fun onFailure(error: CharSequence?) = onFailure()
                 },
             )
