@@ -16,7 +16,7 @@
     "art_fill": "#E3E8ED",
     "art_accent": "#627C92"
   },
-  "type": { "text": "plex_sans", "numbers": "plex_mono", "label_caps": false },
+  "type": { "text": "system", "numbers": "system", "label_caps": false },
   "shape": { "hairline": 1, "corner": 16, "small_corner": 10, "panel_border": false, "selected_fill": true },
   "art": { "style": "line", "stroke": 1.5 }
 }

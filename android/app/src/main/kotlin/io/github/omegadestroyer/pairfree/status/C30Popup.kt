@@ -5,17 +5,20 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.PixelFormat
+import android.graphics.Typeface
+import android.content.res.ColorStateList
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.hub
 import io.github.omegadestroyer.pairfree.ui.C30MediaAssets
 
@@ -25,12 +28,23 @@ private fun Context.dp(value: Int) = (value * resources.displayMetrics.density +
 internal class C30PopupCard(context: Context, private val dismiss: () -> Unit) : LinearLayout(context) {
     private val levels = TextView(context)
     private val mode = TextView(context)
+    private val modeButtons = mutableMapOf<BudsAncMode, TextView>()
+
+    private fun buttonSurface(selected: Boolean) = RippleDrawable(
+        ColorStateList.valueOf(Color.argb(32, 82, 107, 128)),
+        GradientDrawable().apply {
+            setColor(if (selected) Color.rgb(82, 107, 128) else Color.rgb(250, 250, 251))
+            cornerRadius = context.dp(10).toFloat()
+            if (!selected) setStroke(context.dp(1), Color.rgb(208, 214, 220))
+        },
+        null,
+    )
 
     init {
         orientation = VERTICAL
         setPadding(context.dp(20), context.dp(16), context.dp(20), context.dp(16))
         background = GradientDrawable().apply {
-            setColor(Color.rgb(246, 247, 248))
+            setColor(Color.rgb(250, 250, 251))
             cornerRadius = context.dp(24).toFloat()
         }
         elevation = context.dp(6).toFloat()
@@ -46,31 +60,56 @@ internal class C30PopupCard(context: Context, private val dismiss: () -> Unit) :
             }
         }
         addView(art, LayoutParams(LayoutParams.MATCH_PARENT, context.dp(80)))
+        mode.apply {
+            textSize = 16f
+            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+            setTextColor(Color.rgb(32, 41, 50))
+            setPadding(0, context.dp(6), 0, 0)
+        }
+        levels.apply {
+            textSize = 13f
+            setTextColor(Color.rgb(82, 97, 109))
+            setPadding(0, context.dp(2), 0, context.dp(10))
+        }
         addView(mode)
         addView(levels)
         val row = LinearLayout(context)
-        for ((label, action) in listOf<Pair<String, () -> Unit>>(
-            "ANC" to { context.hub.c30Repository.setMode(BudsAncMode.ANC) },
-            "Ambient" to { context.hub.c30Repository.setMode(BudsAncMode.AMBIENT) },
-            "Off" to { context.hub.c30Repository.setMode(BudsAncMode.OFF) },
-            "Reconnect" to { context.startService(Intent(context, StatusService::class.java).setAction(StatusService.ACTION_RECONNECT)); dismiss() },
+        for ((label, choice, action) in listOf<Triple<String, BudsAncMode, () -> Unit>>(
+            Triple("ANC", BudsAncMode.ANC) { context.hub.c30Repository.setMode(BudsAncMode.ANC) },
+            Triple("Ambient", BudsAncMode.AMBIENT) { context.hub.c30Repository.setMode(BudsAncMode.AMBIENT) },
+            Triple("Off", BudsAncMode.OFF) { context.hub.c30Repository.setMode(BudsAncMode.OFF) },
+            Triple("Reconnect", BudsAncMode.UNKNOWN) { context.startService(Intent(context, StatusService::class.java).setAction(StatusService.ACTION_RECONNECT)); dismiss() },
         )) {
-            row.addView(Button(context).apply {
+            val button = TextView(context).apply {
                 text = label
-                textSize = 11f
-                minWidth = 0
-                minimumWidth = 0
-                setPadding(0, 0, 0, 0)
+                textSize = 12f
+                gravity = Gravity.CENTER
+                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                background = buttonSurface(false)
+                setTextColor(Color.rgb(32, 41, 50))
                 setOnClickListener { action() }
-            }, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
+            }
+            if (choice != BudsAncMode.UNKNOWN) modeButtons[choice] = button
+            row.addView(button, LayoutParams(0, context.dp(48), 1f).apply { setMargins(context.dp(3), 0, context.dp(3), 0) })
         }
         addView(row)
     }
 
     fun render(state: BudsUiState) {
         fun level(value: Int?) = value?.let { "$it%" } ?: "—"
-        mode.text = if (state.isConnected) "SoundPEATS C30 · ${state.ancMode}" else "SoundPEATS C30 · Disconnected"
+        mode.text = if (state.isConnected) {
+            listOfNotNull("SoundPEATS C30", context.getString(R.string.c30_connected), state.codec).joinToString(" • ")
+        } else {
+            "SoundPEATS C30 • " + context.getString(R.string.c30_disconnected)
+        }
         levels.text = "L ${level(state.leftBattery)}     Case ${level(state.caseBattery)}     R ${level(state.rightBattery)}"
+        modeButtons.forEach { (choice, button) ->
+            val selected = state.isConnected && state.ancMode == choice
+            button.background = buttonSurface(selected)
+            button.setTextColor(if (selected) Color.WHITE else Color.rgb(32, 41, 50))
+            button.isSelected = selected
+            button.isEnabled = state.isConnected
+        }
     }
 }
 

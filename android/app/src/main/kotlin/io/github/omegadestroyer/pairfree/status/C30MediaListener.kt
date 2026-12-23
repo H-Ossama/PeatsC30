@@ -3,6 +3,7 @@ package io.github.omegadestroyer.pairfree.status
 import android.content.ComponentName
 import android.content.Context
 import android.media.MediaMetadata
+import android.graphics.Bitmap
 import android.media.session.MediaController
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
@@ -12,7 +13,7 @@ import android.service.notification.NotificationListenerService
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-data class C30MediaState(val title: String? = null, val artist: String? = null, val playing: Boolean = false, val available: Boolean = false, val accessGranted: Boolean = false)
+data class C30MediaState(val title: String? = null, val artist: String? = null, val artwork: Bitmap? = null, val playing: Boolean = false, val available: Boolean = false, val accessGranted: Boolean = false)
 
 /** Optional Android notification access is used only to read active media sessions. */
 class C30MediaListener : NotificationListenerService() {
@@ -57,6 +58,8 @@ class C30MediaListener : NotificationListenerService() {
         mutable.value = C30MediaState(
             title = metadata?.getString(MediaMetadata.METADATA_KEY_TITLE),
             artist = metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST),
+            artwork = metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
+                ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART),
             playing = current?.playbackState?.state == PlaybackState.STATE_PLAYING,
             available = current != null,
             accessGranted = true

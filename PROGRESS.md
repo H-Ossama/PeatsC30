@@ -125,3 +125,12 @@ Channel `c30_connection` uses low importance, no badge, and a silent ongoing not
 - Optimized the supplied transparent PNGs into 896-pixel WebP assets. The three packaged files total approximately 190 KiB.
 - The dashboard, device screens and popup share the artwork registry. The original PNGs remain local and are ignored by Git.
 - Check artwork sharpness, sizing and transparency on the S24 Ultra dashboard and popup.
+
+## C30 reference redesign
+
+- Centered the header and aligned the artwork, noise controls, EQ graph, multipoint switch and media bar with the supplied reference.
+- Added consistent line icons, compact card spacing, a system sans-serif default and matching popup styling.
+- Ambient levels remain tied to reported device values.
+- `assembleDebug`, app and protocol unit tests, and `:app:lintDebug` passed. Lint still emits upstream translation warnings and a translation quick-fix diagnostic.
+- The debug build was installed on the connected S24 Ultra.
+- [ ] Check the new layout, font sizing, media bar and popup on the S24 Ultra.
