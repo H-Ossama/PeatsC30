@@ -47,11 +47,22 @@ import io.github.omegadestroyer.pairfree.protocol.motorola.MotorolaModels
 import io.github.omegadestroyer.pairfree.protocol.motorola.MotorolaSession
 import io.github.omegadestroyer.pairfree.protocol.teufel.teufelTalk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.yield
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
@@ -218,6 +229,56 @@ class ConversationTest {
         conversation.send(listOf(20, 21), replaces = eq)
         advanceTimeBy(1_000)
         assertEquals(listOf(10, 11, 7, 20, 21), wire.bytes)
+    }
+
+    @Test
+    fun aConsumerResumingInlineCannotModifyTheEnqueueIteration() {
+        val sent = mutableListOf<Int>()
+        val wire = object : TalkWire {
+            override suspend fun send(frame: ByteArray) { sent += frame.single().toInt() }
+            override fun reads(): Flow<ByteArray> = flow { awaitCancellation() }
+            override fun close() = Unit
+        }
+        val conversation = Conversation(Plain(Pacing(gapMs = 0, replyMs = 0, pollMs = 0), opening = emptyList()), wire)
+        val scope = CoroutineScope(Dispatchers.Unconfined + Job())
+        scope.launch(start = CoroutineStart.UNDISPATCHED) { conversation.run() }
+        try {
+            conversation.send(listOf(10, 11, 12), replaces = "poll")
+            assertEquals(listOf(10, 11, 12), sent)
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun concurrentReplacementsAndCancellationLeaveTheFinalWriteIntact() = runBlocking {
+        val finalSent = CompletableDeferred<Unit>()
+        val wire = object : TalkWire {
+            override suspend fun send(frame: ByteArray) {
+                if (frame.single().toInt() == 99) finalSent.complete(Unit)
+                yield()
+            }
+            override fun reads(): Flow<ByteArray> = flow { awaitCancellation() }
+            override fun close() = Unit
+        }
+        val conversation = Conversation(Plain(Pacing(gapMs = 0, replyMs = 0, pollMs = 0), opening = emptyList()), wire)
+        val job = launch(Dispatchers.Default) { conversation.run() }
+        try {
+            coroutineScope {
+                repeat(4) {
+                    launch(Dispatchers.Default) {
+                        repeat(1_000) { n ->
+                            conversation.send(listOf(1, 2, 3, 4), replaces = "poll")
+                            if (n % 3 == 0) conversation.cancelPending("poll")
+                        }
+                    }
+                }
+            }
+            conversation.send(listOf(99), replaces = "poll")
+            withTimeout(20_000) { finalSent.await() }
+        } finally {
+            job.cancelAndJoin()
+        }
     }
 
     @Test

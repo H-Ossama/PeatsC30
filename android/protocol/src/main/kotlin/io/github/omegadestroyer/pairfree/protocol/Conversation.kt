@@ -41,6 +41,9 @@ public class Conversation<M>(
 
     private val queue = Channel<Item<M>>(Channel.UNLIMITED)
 
+    /** Protects the pending lists and their items across callers and the queue consumer. */
+    private val queueLock = Any()
+
     /** What is still waiting of each kind of write ([send]'s `replaces`). */
     private val waiting = HashMap<Any, MutableList<Item<M>>>()
 
@@ -48,23 +51,43 @@ public class Conversation<M>(
      * Queues [messages] behind what is waiting. With [replaces], they are a write of that kind (an EQ curve, say), and
      * take the place of whatever an older write of the same kind still has waiting: a write overtaken by a newer one is
      * not worth finishing. The message going out at that moment still goes. Nothing happens once the conversation has
-     * ended. Like everything of a conversation, to be called from the thread it runs on.
+     * ended. Queue bookkeeping is synchronized with the consumer and [cancelPending].
      */
     public fun send(messages: List<M>, replaces: Any? = null) {
         if (replaces == null) {
             for (m in messages) queue.trySend(Item(m, opening = false))
             return
         }
-        waiting.remove(replaces)?.forEach { it.dropped = true }
-        val items = ArrayList<Item<M>>(messages.size)
-        for (m in messages) items += Item(m, opening = false, kind = replaces)
-        waiting[replaces] = items
+        val items = messages.map { Item(it, opening = false, kind = replaces) }
+        synchronized(queueLock) {
+            waiting.remove(replaces)?.forEach { it.dropped = true }
+            // The consumer may resume inline when trySend succeeds. It must never
+            // mutate the collection being traversed to enqueue the messages.
+            if (items.isNotEmpty()) waiting[replaces] = items.toMutableList()
+        }
         for (item in items) queue.trySend(item)
     }
 
     /** Drops queued messages of this kind. A write already in progress may finish. */
     public fun cancelPending(kind: Any) {
-        waiting.remove(kind)?.forEach { it.dropped = true }
+        synchronized(queueLock) {
+            waiting.remove(kind)?.forEach { it.dropped = true }
+        }
+    }
+
+    /** Claims an item before sending so a replacement can only drop work still waiting. */
+    private fun claim(item: Item<M>): Boolean = synchronized(queueLock) {
+        if (item.dropped) {
+            false
+        } else {
+            item.kind?.let { kind ->
+                waiting[kind]?.let { left ->
+                    left.remove(item)
+                    if (left.isEmpty()) waiting.remove(kind)
+                }
+            }
+            true
+        }
     }
 
     /** Talks until the channel closes. */
@@ -76,8 +99,7 @@ public class Conversation<M>(
         val sender = launch {
             try {
                 for (item in queue) {
-                    if (item.dropped) continue
-                    item.kind?.let { kind -> waiting[kind]?.let { left -> left.remove(item); if (left.isEmpty()) waiting.remove(kind) } }
+                    if (!claim(item)) continue
                     val message = item.message
                     if (!talk.allowed(message)) continue
                     val frame = talk.bytes(message)

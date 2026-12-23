@@ -134,3 +134,10 @@ Channel `c30_connection` uses low importance, no badge, and a silent ongoing not
 - `assembleDebug`, app and protocol unit tests, and `:app:lintDebug` passed. Lint still emits upstream translation warnings and a translation quick-fix diagnostic.
 - The debug build was installed on the connected S24 Ultra.
 - [ ] Check the new layout, font sizing, media bar and popup on the S24 Ultra.
+
+## Telemetry queue crash fix
+
+- Repeated S24 Ultra crashes showed `ConcurrentModificationException` in `Conversation.send` during telemetry polling.
+- The enqueue loop now uses a separate snapshot from the pending list. Queue claims, replacements and cancellation share a lock.
+- Added regression tests for inline consumer resumption and concurrent replacements. The full protocol suite, app unit tests and debug build passed.
+- The fixed debug build was installed on the S24 Ultra. Check extended use and reconnection on the phone.
