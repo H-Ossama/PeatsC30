@@ -441,9 +441,9 @@ private fun C30Hero(left: Int?, case: Int?, right: Int?) {
     Column(Modifier.fillMaxWidth().border(1.dp, Edge, RoundedCornerShape(16.dp)).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            C30MediaAssets.ConsolePlaceholder(C30MediaAssets.Image.LEFT, Modifier.weight(1f).height(104.dp))
-            C30MediaAssets.ConsolePlaceholder(C30MediaAssets.Image.CASE_OPEN, Modifier.weight(1.45f).height(124.dp))
-            C30MediaAssets.ConsolePlaceholder(C30MediaAssets.Image.RIGHT, Modifier.weight(1f).height(104.dp))
+            C30MediaAssets.Artwork(C30MediaAssets.Image.LEFT, Modifier.weight(1f).height(104.dp))
+            C30MediaAssets.Artwork(C30MediaAssets.Image.CASE_OPEN, Modifier.weight(1.45f).height(124.dp))
+            C30MediaAssets.Artwork(C30MediaAssets.Image.RIGHT, Modifier.weight(1f).height(104.dp))
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
             listOf("L" to left, "Case" to case, "R" to right).forEach { (label, value) ->

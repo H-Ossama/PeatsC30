@@ -38,6 +38,9 @@ __pycache__/
 venv/
 .pytest_cache/
 
+# Local C30 artwork originals. Optimized Android WebP files are tracked.
+/assets/c30/*.png
+
 # Android / Gradle / Kotlin
 .gradle/
 build/

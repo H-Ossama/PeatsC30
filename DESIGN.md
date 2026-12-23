@@ -7,7 +7,7 @@ The C30 Console look uses light gray surfaces, slate accents and clear typograph
 ## Behavior
 
 - Battery values and available controls come from the shared connection state. Unknown values appear as a dash.
-- The C30 does not report lid or insertion state in the known replies. The dashboard uses diagram placeholders from `C30MediaAssets` until artwork is supplied.
+- The C30 does not report lid or insertion state in the known replies. The dashboard and popup use the supplied artwork through `C30MediaAssets`.
 - Ambient levels use the device's reported choices. LDAC and multipoint are switched off in the required order when enabling the other.
 - The optional media card reads active media sessions after the user grants Android notification access. The app does not read notification contents.
 - The C30 Console is the default look. The existing appearance and language selectors remain available in app settings.

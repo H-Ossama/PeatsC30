@@ -119,3 +119,9 @@ Channel `c30_connection` uses low importance, no badge, and a silent ongoing not
 - [ ] Verify LDAC and multipoint in both directions, including the phone's codec setting.
 - [ ] Optionally enable media access and check track information and playback buttons.
 - [ ] Check reconnection, notification actions and the popup with Battery set to **Unrestricted**.
+
+## C30 artwork
+
+- Optimized the supplied transparent PNGs into 896-pixel WebP assets. The three packaged files total approximately 190 KiB.
+- The dashboard, device screens and popup share the artwork registry. The original PNGs remain local and are ignored by Git.
+- Check artwork sharpness, sizing and transparency on the S24 Ultra dashboard and popup.

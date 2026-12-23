@@ -13,6 +13,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import io.github.omegadestroyer.pairfree.hub
@@ -34,16 +35,17 @@ internal class C30PopupCard(context: Context, private val dismiss: () -> Unit) :
         }
         elevation = context.dp(6).toFloat()
         isClickable = true
-        val art = TextView(context).apply {
-            text = C30MediaAssets.popupPlaceholderLabel
+        val art = LinearLayout(context).apply {
             gravity = Gravity.CENTER
-            setTextColor(Color.rgb(72, 83, 96))
-            background = GradientDrawable().apply {
-                setColor(Color.rgb(224, 228, 233))
-                cornerRadius = context.dp(16).toFloat()
+            for (image in listOf(C30MediaAssets.Image.LEFT, C30MediaAssets.Image.CASE_OPEN, C30MediaAssets.Image.RIGHT)) {
+                addView(ImageView(context).apply {
+                    setImageResource(C30MediaAssets.drawable(image))
+                    scaleType = ImageView.ScaleType.FIT_CENTER
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                }, LayoutParams(0, context.dp(80), if (image == C30MediaAssets.Image.CASE_OPEN) 1.4f else 1f))
             }
         }
-        addView(art, LayoutParams(LayoutParams.MATCH_PARENT, context.dp(64)))
+        addView(art, LayoutParams(LayoutParams.MATCH_PARENT, context.dp(80)))
         addView(mode)
         addView(levels)
         val row = LinearLayout(context)

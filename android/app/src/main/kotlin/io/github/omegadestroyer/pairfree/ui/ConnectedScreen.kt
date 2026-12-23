@@ -343,7 +343,7 @@ private fun BatteryItem(battery: Battery, modifier: Modifier = Modifier) = Readi
             R.string.right -> C30MediaAssets.Image.RIGHT
             else -> C30MediaAssets.Image.CASE_OPEN
         }
-        C30MediaAssets.Placeholder(image, Modifier.fillMaxWidth().height(52.dp))
+        C30MediaAssets.Artwork(image, Modifier.fillMaxWidth().height(52.dp))
         Label(stringResource(battery.label))
         val reading = battery.reading
         val level = reading?.level

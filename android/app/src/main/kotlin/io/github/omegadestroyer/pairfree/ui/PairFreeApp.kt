@@ -131,7 +131,7 @@ internal fun NotConnectedScreen(vm: AppViewModel, status: LinkStatus) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        C30MediaAssets.Placeholder(
+        C30MediaAssets.Artwork(
             C30MediaAssets.Image.CASE_OPEN,
             Modifier
                 .align(Alignment.CenterHorizontally)

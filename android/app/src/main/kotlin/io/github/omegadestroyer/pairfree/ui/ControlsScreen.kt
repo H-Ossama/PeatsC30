@@ -302,7 +302,7 @@ private fun PairDrawing(side: Side) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                C30MediaAssets.Placeholder(
+                C30MediaAssets.Artwork(
                     if (s == Side.LEFT) C30MediaAssets.Image.LEFT else C30MediaAssets.Image.RIGHT,
                     Modifier
                         .fillMaxWidth()
