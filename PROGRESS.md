@@ -102,3 +102,20 @@ Channel `c30_connection` uses low importance, no badge, and a silent ongoing not
 - [ ] Tap the persistent notification and confirm the same card opens.
 - [ ] Lock and unlock the phone, reconnect the earbuds, and check the popup and notification.
 - [ ] Revoke overlay permission and confirm the notification opens the dialog fallback.
+
+## C30 Console redesign
+
+- Added a single dashboard with a left navigation drawer, settings, battery diagrams, noise controls, EQ presets, connection toggles and optional media controls.
+- Sound, touch and device options remain available through the existing PairFree control screens. The C30 Console appearance is available in the look picker and is the default for new installations.
+- Optional media access opens Android's notification-access settings. Only active media session metadata and transport controls are used.
+- Known C30 replies do not include lid or insertion state. Battery and ambient levels use reported values only.
+
+### Verification and S24 Ultra checklist
+
+`assembleDebug`, `:app:testDebugUnitTest`, `:protocol:test` and `:app:lintDebug` passed. Lint reports missing translations for the new English strings and existing upstream warnings. The merged manifest contains no internet, microphone or background-location permission. The debug APK was installed on the connected S24 Ultra. Physical UI and hardware verification remain pending.
+
+- [ ] Check the dashboard and drawer with normal and large font sizes.
+- [ ] Verify noise modes, game mode, ambient levels, EQ and touch controls on the C30.
+- [ ] Verify LDAC and multipoint in both directions, including the phone's codec setting.
+- [ ] Optionally enable media access and check track information and playback buttons.
+- [ ] Check reconnection, notification actions and the popup with Battery set to **Unrestricted**.

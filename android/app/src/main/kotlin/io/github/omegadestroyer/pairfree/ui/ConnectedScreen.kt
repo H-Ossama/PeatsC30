@@ -80,7 +80,7 @@ internal enum class Tab(@StringRes val title: Int) {
 
 /** The tabs for connected earbuds. [live] is false while the channel is being reopened; the last state stays. */
 @Composable
-internal fun ConnectedScreen(vm: AppViewModel, device: Paired, live: Boolean, localSleep: LocalSleepSelection) {
+internal fun ConnectedScreen(vm: AppViewModel, device: Paired, live: Boolean, localSleep: LocalSleepSelection, startTab: Tab = Tab.HOME, showTabBar: Boolean = true) {
     val state by vm.connection.state.collectAsStateWithLifecycle()
     val model = remember(device, state.firmware?.code, state.firmware?.text, state.supports(Command.BATTERY_RIGHT)) { modelOf(device, state) }
     LaunchedEffect(device.address, model) { vm.openEqualizer(device, model) }
@@ -101,7 +101,7 @@ internal fun ConnectedScreen(vm: AppViewModel, device: Paired, live: Boolean, lo
     StatusPrompts(prompt, device.address, vm::statusPromptDone)
     ConnectedScreen(
         device, state, vm, eq, vm.equalizer, live = live, touch = soundcore?.let(SoundcoreTouch::of), settings = settings,
-        status = status?.takeIf { it.address == device.address }, localSleep = localSleep,
+        status = status?.takeIf { it.address == device.address }, localSleep = localSleep, startTab = startTab, showTabBar = showTabBar,
     )
 }
 
@@ -123,6 +123,7 @@ internal fun ConnectedScreen(
     settings: List<SettingGroup> = emptyList(),
     status: StatusUi? = null,
     localSleep: LocalSleepSelection? = null,
+    showTabBar: Boolean = true,
 ) {
     var tab by rememberSaveable { mutableStateOf(startTab) }
     var fitTest by rememberSaveable { mutableStateOf(false) }
@@ -207,7 +208,7 @@ internal fun ConnectedScreen(
                 Tab.DEVICE -> DeviceScreen(device, state, model, actions, settings, status, { fitTest = true }, { sealCheck = true }, if (uploader != null) ({ sleepSounds = true }) else null, localSleep)
             }
         }
-        TabBar(tab) { tab = it }
+        if (showTabBar) TabBar(tab) { tab = it }
     }
 }
 

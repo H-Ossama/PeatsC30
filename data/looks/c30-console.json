@@ -1,0 +1,22 @@
+{
+  "name": "C30 Console",
+  "order": 0,
+  "light": {
+    "background": "#F0F1F3",
+    "panel": "#FAFAFB",
+    "raised": "#FFFFFF",
+    "hairline": "#D0D6DC",
+    "text": "#202932",
+    "secondary_text": "#52616D",
+    "label": "#52616D",
+    "accent": "#526B80",
+    "on_accent": "#FFFFFF",
+    "destructive": "#A4472E",
+    "highlight": "#E3E8ED",
+    "art_fill": "#E3E8ED",
+    "art_accent": "#627C92"
+  },
+  "type": { "text": "plex_sans", "numbers": "plex_mono", "label_caps": false },
+  "shape": { "hairline": 1, "corner": 16, "small_corner": 10, "panel_border": false, "selected_fill": true },
+  "art": { "style": "line", "stroke": 1.5 }
+}

@@ -75,8 +75,7 @@ fun PairFreeApp(vm: AppViewModel = viewModel()) {
                 CaptureScreen(capture, vm, earbuds.firmware?.code.takeIf { status is LinkStatus.Connected })
             }
             !hasPermission -> PermissionScreen(vm::onPermissionResult)
-            shown != null -> ConnectedScreen(vm, shown, live = current is LinkStatus.Connected, localSleep = localSleep)
-            else -> NotConnectedScreen(vm, current)
+            else -> C30Console(vm, shown, current, localSleep) { NotConnectedScreen(vm, current) }
         }
     }
 }
@@ -121,7 +120,7 @@ private fun PermissionScreen(onResult: (Boolean) -> Unit) {
 }
 
 @Composable
-private fun NotConnectedScreen(vm: AppViewModel, status: LinkStatus) {
+internal fun NotConnectedScreen(vm: AppViewModel, status: LinkStatus) {
     val paired by vm.paired.collectAsStateWithLifecycle()
     val bluetoothOn by vm.bluetoothOn.collectAsStateWithLifecycle()
     val context = LocalContext.current
