@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <TextView android:id="@+id/c30_connection"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:maxLines="1" android:textAppearance="@style/TextAppearance.Compat.Notification.Title" />
+    <TextView android:id="@+id/c30_batteries"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:maxLines="1" android:textAppearance="@style/TextAppearance.Compat.Notification" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="4dp">
+        <TextView android:id="@+id/c30_anc"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/status_button" android:gravity="center" android:padding="8dp"
+            android:text="ANC" android:textAppearance="@style/TextAppearance.Compat.Notification.Title" />
+        <TextView android:id="@+id/c30_ambient"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/status_button" android:gravity="center" android:padding="8dp"
+            android:text="Ambient" android:textAppearance="@style/TextAppearance.Compat.Notification.Title" />
+        <TextView android:id="@+id/c30_off"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/status_button" android:gravity="center" android:padding="8dp"
+            android:text="Off" android:textAppearance="@style/TextAppearance.Compat.Notification.Title" />
+        <TextView android:id="@+id/c30_reconnect"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/status_button" android:gravity="center" android:padding="8dp"
+            android:text="Reconnect" android:textAppearance="@style/TextAppearance.Compat.Notification.Title" />
+    </LinearLayout>
+</LinearLayout>

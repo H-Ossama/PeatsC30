@@ -119,17 +119,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
      */
     @SuppressLint("MissingPermission") // checked first
     private fun earbudsConnected(device: Paired) {
-        val fastPair = statusSettings.fastPair(device, modelOf(device, connection.state.value))
-        val remote = adapter?.takeIf { checkPermission() }?.getRemoteDevice(device.address)
-        if (fastPair == null && remote != null && fastPairChecked.add(device.address)) {
-            refreshStatus(device)
-            // The prompts wait for the answer: earbuds with Fast Pair keep Google's notification until the user chooses.
-            FastPairCheck.run(getApplication(), remote) { found ->
-                found?.let { statusSettings.detected(device.address, it) }
-                if (connectedDevice()?.address == device.address) applyStatus(device, prompt = true)
-            }
-            return
-        }
         applyStatus(device, prompt = true)
     }
 
@@ -153,7 +142,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         val device = connectedDevice() ?: return
         statusSettings.chooseButton(device.address, n, action)
         refreshStatus(device)
-        StatusService.startIfWanted(getApplication(), device.address, fromBackground = false)
+        StatusService.startForDevice(getApplication(), device.address)
     }
 
     /** Starts or ends the notification as the choice says; with [prompt], the first time, asks for what it needs. */
@@ -161,18 +150,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         refreshStatus(device)
         val ui = _statusUi.value ?: return
         val app = getApplication<Application>()
-        if (ui.choice != StatusChoice.PAIRFREE) {
-            StatusService.stop(app, device.address)
-            return
-        }
-        if (ui.canNotify) StatusService.startIfWanted(app, device.address, fromBackground = false)
+        StatusService.startForDevice(app, device.address)
         if (prompt && !statusSettings.asked(device.address)) {
             statusSettings.markAsked(device.address)
-            _statusPrompt.value = when {
-                !ui.canNotify -> StatusPrompt.NOTIFICATIONS
-                !ui.linked -> StatusPrompt.LINK
-                else -> null
-            }
+            if (!ui.canNotify) _statusPrompt.value = StatusPrompt.NOTIFICATIONS
         }
     }
 
@@ -189,12 +170,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
     /** A first-time prompt closed: the notification starts if it now can, and the companion link is asked for next. */
     fun statusPromptDone(prompt: StatusPrompt) {
         _statusPrompt.value = null
-        val device = connectedDevice() ?: return
-        applyStatus(device, prompt = false)
-        val ui = _statusUi.value ?: return
-        if (prompt == StatusPrompt.NOTIFICATIONS && ui.choice == StatusChoice.PAIRFREE && ui.canNotify && !ui.linked) {
-            _statusPrompt.value = StatusPrompt.LINK
-        }
+        connectedDevice()?.let { applyStatus(it, prompt = false) }
     }
 
     private val _hasPermission = MutableStateFlow(checkPermission())
@@ -234,11 +210,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         }
         prefs.edit { putString(KEY_LAST, device.address) }
         connection.connect(device)
+        StatusService.startForDevice(getApplication(), device.address)
     }
 
     /** Back to the list of paired earbuds, and no automatic reconnect until one is chosen. */
     override fun switchEarbuds() {
         prefs.edit { remove(KEY_LAST) }
+        StatusService.stop(getApplication())
         connection.disconnect()
         refreshPaired()
     }

@@ -13,6 +13,7 @@ public class SoundpeatsTalk(
     private val name: String,
     initial: EarbudState = EarbudState(),
     replies: Map<Command, ByteArray> = emptyMap(),
+    private val managedPolling: Boolean = false,
 ) : SessionTalk<ByteArray>() {
     private val parser = FrameParser()
     private val gaiaFeatures = Requests.gaiaFeatures()
@@ -28,7 +29,11 @@ public class SoundpeatsTalk(
     public var replies: Map<Command, ByteArray> = replies
         private set
 
-    override val pacing: Pacing = Pacing()
+    override val pacing: Pacing = if (managedPolling) Pacing(pollMs = 0) else Pacing()
+
+    /** Most recently received frame, for the local status display. */
+    public var lastRawLine: String? = null
+        private set
 
     /** Every read the app knows, then the GAIA feature list, which [allowed] lets through to Qualcomm models alone. */
     override fun start(): List<ByteArray> = Requests.ON_CONNECT.map { Requests.get(it) } + listOf(gaiaFeatures)
@@ -49,6 +54,7 @@ public class SoundpeatsTalk(
     override fun feed(bytes: ByteArray): Fed {
         val frames = parser.feed(bytes)
         for (frame in frames) guarded {
+            lastRawLine = frame.toString()
             log?.invoke("recv ${frame.summary()}")
             Replies.commandFor(frame)?.let { replies = replies + (it to frame.payload) }
             state = state.update(frame)

@@ -62,6 +62,11 @@ public class Conversation<M>(
         for (item in items) queue.trySend(item)
     }
 
+    /** Drops queued messages of this kind. A write already in progress may finish. */
+    public fun cancelPending(kind: Any) {
+        waiting.remove(kind)?.forEach { it.dropped = true }
+    }
+
     /** Talks until the channel closes. */
     public suspend fun run(): Unit = coroutineScope {
         val pacing = talk.pacing

@@ -54,3 +54,30 @@ No screenshots or emulator tests were run. C30 firmware and hardware behavior st
 - [ ] Check ANC, ambient and off, game mode, touch mapping, EQ and LDAC/multipoint behavior.
 - [ ] Disconnect and reconnect the earbuds; verify the app recovers and the notification behaves as expected.
 - [ ] Confirm no microphone or background-location prompt appears.
+
+## Phase 2 — Connected-device service
+
+### Implementation
+
+- `StatusService` holds the existing SPP connection through the shared hub. Its foreground service type is `connectedDevice`.
+- The existing SOUNDPEATS conversation supplies the initial reads. The service requests telemetry on connection and after user commands, and every 90 seconds while the screen is interactive and the channel is connected. Screen-off and disconnect cancel the periodic loop. Explicit commands can still request a one-time refresh.
+- `C30Repository.uiState` exposes `StateFlow<BudsUiState>`. The known C30 replies lack lid, insertion and ambient-volume data, so connected visual state is `UNKNOWN` and ambient volume is null. Disconnected uses `CLOSED` as a display fallback. Codec is reported when available. The notification can show LDAC enabled when the active codec is unavailable.
+- Switching to Ambient through the shared connection dispatches media pause down/up events. Playback response depends on the active media session.
+- The notification body opens the main activity with the placeholder `OPEN_C30_PANEL` action for future work.
+
+### Notification channel
+
+Channel `c30_connection` uses low importance, no badge, and a silent ongoing notification. The custom expanded view offers ANC, Ambient, Off and Reconnect. The notification requests public visibility. Android and the user’s lock-screen settings determine what is displayed. Notification permission is required for normal drawer visibility on Android 13 and later.
+
+### Verification
+
+`assembleDebug`, `:protocol:test` and `:app:testDebugUnitTest` passed. State-mapping tests cover reported values, unknown fields and disconnect clearing. Hardware and One UI behavior remain unverified.
+
+### Manual S24 Ultra checklist
+
+- [ ] Set the app’s Battery setting to **Unrestricted**.
+- [ ] Grant Bluetooth and notification permissions, connect the C30 and confirm L / Case / R readings.
+- [ ] Check the expanded notification’s ANC, Ambient, Off and Reconnect actions.
+- [ ] Play media and verify Ambient pauses it from both the notification and app controls.
+- [ ] Check the lock screen with public notifications enabled and tap the notification body.
+- [ ] Turn the screen off and on, then disconnect and reconnect. Verify the notification and telemetry recover.

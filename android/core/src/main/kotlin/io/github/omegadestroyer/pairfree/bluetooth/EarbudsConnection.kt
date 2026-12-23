@@ -102,6 +102,8 @@ class EarbudsConnection(
     val platform: PlatformInfo,
     private val log: ((String) -> Unit)? = null,
     private val assistantIsGoogle: () -> Boolean = { true },
+    private val managedPolling: Boolean = false,
+    private val onUserCommand: (Command?, Int?) -> Unit = { _, _ -> },
 ) {
     private val _status = MutableStateFlow<LinkStatus>(LinkStatus.Idle)
     val status: StateFlow<LinkStatus> = _status.asStateFlow()
@@ -118,6 +120,24 @@ class EarbudsConnection(
 
     /** Something of the brand's own for a screen of its own: Soundcore earbuds' last state, which their touch controls are read from. */
     val extra: StateFlow<Any?> = _extra.asStateFlow()
+
+    private val _userCommands = MutableSharedFlow<Unit>(extraBufferCapacity = 64)
+    val userCommands: SharedFlow<Unit> = _userCommands.asSharedFlow()
+
+    /** Queue a telemetry read on the existing SOUNDPEATS channel. */
+    fun pollTelemetry() {
+        if (_status.value is LinkStatus.Connected) (driver as? SoundpeatsDriver)?.pollTelemetry()
+    }
+
+    fun cancelTelemetryPoll() {
+        (driver as? SoundpeatsDriver)?.cancelTelemetryPoll()
+    }
+
+    private fun commanded(command: Command? = null, value: Int? = null) {
+        if (_status.value !is LinkStatus.Connected) return
+        onUserCommand(command, value)
+        _userCommands.tryEmit(Unit)
+    }
 
     private val _eqEvents = MutableSharedFlow<EqEvent>(extraBufferCapacity = 64)
 
@@ -169,6 +189,7 @@ class EarbudsConnection(
 
     /** What a driver may use of this connection. */
     private val host = object : DriverHost {
+        override val managedPolling: Boolean get() = this@EarbudsConnection.managedPolling
         override val log: ((String) -> Unit)? get() = this@EarbudsConnection::record
         override val state: MutableStateFlow<EarbudState> get() = _state
         override val settings: MutableStateFlow<List<SettingGroup>> get() = _settings
@@ -307,6 +328,7 @@ class EarbudsConnection(
     /** Changes one of the [settings]: it shows at once, and the earbuds' acknowledgement or next state confirms it. */
     fun changeSetting(change: SettingChange) {
         driver?.changeSetting(change)
+        commanded()
     }
 
     /**
@@ -314,22 +336,28 @@ class EarbudsConnection(
      * [READ_BACK_MS] later replaces the guess (docs/DESIGN.md); how it goes out is the brand's driver's.
      */
     fun set(command: Command, vararg payload: Int) {
+        val previous = _state.value.number(command)
         driver?.set(command, payload)
+        val value = payload.singleOrNull()
+        if (value != null && value != previous && _state.value.supports(command)) commanded(command, value) else commanded()
     }
 
     /** Sends one EQ write, built by the Sound tab's target for these earbuds, as their brand sends it. */
     fun sendEq(frames: List<ByteArray>) {
         driver?.sendEq(frames)
+        commanded()
     }
 
     /** Starts the ear tip fit test where the earbuds have one; the result arrives in [state]. */
     fun startFitTest(keepAnc: Boolean) {
         driver?.startFitTest(keepAnc)
+        commanded()
     }
 
     /** Factory reset. Call only from a confirmation the user has just accepted on screen. */
     fun factoryResetConfirmedByUser() {
         driver?.factoryResetConfirmedByUser()
+        commanded()
     }
 
     /** Closes the channel. Safe to call at any time, including while connecting. */

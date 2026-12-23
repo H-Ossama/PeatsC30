@@ -111,7 +111,17 @@ class Hub(private val app: Application) {
         androidPlatform(),
         log = if (app.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) { line -> Log.d(LOG_TAG, line) } else null,
         assistantIsGoogle = ::assistantIsGoogle,
+        managedPolling = true,
+        onUserCommand = { command, value ->
+            if (command == Command.ANC_MODE && value == 2) {
+                val audioManager = app.getSystemService(android.media.AudioManager::class.java)
+                audioManager?.dispatchMediaKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_MEDIA_PAUSE))
+                audioManager?.dispatchMediaKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, android.view.KeyEvent.KEYCODE_MEDIA_PAUSE))
+            }
+        },
     )
+
+    val c30Repository = io.github.omegadestroyer.pairfree.status.C30Repository(connection, scope)
 
     /**
      * Whether the phone's digital assistant is Google's, as Samsung's plugin decides it for the Buds4

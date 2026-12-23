@@ -78,7 +78,19 @@ class SoundpeatsDriver(host: DriverHost, private val device: Paired) : TalkDrive
     val replies: Map<Command, ByteArray> get() = talk?.replies ?: emptyMap()
 
     /** Each talk starts from what the screens show and the replies so far: the earbuds restart their link after some changes. */
-    override fun talk(opened: ControlLink): SoundpeatsTalk = SoundpeatsTalk(device.name, host.state.value, replies)
+    override fun talk(opened: ControlLink): SoundpeatsTalk = SoundpeatsTalk(device.name, host.state.value, replies, host.managedPolling)
+
+    override fun fed(talk: SoundpeatsTalk) {
+        host.extra.value = talk.lastRawLine
+    }
+
+    /** Queue the existing battery and codec reads on the open conversation. */
+    fun pollTelemetry() {
+        val current = talk ?: return
+        send(current, current.poll(), emptyList(), replaces = TELEMETRY_POLL)
+    }
+
+    fun cancelTelemetryPoll() { cancelPending(TELEMETRY_POLL) }
 
     /** A SET of any length: the gestures take two numbers, their reset none. */
     override fun set(command: Command, payload: IntArray) {
@@ -134,6 +146,7 @@ class SoundpeatsDriver(host: DriverHost, private val device: Paired) : TalkDrive
     override fun report(info: ReportInfo): String = plainReport(info, replies, host.state.value)
 
     companion object {
+        private val TELEMETRY_POLL = Any()
         /** ANC mode "off" (data/soundpeats/commands.json). */
         private val ANC_OFF = Command.ANC_MODE.labels.entries.first { it.value == "off" }.key
 

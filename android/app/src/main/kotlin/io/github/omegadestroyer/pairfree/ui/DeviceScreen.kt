@@ -197,7 +197,6 @@ internal fun DeviceScreen(
 
         SettingGroups(settings, SettingTab.DEVICE, actions::changeSetting)
 
-        status?.let { StatusSection(it, actions) }
 
         Panel {
             Label(stringResource(R.string.maintenance))

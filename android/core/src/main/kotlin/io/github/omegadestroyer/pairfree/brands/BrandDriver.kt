@@ -35,6 +35,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
  * screens show, the open channel, and the scope everything one connection runs in.
  */
 interface DriverHost {
+    /** Whether the platform service schedules SOUNDPEATS telemetry reads. */
+    val managedPolling: Boolean get() = false
     /** Gets a line per frame in debug builds; null in release builds. */
     val log: ((String) -> Unit)?
 
@@ -219,6 +221,8 @@ abstract class TalkDriver<M, T : Talk<M>>(host: DriverHost) : BrandDriver(host) 
     var talk: T? = null
         private set
     private var conversation: Conversation<M>? = null
+
+    protected fun cancelPending(kind: Any) = conversation?.cancelPending(kind)
 
     /** The channel now or last open; its byte counts go in the device report, so a silent channel shows as one. */
     protected var link: ControlLink? = null
