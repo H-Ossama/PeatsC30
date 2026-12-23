@@ -65,7 +65,7 @@ internal fun DeviceScreen(
     val c = Look.colors
 
     TabContent {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Panel {
             Text(shownName, style = Look.type.title)
             state.firmware?.let {
                 Label(stringResource(R.string.firmware, it.version))

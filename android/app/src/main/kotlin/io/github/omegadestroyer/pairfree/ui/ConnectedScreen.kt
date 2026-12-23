@@ -233,15 +233,12 @@ private const val HEARING_MIN_BANDS = 3
 /** A tab's content: scrolls if it must, 16 px gutters, 16 px between blocks. */
 @Composable
 internal fun TabContent(content: @Composable () -> Unit) {
+    val detail = LocalC30Details.current
     Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        content()
-    }
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = if (detail) 12.dp else 16.dp),
+        verticalArrangement = Arrangement.spacedBy(if (detail) 12.dp else 16.dp),
+    ) { content() }
 }
 
 @Composable

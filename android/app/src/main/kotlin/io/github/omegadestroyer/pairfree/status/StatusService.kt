@@ -43,6 +43,7 @@ class StatusService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val interactive = MutableStateFlow(false)
     private var device: Paired? = null
+    private var showOnConnection = false
     private var watching = false
     private var foregroundStarted = false
     private var receiverRegistered = false
@@ -86,6 +87,7 @@ class StatusService : Service() {
             return START_NOT_STICKY
         }
         device = target
+        if (intent?.getBooleanExtra("show_popup_on_connection", false) == true) showOnConnection = true
         C30CompanionService.observe(this, target.address)
         hub.prefs.edit().putString(KEY_ADDRESS, target.address).apply()
         hub.notification(holds = true)
@@ -130,7 +132,10 @@ class StatusService : Service() {
                 if (connected) {
                     yield()
                     hub.connection.pollTelemetry()
-                    popup.show(repository.uiState.value)
+                    if (showOnConnection) {
+                        showOnConnection = false
+                        popup.show(repository.uiState.value)
+                    }
                 }
             }
         }
@@ -178,8 +183,9 @@ class StatusService : Service() {
         }
 
         /** Start from a visible activity or an eligible companion-device event. */
-        fun startForDevice(context: Context, address: String) {
+        fun startForDevice(context: Context, address: String, showPopup: Boolean = false) {
             val intent = Intent(context, StatusService::class.java).setAction(ACTION_SHOW).putExtra(EXTRA_ADDRESS, address)
+                .putExtra("show_popup_on_connection", showPopup)
             try {
                 ContextCompat.startForegroundService(context, intent)
             } catch (_: IllegalStateException) {
@@ -211,7 +217,7 @@ class ConnectionReceiver : BroadcastReceiver() {
             BluetoothDevice.ACTION_ACL_CONNECTED -> {
                 if (CompanionLink.isAssociated(context, device.address) &&
                     context.hub.pairedEarbuds().any { it.address == device.address }) {
-                    StatusService.startForDevice(context, device.address)
+                    StatusService.startForDevice(context, device.address, showPopup = true)
                 }
             }
             BluetoothDevice.ACTION_ACL_DISCONNECTED -> {
@@ -233,33 +239,21 @@ internal object C30Notification {
         fun battery(value: Int?) = value?.let { "$it%" } ?: "—"
         val connection = if (state.isConnected) {
             val codec = state.codec ?: "LDAC".takeIf { state.ldacEnabled }
-            listOfNotNull("Connected", codec).joinToString(" • ")
-        } else "Disconnected"
-        val levels = "L ${battery(state.leftBattery)}   Case ${battery(state.caseBattery)}   R ${battery(state.rightBattery)}"
+            listOfNotNull(context.getString(R.string.c30_connected), codec).joinToString(" · ")
+        } else context.getString(R.string.c30_disconnected)
+        val levels = "L ${battery(state.leftBattery)}  ·  ${context.getString(R.string.c30_case)} ${battery(state.caseBattery)}  ·  R ${battery(state.rightBattery)}"
         fun action(action: String): PendingIntent = PendingIntent.getService(context, action.hashCode(),
             Intent(context, StatusService::class.java).setAction(action),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        fun views(layout: Int) = RemoteViews(context.packageName, layout).apply {
-            setTextViewText(R.id.c30_connection, connection)
-            setTextViewText(R.id.c30_batteries, levels)
-        }
-        val small = views(R.layout.c30_notification)
-        val expanded = views(R.layout.c30_notification_expanded).apply {
-            setOnClickPendingIntent(R.id.c30_anc, action(StatusService.ACTION_ANC))
-            setOnClickPendingIntent(R.id.c30_ambient, action(StatusService.ACTION_AMBIENT))
-            setOnClickPendingIntent(R.id.c30_off, action(StatusService.ACTION_OFF))
-            setOnClickPendingIntent(R.id.c30_reconnect, action(StatusService.ACTION_RECONNECT))
-        }
         val open = PendingIntent.getActivity(context, 0,
             Intent(context, C30PopupActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        return NotificationCompat.Builder(context, StatusService.CHANNEL)
+        val builder = NotificationCompat.Builder(context, StatusService.CHANNEL)
             .setSmallIcon(R.drawable.ic_status)
-            .setContentTitle("SoundPEATS C30")
+            .setColor(android.graphics.Color.rgb(40, 105, 237))
+            .setContentTitle("SOUNDPEATS C30")
             .setContentText("$connection · $levels")
-            .setStyle(NotificationCompat.DecoratedCustomViewStyle())
-            .setCustomContentView(small)
-            .setCustomBigContentView(expanded)
+            .setStyle(NotificationCompat.BigTextStyle().bigText("$connection\n$levels"))
             .setContentIntent(open)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOngoing(true)
@@ -267,6 +261,13 @@ internal object C30Notification {
             .setSilent(true)
             .setShowWhen(false)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-            .build()
+        if (state.isConnected) {
+            builder.addAction(R.drawable.c30_action_off, context.getString(R.string.c30_off), action(StatusService.ACTION_OFF))
+            builder.addAction(R.drawable.c30_action_ambient, context.getString(R.string.c30_ambient), action(StatusService.ACTION_AMBIENT))
+            builder.addAction(R.drawable.c30_action_anc, context.getString(R.string.c30_anc), action(StatusService.ACTION_ANC))
+        } else {
+            builder.addAction(R.drawable.c30_action_anc, "Reconnect", action(StatusService.ACTION_RECONNECT))
+        }
+        return builder.build()
     }
 }

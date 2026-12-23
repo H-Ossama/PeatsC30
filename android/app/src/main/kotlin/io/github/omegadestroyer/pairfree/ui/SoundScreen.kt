@@ -92,7 +92,7 @@ internal fun SoundScreen(
 ) {
     if (eq == null) {
         TabContent {
-            Text(stringResource(R.string.tab_sound), style = Look.type.title)
+            if (!LocalC30Details.current) Text(stringResource(R.string.tab_sound), style = Look.type.title)
             Text(stringResource(unavailableNote), color = Look.colors.secondaryText)
             if (onRecord != null) AppButton(stringResource(R.string.capture_open), onRecord, Modifier.fillMaxWidth(), primary = true)
             SettingGroups(settings, SettingTab.SOUND, onSetting)
@@ -129,21 +129,29 @@ internal fun SoundScreen(
     val selected = band.coerceIn(gains.indices)
 
     TabContent {
-        Text(stringResource(R.string.tab_sound), style = Look.type.title)
+        if (!LocalC30Details.current) Text(stringResource(R.string.tab_sound), style = Look.type.title)
 
         // Profiles: Stock, presets, saved, and New. The row opens at the one on the earbuds.
-        val chips = rememberLazyListState()
-        LaunchedEffect(Unit) {
-            val on = eq.profiles.indexOf(eq.selected ?: eq.basis)
-            if (on > 0) chips.scrollToItem(on)
-        }
-        LazyRow(state = chips, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(eq.profiles, key = { it.id }) { profile ->
-                Chip(profileName(profile), eq.selected == profile) { actions.select(profile) }
+        DetailSection {
+            if (LocalC30Details.current) Label(stringResource(R.string.tab_sound))
+            val chips = rememberLazyListState()
+            LaunchedEffect(Unit) {
+                val on = eq.profiles.indexOf(eq.selected ?: eq.basis)
+                if (on > 0) chips.scrollToItem(on)
             }
-            if (eq.target.hasCustom) item { Chip(stringResource(R.string.eq_new), selected = false) { actions.startNew() } }
+            LazyRow(state = chips, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(eq.profiles, key = { it.id }) { profile ->
+                    Chip(profileName(profile), eq.selected == profile) { actions.select(profile) }
+                }
+                if (eq.target.hasCustom) item { Chip(stringResource(R.string.eq_new), selected = false) { actions.startNew() } }
+            }
+            Label(stringResource(R.string.eq_on_earbuds, currentProfileName(eq)))
+            val stock = eq.profiles.firstOrNull { it.id == io.github.omegadestroyer.pairfree.eq.EqProfile.STOCK }
+            if (stock != null && LocalC30Details.current) {
+                AppButton("Back to default", { actions.select(stock) }, Modifier.fillMaxWidth(),
+                    enabled = eq.selected?.id != stock.id)
+            }
         }
-        Label(stringResource(R.string.eq_on_earbuds, currentProfileName(eq)))
         if (onHearingTest != null) AppButton(stringResource(R.string.hearing_test), onHearingTest, Modifier.fillMaxWidth())
         if (onFinder != null) AppButton(stringResource(R.string.finder_open), onFinder, Modifier.fillMaxWidth())
         if (!eq.known) {
@@ -531,4 +539,14 @@ internal object NoEqActions : EqActions {
     override fun delete(profile: EqProfile) = Unit
     override fun exportJson(): String = ""
     override fun importJson(text: String): Boolean = false
+}
+
+
+@Composable
+private fun DetailSection(content: @Composable () -> Unit) {
+    if (LocalC30Details.current) {
+        Panel { content() }
+    } else {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+    }
 }

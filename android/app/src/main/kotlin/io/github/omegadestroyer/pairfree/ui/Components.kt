@@ -84,6 +84,9 @@ import io.github.omegadestroyer.pairfree.ui.theme.Look
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+/** C30 detail screens share the dashboard's visual language. */
+internal val LocalC30Details = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 /**
  * A panel's or a control's surface in the app's look: under it the look's hard shadow where it has one ([raised], and
  * only under a fill, since a shadow would show through an empty shape), then the fill clipped to [shape], then the edge.
@@ -122,19 +125,24 @@ fun Text(
 /** A small label, in capitals where the look sets its labels so (Studio's are, in Plex Mono). */
 @Composable
 fun Label(text: String, modifier: Modifier = Modifier, color: Color = Look.colors.label) {
-    Text(if (Look.type.labelCaps) text.uppercase() else text, modifier, Look.type.label, color)
+    if (LocalC30Details.current) {
+        Text(text, modifier, Look.type.heading, Look.colors.text)
+    } else {
+        Text(if (Look.type.labelCaps) text.uppercase() else text, modifier, Look.type.label, color)
+    }
 }
 
 /** A panel: the look's corners, and a hairline border where the look outlines its panels. No shadow. */
 @Composable
 fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    val shape = Look.shape.panel
+    val detail = LocalC30Details.current
+    val shape = if (detail) RoundedCornerShape(28.dp) else Look.shape.panel
     Column(
         modifier
             .fillMaxWidth()
             .surface(shape, Look.colors.panel, if (Look.shape.panelBorder) Look.colors.outline else null)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(if (detail) 20.dp else 16.dp),
+        verticalArrangement = Arrangement.spacedBy(if (detail) 8.dp else 12.dp),
         content = content,
     )
 }
@@ -362,6 +370,20 @@ fun SwitchRow(
     note: String? = null,
     enabled: Boolean = true,
 ) {
+    if (LocalC30Details.current) {
+        val c = Look.colors
+        Row(modifier.fillMaxWidth().heightIn(min = 56.dp)
+            .toggleable(value = on, enabled = enabled, role = Role.Switch, onValueChange = onChange)
+            .padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(title, color = if (enabled) c.text else c.secondaryText)
+                if (note != null) Text(note, style = Look.type.small, color = c.secondaryText)
+            }
+            SwitchMark(on, enabled)
+        }
+        return
+    }
     val c = Look.colors
     Row(
         modifier
@@ -387,6 +409,20 @@ fun SwitchRow(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ValueRow(title: String, value: String, onClick: () -> Unit, modifier: Modifier = Modifier, note: String? = null) {
+    if (LocalC30Details.current) {
+        val c = Look.colors
+        Row(modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(role = Role.Button, onClick = onClick)
+            .padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(title)
+                Text(value, style = Look.type.small, color = c.accent)
+                if (note != null) Text(note, style = Look.type.small, color = c.secondaryText)
+            }
+            Chevron()
+        }
+        return
+    }
     val c = Look.colors
     var open by remember { mutableStateOf(false) }
     Column {

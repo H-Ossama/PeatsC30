@@ -20,6 +20,7 @@
     <!-- The looks' names, one per file in data/looks (docs/LOOKS.md). Proper names: a translation may keep them. -->
     <string name="look_studio">Studio</string>
     <string name="look_studio_light">Studio Light</string>
+    <string name="look_white">White</string>
     <string name="look_c30_console">C30 Console</string>
     <string name="c30_media_access">SoundBeats media controls</string>
     <string name="look_material_you">Material You</string>

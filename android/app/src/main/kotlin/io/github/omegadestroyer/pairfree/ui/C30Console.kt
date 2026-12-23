@@ -10,6 +10,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.horizontalDrag
+import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -74,7 +79,7 @@ private val Slate: Color @Composable get() = Look.colors.accent
 private val Edge: Color @Composable get() = Look.colors.hairline
 private val Soft: Color @Composable get() = Look.colors.highlight
 
-private enum class ConsolePage { DASHBOARD, MENU, SETTINGS, QUICK, SOUND, CONTROLS, DEVICE, SETUP }
+private enum class ConsolePage { DASHBOARD, MENU, SETTINGS, QUICK, SOUND, CONTROLS, DEVICE, SETUP, ABOUT }
 
 @Composable
 private fun Caption(text: String, modifier: Modifier = Modifier, size: Int = 14, color: Color = Ink, weight: FontWeight = FontWeight.Normal, align: TextAlign = TextAlign.Unspecified, maxLines: Int = Int.MAX_VALUE) {
@@ -90,7 +95,7 @@ private fun ConsoleIcon(name: String, modifier: Modifier = Modifier, color: Colo
         val data = when (name) {
             "menu" -> "M3 6 H21 M3 12 H21 M3 18 H21"
             "back" -> "M12 5 L5 12 L12 19 M5 12 H21"
-            "settings" -> "M9.5 3 H14.5 L15.2 6 L18 7.6 L21 6.7 L23 11 L20.7 13 L20.2 16 L21.5 18.7 L17.7 21.2 L15 19.4 L12 20 L9 19.4 L6.3 21.2 L2.5 18.7 L3.8 16 L3.3 13 L1 11 L3 6.7 L6 7.6 L8.8 6 Z M15.5 12 A3.5 3.5 0 1 1 8.5 12 A3.5 3.5 0 1 1 15.5 12"
+            "settings" -> "M19.66 9.38 L22.28 9.87 L22.28 14.13 L19.66 14.62 L19.27 15.56 L20.78 17.76 L17.76 20.78 L15.56 19.27 L14.62 19.66 L14.13 22.28 L9.87 22.28 L9.38 19.66 L8.44 19.27 L6.24 20.78 L3.22 17.76 L4.73 15.56 L4.34 14.62 L1.72 14.13 L1.72 9.87 L4.34 9.38 L4.73 8.44 L3.22 6.24 L6.24 3.22 L8.44 4.73 L9.38 4.34 L9.87 1.72 L14.13 1.72 L14.62 4.34 L15.56 4.73 L17.76 3.22 L20.78 6.24 L19.27 8.44 Z M15.5 12 A3.5 3.5 0 1 1 8.5 12 A3.5 3.5 0 1 1 15.5 12"
             "bluetooth" -> "M7 7 L17 17 L12 22 V2 L17 7 L7 17"
             "anc" -> "M3 10 V14 M7.5 6 V18 M12 3 V21 M16.5 6 V18 M21 10 V14"
             "ambient" -> "M8.2 10 A3.8 3.8 0 1 1 15.8 10 A3.8 3.8 0 1 1 8.2 10 M4.5 21 C4.5 16.8 8 15 12 15 C16 15 19.5 16.8 19.5 21 Z M4 8 L5 5 M8 3 L9.5 2.4 M14.5 2.4 L16 3 M19 5 L20 8"
@@ -106,6 +111,12 @@ private fun ConsoleIcon(name: String, modifier: Modifier = Modifier, color: Colo
             "plus" -> "M6 12 H18 M12 6 V18"
             "chevron" -> "M9 5 L16 12 L9 19"
             "up" -> "M5 15 L12 8 L19 15"
+            "sound" -> "M3 10 V14 M7 6 V18 M12 3 V21 M17 6 V18 M21 10 V14"
+            "touch" -> "M9 12 V5 A3 3 0 0 1 15 5 V11 L18 10 Q22 10 21 15 L19 20 H10 L4 14 Q2 11 5 10 Z"
+            "device" -> "M6 3 H18 Q20 3 20 5 V19 Q20 21 18 21 H6 Q4 21 4 19 V5 Q4 3 6 3 Z M9 17 H15"
+            "info" -> "M12 3 A9 9 0 1 1 12 21 A9 9 0 1 1 12 3 M12 11 V17 M12 7 V8"
+            "linkedin" -> "M4 9 V20 M4 4 V5 M9 20 V9 M9 13 C9 7 19 7 19 13 V20"
+            "github" -> "M8 20 C3 18 2 13 4 9 L4 4 L9 6 Q12 5 15 6 L20 4 L20 9 C22 14 19 19 16 20 M8 20 V17 M16 20 V17 M8 13 H8.1 M16 13 H16.1"
             "music" -> "M9 18 V6 L20 3 V15 M9 18 A3 3 0 1 1 3 18 A3 3 0 1 1 9 18 M20 15 A3 3 0 1 1 14 15 A3 3 0 1 1 20 15"
             else -> ""
         }
@@ -132,6 +143,7 @@ private fun IconAction(icon: String, description: String, enabled: Boolean = tru
 @Composable
 internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, localSleep: LocalSleepSelection, setup: @Composable () -> Unit) {
     var page by rememberSaveable { mutableStateOf(ConsolePage.DASHBOARD) }
+    var menuFrom by rememberSaveable { mutableStateOf(ConsolePage.DASHBOARD) }
     val state by vm.connection.state.collectAsStateWithLifecycle()
     val buds by LocalContext.current.hub.c30Repository.uiState.collectAsStateWithLifecycle()
     val prompt by vm.statusPrompt.collectAsStateWithLifecycle()
@@ -148,13 +160,12 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
         LaunchedEffect(device.address, model) { vm.openEqualizer(device, model) }
     }
     val eq by vm.equalizer.state.collectAsStateWithLifecycle()
-    var presets by rememberSaveable { mutableStateOf(false) }
     var ldacDialog by rememberSaveable { mutableStateOf(false) }
     if (ldacDialog) LdacPhoneDialog { ldacDialog = false }
-    val back = { page = ConsolePage.DASHBOARD; presets = false }
+    val back = { page = ConsolePage.DASHBOARD }
     val chooseEarbuds = {
         vm.switchEarbuds()
-        page = ConsolePage.SETUP
+        page = ConsolePage.DASHBOARD
     }
     val toggleLdac = {
         val on = state.switch(Command.LDAC) == true
@@ -165,52 +176,78 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
         vm.set(Command.LDAC, if (on) 0 else 1)
     }
     BackHandler(page != ConsolePage.DASHBOARD && page != ConsolePage.MENU) { back() }
-    Column(Modifier.fillMaxSize().background(Paper)) {
-        Box(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
-            val dashboard = page == ConsolePage.DASHBOARD || page == ConsolePage.MENU
-            Column(Modifier.fillMaxWidth().padding(horizontal = if (dashboard) 92.dp else 56.dp, vertical = 6.dp),
-                horizontalAlignment = Alignment.CenterHorizontally) {
-                Caption(when (page) {
-                    ConsolePage.DASHBOARD -> "SOUNDPEATS C30"
-                    ConsolePage.MENU -> "SOUNDPEATS C30"
-                    ConsolePage.SETTINGS -> stringResource(R.string.c30_settings)
-                    ConsolePage.QUICK -> stringResource(R.string.c30_quick)
-                    ConsolePage.SOUND -> stringResource(R.string.c30_sound)
-                    ConsolePage.CONTROLS -> stringResource(R.string.c30_controls)
-                    ConsolePage.DEVICE -> stringResource(R.string.c30_device_settings)
-                    ConsolePage.SETUP -> stringResource(R.string.c30_connect_earbuds)
-                }, size = 18, weight = FontWeight.Bold, align = TextAlign.Center)
-                if (dashboard) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Caption(
-                        if (live) listOfNotNull(stringResource(R.string.c30_connected), buds.codec).joinToString(" • ") else stringResource(R.string.c30_disconnected),
-                        size = 13, color = Muted, align = TextAlign.Center
-                    )
-                    if (live && buds.codec != null) ConsoleIcon("shield", Modifier.size(15.dp), Muted)
-                }
-            }
-            Box(Modifier.align(Alignment.CenterStart)) {
-                if (dashboard) IconAction("menu", stringResource(R.string.c30_open_menu)) { page = ConsolePage.MENU }
-                else IconAction("back", stringResource(R.string.c30_back)) { back() }
-            }
-            if (dashboard) {
-                Row(Modifier.align(Alignment.CenterEnd)) {
-                    IconAction("settings", stringResource(R.string.c30_settings)) { page = ConsolePage.SETTINGS }
-                    IconAction("bluetooth", stringResource(R.string.c30_bluetooth_settings)) { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+    Column(Modifier.fillMaxSize().background(Paper).pointerInput(page) {
+        if (page != ConsolePage.MENU) {
+            awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false)
+                if (down.position.x < 32.dp.toPx()) {
+                    var distance = 0f
+                    val drag = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
+                        distance += over
+                        change.consume()
+                    }
+                    if (drag != null) {
+                        horizontalDrag(drag.id) { change ->
+                            distance += change.positionChange().x
+                            change.consume()
+                        }
+                        if (distance > 48.dp.toPx()) {
+                            menuFrom = page
+                            page = ConsolePage.MENU
+                        }
+                    }
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(Edge))
+    }) {
+        val dashboard = page == ConsolePage.DASHBOARD || page == ConsolePage.MENU
+        Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            IconAction("menu", stringResource(R.string.c30_open_menu)) {
+                menuFrom = page
+                page = ConsolePage.MENU
+            }
+            Spacer(Modifier.width(8.dp))
+            Caption(when (page) {
+                ConsolePage.DASHBOARD, ConsolePage.MENU -> "SOUNDPEATS C30"
+                ConsolePage.SETTINGS -> stringResource(R.string.c30_settings)
+                ConsolePage.QUICK -> stringResource(R.string.c30_quick)
+                ConsolePage.SOUND -> stringResource(R.string.c30_sound)
+                ConsolePage.CONTROLS -> stringResource(R.string.c30_controls)
+                ConsolePage.DEVICE -> stringResource(R.string.c30_device_settings)
+                ConsolePage.SETUP -> stringResource(R.string.c30_connect_earbuds)
+                ConsolePage.ABOUT -> "About"
+            }, Modifier.weight(1f), size = 22, weight = FontWeight.SemiBold, maxLines = 1)
+            if (dashboard) IconAction("bluetooth", stringResource(R.string.c30_bluetooth_settings)) {
+                context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+            }
+        }
         when (page) {
             ConsolePage.DASHBOARD, ConsolePage.MENU -> Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                C30Hero(buds.leftBattery, buds.caseBattery, buds.rightBattery)
+                C30Hero(buds.leftBattery.takeIf { live }, buds.caseBattery.takeIf { live },
+                    buds.rightBattery.takeIf { live }, live)
                 if (device == null) {
+                    val paired by vm.paired.collectAsStateWithLifecycle()
+                    val bluetoothOn by vm.bluetoothOn.collectAsStateWithLifecycle()
                     ConsoleCard {
                         Caption(stringResource(R.string.c30_connect_title), size = 18, weight = FontWeight.SemiBold)
-                        Caption(stringResource(R.string.c30_connect_hint), color = Muted)
-                        ConsoleRow(stringResource(R.string.c30_choose)) { page = ConsolePage.SETUP }
+                        when {
+                            !bluetoothOn -> ConsoleRow(stringResource(R.string.c30_bluetooth_settings)) {
+                                context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+                            }
+                            paired.isEmpty() -> Caption(stringResource(R.string.no_paired), color = Muted)
+                            else -> paired.forEach { item ->
+                                PairedRow(item, connecting = (status as? LinkStatus.Connecting)?.device == item) { vm.connect(item) }
+                            }
+                        }
+                    }
+                } else if (!live) {
+                    ConsoleCard {
+                        Caption(stringResource(R.string.c30_disconnected), size = 18, weight = FontWeight.SemiBold)
+                        ConsoleRow("Reconnect") { vm.connect(device) }
                     }
                 } else {
                     NoiseCard(
@@ -219,77 +256,74 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
                         onGame = { vm.set(Command.GAME_MODE, if (it) 1 else 0) },
                         onLevel = { vm.set(Command.TRANSPARENCY_LEVEL, it) }
                     )
-                    val equalizer = eq
-                    ConsoleCard {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Caption(stringResource(R.string.c30_equalizer), size = 16, weight = FontWeight.SemiBold)
-                            if (equalizer != null) {
-                                Box(Modifier.weight(1f, fill = false).background(Soft, RoundedCornerShape(6.dp))
-                                    .clickable(role = Role.Button) { presets = !presets }
-                                    .padding(horizontal = 8.dp, vertical = 5.dp)) {
-                                    Caption(currentProfileName(equalizer), size = 13, maxLines = 1)
-                                }
-                                Spacer(Modifier.weight(1f))
-                                Box(Modifier.border(1.dp, Edge, RoundedCornerShape(8.dp))
-                                    .clickable(role = Role.Button) { page = ConsolePage.SOUND }
-                                    .padding(horizontal = 9.dp, vertical = 6.dp)) {
-                                    Caption(stringResource(R.string.c30_custom_eq), size = 13)
-                                }
-                            }
-                        }
-                        if (equalizer != null) {
-                            ConsoleCurve(equalizer, Modifier.clickable(role = Role.Button) { page = ConsolePage.SOUND })
-                            if (presets) {
-                                equalizer.profiles.forEach { profile ->
-                                    ConsoleRow(profileName(profile)) {
-                                        if (live) vm.equalizer.select(profile)
-                                        presets = false
-                                    }
-                                }
-                            }
-                        } else Caption(stringResource(R.string.c30_eq_unavailable), color = Muted)
+                    MediaCard(onEnable = { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) })
+                    ConsoleCard(gap = 2.dp) {
+                        DashboardRow("sound", stringResource(R.string.c30_sound_eq), eq?.let { currentProfileName(it) }) { page = ConsolePage.SOUND }
+                        DashboardRow("touch", stringResource(R.string.c30_touch)) { page = ConsolePage.CONTROLS }
+                        DashboardRow("device", stringResource(R.string.c30_device_settings)) { page = ConsolePage.DEVICE }
                     }
-                    if (state.supports(Command.MULTIPOINT)) {
+                    if (state.supports(Command.MULTIPOINT) || state.supports(Command.LDAC)) {
                         ConsoleCard(gap = 4.dp) {
-                            val on = state.switch(Command.MULTIPOINT) == true
-                            ConsoleToggle(stringResource(R.string.c30_multipoint), on, live) {
-                                if (!on && state.switch(Command.LDAC) == true) vm.set(Command.LDAC, 0)
-                                vm.set(Command.MULTIPOINT, if (on) 0 else 1)
-                            }
-                            Caption(stringResource(R.string.c30_multipoint_note), color = Muted, size = 13)
+                            if (state.supports(Command.MULTIPOINT)) {
+                                val on = state.switch(Command.MULTIPOINT) == true
+                                ConsoleToggle(stringResource(R.string.c30_multipoint), on, live) {
+                                    if (!on && state.switch(Command.LDAC) == true) vm.set(Command.LDAC, 0)
+                                    vm.set(Command.MULTIPOINT, if (on) 0 else 1)
+                                }
+                                Caption(stringResource(R.string.c30_multipoint_note), color = Muted, size = 13)
+                            } else ConsoleToggle(stringResource(R.string.c30_ldac), state.switch(Command.LDAC) == true, live, toggleLdac)
                         }
-                    } else if (state.supports(Command.LDAC)) {
-                        ConsoleCard { ConsoleToggle(stringResource(R.string.c30_ldac), state.switch(Command.LDAC) == true, live, toggleLdac) }
                     }
                 }
-                MediaCard(onEnable = { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) },
-                    onQuick = { if (device != null) page = ConsolePage.QUICK else page = ConsolePage.SETUP })
             }
             ConsolePage.SETTINGS -> Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                ConsoleCard {
-                    Caption(stringResource(R.string.c30_device_settings), size = 18, weight = FontWeight.SemiBold)
-                    ConsoleRow(stringResource(R.string.c30_dashboard)) { back() }
-                    if (device != null) {
-                        ConsoleRow(stringResource(R.string.c30_quick)) { page = ConsolePage.QUICK }
-                        ConsoleRow(stringResource(R.string.c30_sound_eq)) { page = ConsolePage.SOUND }
-                        ConsoleRow(stringResource(R.string.c30_touch)) { page = ConsolePage.CONTROLS }
-                        ConsoleRow(stringResource(R.string.c30_device_settings)) { page = ConsolePage.DEVICE }
-                    }
-                    ConsoleRow(stringResource(R.string.c30_choose_paired)) { chooseEarbuds() }
+                val media by C30MediaListener.state.collectAsStateWithLifecycle()
+                var overlay by remember { mutableStateOf(Settings.canDrawOverlays(context)) }
+                androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+                    overlay = Settings.canDrawOverlays(context)
                 }
                 ConsoleCard {
-                    Caption(stringResource(R.string.c30_preferences), size = 18, weight = FontWeight.SemiBold)
-                    if (device != null && state.supports(Command.LDAC)) {
-                        ConsoleToggle(stringResource(R.string.c30_ldac), state.switch(Command.LDAC) == true, live, toggleLdac)
-                    }
+                    Caption(stringResource(R.string.c30_preferences), size = 20, weight = FontWeight.SemiBold)
                     LanguageButton(Modifier.fillMaxWidth())
                     LookButton(Modifier.fillMaxWidth())
-                    ConsoleRow(stringResource(R.string.c30_enable_media)) { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
-                    ConsoleRow(stringResource(R.string.c30_bluetooth_settings)) { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+                }
+                ConsoleCard {
+                    Caption("Permissions", size = 20, weight = FontWeight.SemiBold)
+                    DashboardRow("music", stringResource(R.string.c30_enable_media),
+                        if (media.accessGranted) "Enabled" else "Disabled") {
+                        context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                    }
+                }
+                ConsoleCard {
+                    Caption("Mini window", size = 20, weight = FontWeight.SemiBold)
+                    DashboardRow("device", "Display over other apps", if (overlay) "Enabled" else "Disabled") {
+                        context.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            android.net.Uri.parse("package:" + context.packageName)))
+                    }
+                    ConsoleRow("Test mini window") {
+                        context.startActivity(Intent(context, io.github.omegadestroyer.pairfree.status.C30PopupActivity::class.java)
+                            .putExtra("preview", true))
+                    }
+                }
+            }
+            ConsolePage.ABOUT -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                ConsoleCard {
+                    Caption("Peats C30", size = 24, weight = FontWeight.SemiBold)
+                    Caption("Version 0.5.3 Beta", color = Muted)
+                }
+                ConsoleCard {
+                    Caption("Developer", size = 18, weight = FontWeight.SemiBold)
+                    Caption("H-Ossama", size = 16)
+                    DashboardRow("github", "GitHub") {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://github.com/H-Ossama")))
+                    }
+                    DashboardRow("linkedin", "LinkedIn") {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://www.linkedin.com/in/h-oussama")))
+                    }
                 }
             }
             ConsolePage.SETUP -> setup()
@@ -300,40 +334,72 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
                     ConsolePage.CONTROLS -> Tab.CONTROLS
                     else -> Tab.DEVICE
                 }
-                key(tab) { ConnectedScreen(vm, device, live, localSleep, startTab = tab, showTabBar = false) }
+                key(tab) {
+                    androidx.compose.runtime.CompositionLocalProvider(LocalC30Details provides true) {
+                        ConnectedScreen(vm, device, live, localSleep, startTab = tab, showTabBar = false)
+                    }
+                }
             } else back()
         }
     }
     if (page == ConsolePage.MENU) {
-        ConsoleDrawer(onDismiss = { back() }) {
-            ConsoleRow(stringResource(R.string.c30_dashboard)) { back() }
+        ConsoleDrawer(live = live, onDismiss = { page = menuFrom }) {
+            DrawerItem("device", stringResource(R.string.c30_dashboard), selected = menuFrom == ConsolePage.DASHBOARD) { back() }
             if (device != null) {
-                ConsoleRow(stringResource(R.string.c30_quick)) { page = ConsolePage.QUICK }
-                ConsoleRow(stringResource(R.string.c30_sound_eq)) { page = ConsolePage.SOUND }
-                ConsoleRow(stringResource(R.string.c30_touch)) { page = ConsolePage.CONTROLS }
-                ConsoleRow(stringResource(R.string.c30_device_settings)) { page = ConsolePage.DEVICE }
+                DrawerItem("sound", stringResource(R.string.c30_sound_eq)) { page = ConsolePage.SOUND }
+                DrawerItem("touch", stringResource(R.string.c30_touch)) { page = ConsolePage.CONTROLS }
+                DrawerItem("device", stringResource(R.string.c30_device_settings)) { page = ConsolePage.DEVICE }
             }
-            ConsoleRow(stringResource(R.string.c30_choose_paired)) { chooseEarbuds() }
-            ConsoleRow(stringResource(R.string.c30_app_settings)) { page = ConsolePage.SETTINGS }
+            DrawerItem("bluetooth", stringResource(R.string.c30_choose_paired)) { chooseEarbuds() }
+            DrawerItem("settings", stringResource(R.string.c30_app_settings)) { page = ConsolePage.SETTINGS }
+            DrawerItem("info", "About") { page = ConsolePage.ABOUT }
         }
     }
 }
 
 @Composable
-private fun ConsoleDrawer(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+private fun ConsoleDrawer(live: Boolean, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.30f)).clickable(onClick = onDismiss)) {
+        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.38f)).clickable(onClick = onDismiss)) {
+            val shape = RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)
             Column(
-                Modifier.fillMaxHeight().fillMaxWidth(0.80f).background(Surface)
-                    .pointerInput(Unit) { detectTapGestures { } }.verticalScroll(rememberScrollState()).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                Modifier.fillMaxHeight().fillMaxWidth(0.86f).clip(shape).background(Paper)
+                    .pointerInput(onDismiss) {
+                        var distance = 0f
+                        detectHorizontalDragGestures(
+                            onDragStart = { distance = 0f },
+                            onDragEnd = { if (distance < -48.dp.toPx()) onDismiss() },
+                        ) { _, amount -> distance += amount }
+                    }.pointerInput(Unit) { detectTapGestures { } }.verticalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp, vertical = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Caption("SoundBeats", size = 22, weight = FontWeight.SemiBold)
-                Caption("SOUNDPEATS C30", size = 13, color = Muted)
-                Box(Modifier.fillMaxWidth().height(1.dp).background(Edge))
+                Row(Modifier.fillMaxWidth().background(Surface, RoundedCornerShape(24.dp)).padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    C30MediaAssets.Artwork(C30MediaAssets.Image.CASE_OPEN, Modifier.size(64.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Caption("Peats C30", size = 20, weight = FontWeight.SemiBold)
+                        Caption("SOUNDPEATS C30", size = 14, color = Muted)
+                        Caption(stringResource(if (live) R.string.c30_connected else R.string.c30_disconnected),
+                            size = 13, color = if (live) Slate else Muted)
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
                 content()
             }
         }
+    }
+}
+
+@Composable
+private fun DrawerItem(icon: String, label: String, selected: Boolean = false, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(18.dp))
+        .background(if (selected) Soft else Color.Transparent)
+        .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        ConsoleIcon(icon, Modifier.size(22.dp), if (selected) Slate else Muted)
+        Caption(label, Modifier.weight(1f), size = 16, color = if (selected) Slate else Ink,
+            weight = if (selected) FontWeight.SemiBold else FontWeight.Medium)
     }
 }
 
@@ -343,57 +409,54 @@ private fun NoiseCard(
     onNoise: (Int) -> Unit, onGame: (Boolean) -> Unit, onLevel: (Int) -> Unit,
 ) {
     ConsoleCard {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Caption(stringResource(R.string.c30_noise), size = 16, weight = FontWeight.SemiBold)
-            Caption(when (mode) {
-                BudsAncMode.ANC -> stringResource(R.string.c30_anc_description)
-                BudsAncMode.AMBIENT -> stringResource(R.string.c30_ambient)
-                BudsAncMode.OFF -> stringResource(R.string.c30_off)
-                BudsAncMode.UNKNOWN -> stringResource(R.string.c30_noise_hint)
-            }, color = Muted, size = 13)
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(
-                Triple(stringResource(R.string.c30_anc), "anc", mode == BudsAncMode.ANC),
-                Triple(stringResource(R.string.c30_ambient), "ambient", mode == BudsAncMode.AMBIENT),
-                Triple(stringResource(R.string.c30_off), "off", mode == BudsAncMode.OFF),
-                Triple(stringResource(R.string.c30_game), "game", gameMode == true),
-            ).forEachIndexed { index, (label, icon, selected) ->
-                val enabled = live && if (index == 3) state.supports(Command.GAME_MODE) else state.supports(Command.ANC_MODE)
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Column(
-                        Modifier.fillMaxWidth().heightIn(min = 60.dp)
-                            .background(if (selected) Slate else Surface, RoundedCornerShape(9.dp))
-                            .border(1.dp, if (selected) Slate else Edge, RoundedCornerShape(9.dp))
-                            .clickable(enabled = enabled, role = Role.Button) {
-                                if (index == 3) onGame(gameMode != true) else onNoise(listOf(1, 2, 0)[index])
-                            }.padding(horizontal = 2.dp, vertical = 5.dp),
+        Caption(stringResource(R.string.c30_noise), size = 18, weight = FontWeight.SemiBold)
+        val options = listOf(
+            Triple(stringResource(R.string.c30_off), "off", mode == BudsAncMode.OFF),
+            Triple(stringResource(R.string.c30_ambient), "ambient", mode == BudsAncMode.AMBIENT),
+            Triple(stringResource(R.string.c30_anc), "anc", mode == BudsAncMode.ANC),
+        )
+        Box(Modifier.fillMaxWidth()) {
+            Box(Modifier.align(Alignment.TopCenter).padding(horizontal = 40.dp).offset(y = 23.dp)
+                .fillMaxWidth().height(2.dp).background(Edge))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                options.forEachIndexed { index, (label, icon, selected) ->
+                    Column(Modifier.weight(1f).heightIn(min = 80.dp)
+                        .clickable(enabled = live && state.supports(Command.ANC_MODE), role = Role.Button) {
+                            onNoise(listOf(0, 2, 1)[index])
+                        }.semantics { contentDescription = label },
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                    ) {
-                        ConsoleIcon(icon, Modifier.size(22.dp), if (selected) Look.colors.onAccent else Muted)
-                        Spacer(Modifier.height(3.dp))
-                        Caption(label, size = 12, color = if (selected) Look.colors.onAccent else Ink, align = TextAlign.Center)
+                        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Box(Modifier.size(48.dp).clip(RoundedCornerShape(24.dp))
+                            .background(if (selected) Slate else Soft), contentAlignment = Alignment.Center) {
+                            ConsoleIcon(icon, Modifier.size(24.dp), if (selected) Look.colors.onAccent else Muted)
+                        }
+                        Caption(label, size = 13, color = if (selected) Slate else Ink,
+                            weight = if (selected) FontWeight.SemiBold else FontWeight.Normal, align = TextAlign.Center)
                     }
-                    if (index == 3) Caption(stringResource(R.string.c30_low_latency), size = 11, color = Muted, align = TextAlign.Center)
                 }
             }
         }
         val levels = state.levels(Command.TRANSPARENCY_LEVEL)
-        val active = levels.indexOfFirst { it.active }.takeIf { it >= 0 }
-        ConsoleLevel(active, levels.size, live && mode == BudsAncMode.AMBIENT && levels.isNotEmpty()) { index ->
-            levels.getOrNull(index)?.let { onLevel(it.code) }
+        if (mode == BudsAncMode.AMBIENT) {
+            Caption(stringResource(R.string.c30_ambient), size = 14, weight = FontWeight.Medium)
+            if (levels.isNotEmpty()) {
+                ConsoleLevel(levels.indexOfFirst { it.active }.takeIf { it >= 0 }, levels.size, live) { index ->
+                    levels.getOrNull(index)?.let { onLevel(it.code) }
+                }
+            } else {
+                Caption(stringResource(R.string.c30_ambient_unavailable), size = 13, color = Muted)
+            }
         }
-        if (live && mode == BudsAncMode.AMBIENT && levels.isEmpty()) {
-            Caption(stringResource(R.string.c30_ambient_unavailable), size = 12, color = Muted)
+        if (state.supports(Command.GAME_MODE)) {
+            ConsoleToggle(stringResource(R.string.c30_game), gameMode == true, live) { onGame(gameMode != true) }
         }
     }
 }
 
 @Composable
 private fun ConsoleCard(gap: androidx.compose.ui.unit.Dp = 10.dp, content: @Composable ColumnScope.() -> Unit) {
-    val shape = RoundedCornerShape(16.dp)
-    Column(Modifier.fillMaxWidth().shadow(2.dp, shape, clip = false).background(Surface, shape).padding(14.dp),
+    val shape = RoundedCornerShape(28.dp)
+    Column(Modifier.fillMaxWidth().background(Surface, shape).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(gap), content = content)
 }
 
@@ -402,6 +465,19 @@ private fun ConsoleRow(label: String, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).clickable(role = Role.Button, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically) {
         Caption(label, Modifier.weight(1f), weight = FontWeight.Medium)
+        ConsoleIcon("chevron", Modifier.size(18.dp), Muted)
+    }
+}
+
+@Composable
+private fun DashboardRow(icon: String, label: String, detail: String? = null, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(role = Role.Button, onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        ConsoleIcon(icon, Modifier.size(24.dp), Ink)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Caption(label, size = 16, weight = FontWeight.Medium)
+            if (detail != null) Caption(detail, size = 13, color = Muted, maxLines = 1)
+        }
         ConsoleIcon("chevron", Modifier.size(18.dp), Muted)
     }
 }
@@ -484,7 +560,7 @@ private fun ConsoleLevel(active: Int?, count: Int, enabled: Boolean, onChange: (
 
 @Composable
 private fun LevelStep(icon: String, description: String, enabled: Boolean, onClick: () -> Unit) {
-    Box(Modifier.size(38.dp).semantics { contentDescription = description }
+    Box(Modifier.size(48.dp).semantics { contentDescription = description }
         .clickable(enabled = enabled, role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) {
         Box(Modifier.size(22.dp).background(Soft, RoundedCornerShape(50)), contentAlignment = Alignment.Center) {
             ConsoleIcon(icon, Modifier.size(15.dp), if (enabled) Muted else Edge)
@@ -493,57 +569,46 @@ private fun LevelStep(icon: String, description: String, enabled: Boolean, onCli
 }
 
 @Composable
-private fun C30Hero(left: Int?, case: Int?, right: Int?) {
+private fun C30Hero(left: Int?, case: Int?, right: Int?, live: Boolean) {
     val edge = Edge
-    val accent = Slate
-    Row(Modifier.fillMaxWidth().drawBehind {
-        val r = 14.dp.toPx()
-        val length = 28.dp.toPx()
-        val w = size.width
-        val h = size.height
-        val corners = Path().apply {
-            moveTo(0f, length); lineTo(0f, r); quadraticTo(0f, 0f, r, 0f); lineTo(length, 0f)
-            moveTo(w - length, 0f); lineTo(w - r, 0f); quadraticTo(w, 0f, w, r); lineTo(w, length)
-            moveTo(0f, h - length); lineTo(0f, h - r); quadraticTo(0f, h, r, h); lineTo(length, h)
-            moveTo(w - length, h); lineTo(w - r, h); quadraticTo(w, h, w, h - r); lineTo(w, h - length)
-        }
-        drawPath(corners, edge, style = Stroke(1.dp.toPx()))
-    }.padding(horizontal = 6.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        listOf(
-            Triple(C30MediaAssets.Image.LEFT, "L", left),
-            Triple(C30MediaAssets.Image.CASE_OPEN, stringResource(R.string.c30_case), case),
-            Triple(C30MediaAssets.Image.RIGHT, "R", right),
-        ).forEach { (image, label, value) ->
-            val isCase = image == C30MediaAssets.Image.CASE_OPEN
-            Column(Modifier.weight(if (isCase) 1.45f else 1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.fillMaxWidth().height(148.dp), contentAlignment = Alignment.Center) {
-                    C30MediaAssets.Artwork(image, Modifier.fillMaxWidth().height(if (isCase) 148.dp else 108.dp))
-                }
-                Row(Modifier.heightIn(min = 28.dp), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (isCase) ConsoleIcon("battery", Modifier.size(17.dp), Muted)
-                    else Canvas(Modifier.size(17.dp)) {
-                        val stroke = 2.dp.toPx()
-                        drawCircle(edge, (size.width - stroke) / 2, style = Stroke(stroke))
-                        if (value != null) drawArc(accent, -90f, value.coerceIn(0, 100) * 3.6f, false,
-                            topLeft = Offset(stroke / 2, stroke / 2),
-                            size = Size(size.width - stroke, size.height - stroke), style = Stroke(stroke, cap = StrokeCap.Round))
+    val accent = Color(0xFF249B55)
+    Box(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().padding(top = 82.dp)
+            .background(Surface, RoundedCornerShape(28.dp))
+            .padding(start = 20.dp, end = 20.dp, top = 64.dp, bottom = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Caption("SOUNDPEATS C30", size = 21, weight = FontWeight.SemiBold, align = TextAlign.Center)
+            Caption(stringResource(if (live) R.string.c30_connected else R.string.c30_disconnected),
+                size = 14, color = Muted)
+            Spacer(Modifier.height(8.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                listOf("L" to left, stringResource(R.string.c30_case) to case, "R" to right).forEach { (label, value) ->
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Box(Modifier.width(40.dp).height(3.dp).background(edge, RoundedCornerShape(2.dp))) {
+                            if (value != null) Box(Modifier.fillMaxWidth(value.coerceIn(0, 100) / 100f)
+                                .height(3.dp).background(accent, RoundedCornerShape(2.dp)))
+                        }
+                        Caption(label + " " + (value?.let { "$it%" } ?: "—"), size = 14, weight = FontWeight.Medium)
                     }
-                    Caption(label + " · " + (value?.let { it.toString() + "%" } ?: "—"), size = 13, color = Ink,
-                        weight = FontWeight.Medium, maxLines = 1)
                 }
             }
+        }
+        Row(Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(horizontal = 24.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+            C30MediaAssets.Artwork(C30MediaAssets.Image.LEFT, Modifier.weight(1f).height(145.dp))
+            C30MediaAssets.Artwork(C30MediaAssets.Image.CASE_OPEN, Modifier.weight(1.5f).height(145.dp))
+            C30MediaAssets.Artwork(C30MediaAssets.Image.RIGHT, Modifier.weight(1f).height(145.dp))
         }
     }
 }
 
 @Composable
-private fun MediaCard(onEnable: () -> Unit, onQuick: () -> Unit) {
+private fun MediaCard(onEnable: () -> Unit) {
     val media by C30MediaListener.state.collectAsStateWithLifecycle()
-    val shape = RoundedCornerShape(14.dp)
-    Row(Modifier.fillMaxWidth().shadow(2.dp, shape, clip = false).background(Surface, shape)
-        .padding(horizontal = 10.dp, vertical = 6.dp),
+    val shape = RoundedCornerShape(28.dp)
+    Row(Modifier.fillMaxWidth().background(Surface, shape)
+        .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(Modifier.size(40.dp).clip(RoundedCornerShape(8.dp)).background(Soft), contentAlignment = Alignment.Center) {
             val art = media.artwork
@@ -563,54 +628,14 @@ private fun MediaCard(onEnable: () -> Unit, onQuick: () -> Unit) {
             C30MediaListener.playPause()
         }
         MediaAction("next", stringResource(R.string.c30_next), media.available) { C30MediaListener.next() }
-        Column(Modifier.width(62.dp).heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onQuick),
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            ConsoleIcon("up", Modifier.size(17.dp), Muted)
-            Caption(stringResource(R.string.c30_quick), size = 10, color = Muted, align = TextAlign.Center, maxLines = 2)
-        }
+
     }
 }
 
 @Composable
 private fun MediaAction(icon: String, description: String, enabled: Boolean, onClick: () -> Unit) {
-    Box(Modifier.size(40.dp).semantics { contentDescription = description }
+    Box(Modifier.size(48.dp).semantics { contentDescription = description }
         .clickable(enabled = enabled, role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) {
         ConsoleIcon(icon, Modifier.size(22.dp), if (enabled) Ink else Edge)
-    }
-}
-
-@Composable
-private fun ConsoleCurve(eq: io.github.omegadestroyer.pairfree.eq.EqState, modifier: Modifier = Modifier) {
-    val gains = eq.curve
-    val edge = Edge
-    val accent = Slate
-    val surface = Surface
-    Canvas(modifier.fillMaxWidth().height(84.dp).background(surface, RoundedCornerShape(3.dp)).border(1.dp, edge, RoundedCornerShape(3.dp))) {
-        val w = size.width; val h = size.height
-        for (i in 0..6) drawLine(edge, Offset(w*i/6,0f), Offset(w*i/6,h), 1f)
-        for (i in 0..3) drawLine(edge, Offset(0f,h*i/3), Offset(w,h*i/3), 1f)
-        val range = (gains.maxOfOrNull { kotlin.math.abs(it) } ?: 0.0).coerceAtLeast(6.0)
-        val point = { i: Int -> Offset(w * i / (gains.size - 1).coerceAtLeast(1), h/2 - (gains[i]/range*h*0.4).toFloat()) }
-        if (gains.isNotEmpty()) {
-            val path = Path().apply {
-                moveTo(point(0).x, point(0).y)
-                for (i in 1 until gains.size) {
-                    val a = point(i-1); val b = point(i); val mid = (a.x+b.x)/2
-                    cubicTo(mid,a.y,mid,b.y,b.x,b.y)
-                }
-            }
-            val area = Path().apply {
-                addPath(path)
-                lineTo(w, h)
-                lineTo(0f, h)
-                close()
-            }
-            drawPath(area, brush = Brush.verticalGradient(listOf(accent.copy(alpha = 0.22f), accent.copy(alpha = 0.03f))))
-            drawPath(path, accent, style = Stroke(2.dp.toPx()))
-            gains.indices.forEach { i ->
-                drawCircle(surface, 3.dp.toPx(), point(i))
-                drawCircle(accent, 3.dp.toPx(), point(i), style = Stroke(1.5.dp.toPx()))
-            }
-        }
     }
 }

@@ -126,7 +126,7 @@ android {
         targetSdk = 37
         // x.y.z, and the code is x * 1,000,000 + y * 1,000 + z (tools/test_version.py checks it).
         versionCode = 31000
-        versionName = "0.31.0"
+        versionName = "0.5.3 Beta"
         buildConfigField("String[]", "LANGUAGES", builtInLanguages.joinToString(prefix = "{", postfix = "}") { "\"$it\"" })
     }
 
@@ -159,7 +159,7 @@ android {
         create("dev") {
             initWith(getByName("debug"))
             applicationIdSuffix = ".dev"
-            versionNameSuffix = "-dev"
+            versionNameSuffix = ""
             matchingFallbacks += "debug"
             isMinifyEnabled = true
             isShrinkResources = true

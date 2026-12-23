@@ -2,22 +2,21 @@
 
 ## Direction
 
-The C30 Console follows the supplied reference with a centered device header, light gray canvas, slate accents and compact white cards. The default look uses the phone's sans-serif typeface. The dashboard places the supplied artwork between open corner brackets, followed by noise control, the EQ curve, multipoint and a compact media bar. Line icons use a shared 24-unit grid. The menu opens from the left. Device settings retain the existing PairFree screens for sound, touch controls and device options.
+The Wearable look uses a near-white canvas, soft gray surfaces, blue selection indicators, and the Android system sans-serif. The C30 artwork overlaps the battery surface. Controls use a shared set of line icons on a 24-unit grid. The reference image informs the hierarchy and rounded surfaces.
+
+## Dashboard
+
+The header opens navigation and settings. The product artwork sits above the device name, connection status, and battery indicators. Noise modes use a connected row of selectable icons. Ambient volume appears when supported and selected. The media surface provides playback controls when Android notification access is available. Sound, touch, and device settings remain accessible below.
 
 ## Behavior
 
-- Battery values and available controls come from the shared connection state. Unknown values appear as a dash.
-- The C30 does not report lid or insertion state in the known replies. The dashboard and popup use the supplied artwork through `C30MediaAssets`.
-- Ambient levels use the device's reported choices. LDAC and multipoint are switched off in the required order when enabling the other.
-- The ambient percentage represents the position among reported levels. The control remains unavailable when the device does not report levels.
-- The optional media card reads active media sessions after the user grants Android notification access. The app does not read notification contents.
-- The C30 Console is the default look. The existing appearance and language selectors remain available in app settings.
+- Unknown battery values use a dash.
+- Noise controls are disabled while disconnected.
+- LDAC and multipoint retain their existing conflict handling.
+- The system font scales with Android accessibility settings.
+- The Wearable palette includes light and dark variants. Other available looks remain selectable.
 
-## Physical verification
+## Verification
 
-- [ ] Check the dashboard, menu and settings at the phone's normal and large font sizes.
-- [ ] Connect and verify battery values, ANC, Ambient, Off and Game Mode.
-- [ ] Check ambient levels, EQ presets and custom EQ, touch controls and device settings.
-- [ ] Check the LDAC and multipoint conflict in both directions.
-- [ ] Optionally grant notification access and check track information, play/pause and next.
-- [ ] Check reconnect and the persistent notification and popup from earlier phases.
+- Build the Android app and check the dashboard on a connected device.
+- Verify noise modes, ambient volume, equalizer, touch controls, and settings with connected C30 earbuds.

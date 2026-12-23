@@ -89,30 +89,31 @@ private fun PermissionScreen(onResult: (Boolean) -> Unit) {
     }
     val context = LocalContext.current
     Column(
-        Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(stringResource(R.string.permission_title), style = Look.type.title)
-        Text(stringResource(R.string.permission_body), color = Look.colors.secondaryText)
-        AppButton(
-            stringResource(R.string.permission_allow),
-            { launcher.launch(Manifest.permission.BLUETOOTH_CONNECT) },
-            Modifier.fillMaxWidth(),
-            primary = true,
-        )
-        LanguageButton(Modifier.fillMaxWidth())
-        LookButton(Modifier.fillMaxWidth())
+        Text("Peats C30", style = Look.type.title)
+        Panel {
+            androidx.compose.foundation.layout.Row(
+                Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center,
+            ) {
+                C30MediaAssets.Artwork(C30MediaAssets.Image.CASE_OPEN,
+                    Modifier.size(width = 200.dp, height = 160.dp))
+            }
+            Text(stringResource(R.string.permission_title), style = Look.type.title)
+            Text(stringResource(R.string.permission_body), color = Look.colors.secondaryText)
+            AppButton(
+                stringResource(R.string.permission_allow),
+                { launcher.launch(Manifest.permission.BLUETOOTH_CONNECT) },
+                Modifier.fillMaxWidth(), primary = true,
+            )
+        }
         if (denied) {
             Text(stringResource(R.string.permission_denied), color = Look.colors.secondaryText)
             AppButton(
                 stringResource(R.string.permission_settings),
-                {
-                    context.startActivity(
-                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)),
-                    )
-                },
+                { context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.fromParts("package", context.packageName, null))) },
                 Modifier.fillMaxWidth(),
             )
         }
@@ -256,7 +257,7 @@ private fun MissingDevice(vm: AppViewModel) {
 }
 
 @Composable
-private fun PairedRow(device: Paired, connecting: Boolean, onConnect: () -> Unit) {
+internal fun PairedRow(device: Paired, connecting: Boolean, onConnect: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(device.shownName, Modifier.weight(1f), style = Look.type.heading)
         if (connecting) {

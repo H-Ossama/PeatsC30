@@ -1,22 +1,50 @@
 {
-  "name": "C30 Console",
+  "name": "Wearable",
   "order": 0,
   "light": {
-    "background": "#F0F1F3",
-    "panel": "#FAFAFB",
+    "background": "#FAFAFC",
+    "panel": "#E9E9EC",
     "raised": "#FFFFFF",
-    "hairline": "#D0D6DC",
-    "text": "#202932",
-    "secondary_text": "#52616D",
-    "label": "#52616D",
-    "accent": "#526B80",
+    "hairline": "#D2D3D8",
+    "text": "#181A1F",
+    "secondary_text": "#555B66",
+    "label": "#555B66",
+    "accent": "#2869ED",
     "on_accent": "#FFFFFF",
-    "destructive": "#A4472E",
-    "highlight": "#E3E8ED",
-    "art_fill": "#E3E8ED",
-    "art_accent": "#627C92"
+    "destructive": "#B3261E",
+    "highlight": "#DCE7FC",
+    "art_fill": "#DDE5F1",
+    "art_accent": "#5074B3"
   },
-  "type": { "text": "system", "numbers": "system", "label_caps": false },
-  "shape": { "hairline": 1, "corner": 16, "small_corner": 10, "panel_border": false, "selected_fill": true },
-  "art": { "style": "line", "stroke": 1.5 }
+  "type": {
+    "text": "system",
+    "numbers": "system",
+    "label_caps": false
+  },
+  "shape": {
+    "hairline": 1,
+    "corner": 24,
+    "small_corner": 14,
+    "panel_border": false,
+    "selected_fill": true
+  },
+  "art": {
+    "style": "line",
+    "stroke": 1.0
+  },
+  "dark": {
+    "background": "#101114",
+    "panel": "#1C1E23",
+    "raised": "#292C33",
+    "hairline": "#383C45",
+    "text": "#F1F2F6",
+    "secondary_text": "#B7BCC7",
+    "label": "#B7BCC7",
+    "accent": "#A9C7FF",
+    "on_accent": "#102F64",
+    "destructive": "#FFB4AB",
+    "highlight": "#263B60",
+    "art_fill": "#343E50",
+    "art_accent": "#A9C7FF"
+  }
 }

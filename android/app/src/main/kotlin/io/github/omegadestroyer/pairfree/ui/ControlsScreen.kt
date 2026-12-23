@@ -4,6 +4,10 @@ import io.github.omegadestroyer.pairfree.brands.modelOf
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -65,7 +69,7 @@ internal fun ControlsScreen(
     if (kind == Controls.ROWS) {
         // Every other brand's touch settings come as generic rows from its driver.
         TabContent {
-            Text(stringResource(R.string.tab_controls), style = Look.type.title)
+            if (!LocalC30Details.current) Text(stringResource(R.string.tab_controls), style = Look.type.title)
             if (settings.none { it.tab == SettingTab.CONTROLS }) {
                 Text(stringResource(R.string.no_controls), color = Look.colors.secondaryText)
             }
@@ -82,14 +86,18 @@ internal fun ControlsScreen(
     val inverted = (model ?: modelOf(device, state))?.touchInverted == true
 
     TabContent {
-        Text(stringResource(R.string.tab_controls), style = Look.type.title)
+        if (!LocalC30Details.current) Text(stringResource(R.string.tab_controls), style = Look.type.title)
         if (!hasKeys && !hasTouchSwitch) {
             Text(stringResource(R.string.no_controls), color = Look.colors.secondaryText)
         }
         if (hasKeys) {
-            Physical {
-                PairDrawing(side)
-                Physical { Segmented(Side.entries, side, { sideName(it) }, { side = it }) }
+            if (LocalC30Details.current) {
+                Physical { C30SidePicker(side) { side = it } }
+            } else {
+                Physical {
+                    PairDrawing(side)
+                    Physical { Segmented(Side.entries, side, { sideName(it) }, { side = it }) }
+                }
             }
             val gestures = remember(side, keys) {
                 GestureKind.entries.mapNotNull { kind ->
@@ -159,7 +167,7 @@ private fun SoundcoreControls(device: Paired, state: EarbudState, touch: Soundco
     val twoSides = touch?.groups.orEmpty().any { (_, buttons) -> buttons.any { it.side == TouchSide.RIGHT } }
 
     TabContent {
-        Text(stringResource(R.string.tab_controls), style = Look.type.title)
+        if (!LocalC30Details.current) Text(stringResource(R.string.tab_controls), style = Look.type.title)
         if (touch == null) {
             Label(stringResource(R.string.reading))
         } else if (touch.isEmpty) {
@@ -288,6 +296,28 @@ private fun FixedRow(title: String, value: String) {
     ) {
         Text(title, Modifier.weight(1f))
         Text(value, color = Look.colors.secondaryText)
+    }
+}
+
+@Composable
+private fun C30SidePicker(side: Side, onSelect: (Side) -> Unit) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Side.entries.forEach { item ->
+            val selected = item == side
+            Column(
+                Modifier.weight(1f).clip(RoundedCornerShape(24.dp))
+                    .background(if (selected) Look.colors.highlight else Look.colors.panel)
+                    .selectable(selected = selected, role = Role.RadioButton) { onSelect(item) },
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                C30MediaAssets.Artwork(
+                    if (item == Side.LEFT) C30MediaAssets.Image.LEFT else C30MediaAssets.Image.RIGHT,
+                    Modifier.fillMaxWidth().height(100.dp),
+                )
+                Text(sideName(item), color = if (selected) Look.colors.accent else Look.colors.text)
+            }
+        }
     }
 }
 
