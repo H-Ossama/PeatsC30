@@ -123,12 +123,6 @@ class Hub(private val app: Application) {
 
     val c30Repository = io.github.omegadestroyer.pairfree.status.C30Repository(connection, scope)
 
-    init {
-        scope.launch {
-            connection.status.collect { io.github.omegadestroyer.pairfree.status.C30Diagnostics.event("Connection: ${it.javaClass.simpleName}") }
-        }
-    }
-
     /**
      * Whether the phone's digital assistant is Google's, as Samsung's plugin decides it for the Buds4
      * family's touch-and-hold option. Android may not let an app read the setting; Google is then assumed.

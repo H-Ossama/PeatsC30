@@ -337,7 +337,7 @@ internal fun dbText(db: Double): String {
  * is larger and its label amber. A preset is drawn the same way, on a wider scale if it needs one.
  */
 @Composable
-internal fun EqGraph(eq: EqState, selected: Int, editable: Boolean, onSelect: (Int) -> Unit, onGain: (Int, Double) -> Unit) {
+private fun EqGraph(eq: EqState, selected: Int, editable: Boolean, onSelect: (Int) -> Unit, onGain: (Int, Double) -> Unit) {
     val c = Look.colors
     val measurer = rememberTextMeasurer()
     val axis = Look.type.label.copy(letterSpacing = 0.sp, color = c.label)

@@ -175,7 +175,6 @@ class SppLink @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT) constru
             sentBytes += frame.size
         }
         lastWrite = SystemClock.elapsedRealtime()
-        io.github.omegadestroyer.pairfree.status.C30Diagnostics.frame("TX", frame)
         log?.let { log ->
             val frames = FrameParser().feed(frame)
             if (frames.isEmpty()) log("send ${frame.joinToString("") { "%02x".format(it) }}") else frames.forEach { log("send ${it.summary()}") }
@@ -186,16 +185,11 @@ class SppLink @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT) constru
     /** The bytes of each read, as they come. Ends with an IOException when the channel closes. */
     override fun reads(): Flow<ByteArray> = flow {
         val buffer = ByteArray(1024)
-        val diagnosticsParser = FrameParser()
         val input = socket.inputStream
         while (true) {
             val n = input.read(buffer)
             if (n < 0) throw IOException("channel closed")
             receivedBytes += n
-            for (frame in diagnosticsParser.feed(buffer.copyOf(n))) {
-                io.github.omegadestroyer.pairfree.status.C30Diagnostics.frame("RX",
-                    io.github.omegadestroyer.pairfree.protocol.Frame.build(frame.command, frame.payload, frame.vendor))
-            }
             emit(buffer.copyOf(n))
         }
     }.flowOn(Dispatchers.IO)
