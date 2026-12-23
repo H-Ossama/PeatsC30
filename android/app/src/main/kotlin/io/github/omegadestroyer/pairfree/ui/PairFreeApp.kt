@@ -75,8 +75,7 @@ fun PairFreeApp(vm: AppViewModel = viewModel()) {
                 CaptureScreen(capture, vm, earbuds.firmware?.code.takeIf { status is LinkStatus.Connected })
             }
             !hasPermission -> PermissionScreen(vm::onPermissionResult)
-            shown != null -> ConnectedScreen(vm, shown, live = current is LinkStatus.Connected, localSleep = localSleep)
-            else -> NotConnectedScreen(vm, current)
+            else -> C30App(vm, shown, current) { PermissionScreen(vm::onPermissionResult) }
         }
     }
 }

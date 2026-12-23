@@ -15,6 +15,11 @@ internal object C30MediaAssets {
     enum class Image { LEFT, CASE_OPEN, RIGHT }
     val files = mapOf(Image.LEFT to "c30_left.png", Image.CASE_OPEN to "c30_case_open.png", Image.RIGHT to "c30_right.png")
     const val FRAME_PATTERN = "frame_%03d.webp"
+    fun slotLabel(image: Image): String = when (image) {
+        Image.LEFT -> "L PNG"
+        Image.CASE_OPEN -> "CASE PNG"
+        Image.RIGHT -> "R PNG"
+    }
 
     @Composable
     fun Placeholder(image: Image, modifier: Modifier = Modifier) {

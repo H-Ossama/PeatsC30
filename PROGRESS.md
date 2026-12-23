@@ -102,3 +102,31 @@ Channel `c30_connection` uses low importance, no badge, and a silent ongoing not
 - [ ] Tap the persistent notification and confirm the same card opens.
 - [ ] Lock and unlock the phone, reconnect the earbuds, and check the popup and notification.
 - [ ] Revoke overlay permission and confirm the notification opens the dialog fallback.
+
+## Phase 4 — Minimalist Compose screens
+
+### Navigation
+
+- Dashboard → C30 card → Device Settings
+- Device Settings → information icon → Diagnostics
+- Back returns to the previous screen.
+
+The settings hero uses a 1.4-second placeholder animation, then crossfades to three battery slots. Scroll progress scales, translates and fades the hero beneath the fixed header. Connected state uses an illustrative open placeholder because the C30 does not report lid position.
+
+Noise controls and LDAC/multipoint switches use the shared connection. Ambient volume remains disabled because no C30 volume field is confirmed. The EQ graph and presets use PairFree's equalizer state. Now Playing requires the user to enable notification-listener access for Android's media-session API.
+
+Diagnostics keeps the latest 50 SPP frames and recent connection transitions in memory. Copy Log places the displayed data on the clipboard. Charging and in-case flags remain unavailable.
+
+### Verification
+
+`assembleDebug`, `:app:testDebugUnitTest` and `:protocol:test` passed. No screenshots or emulator tests were run.
+
+### Manual S24 Ultra checklist
+
+- [ ] Open the dashboard, connect the C30 and enter Device Settings.
+- [ ] Check the intro, three battery slots, scroll shrink and fixed header.
+- [ ] Test noise modes, game mode, EQ presets and graph editing.
+- [ ] Toggle LDAC and multipoint and confirm the conflict behavior.
+- [ ] Enable media-session access if desired and test playback controls.
+- [ ] Open Diagnostics, check live frames and transitions, and verify Copy Log.
+- [ ] Check back navigation and the popup after locking and unlocking.
