@@ -1,0 +1,7 @@
+#include "resource.h"
+
+IDI_APP ICON "assets/app.ico"
+IDR_LEFT RCDATA "assets/left.png"
+IDR_RIGHT RCDATA "assets/right.png"
+IDR_CASE RCDATA "assets/case_open.png"
+IDR_LOGO RCDATA "assets/logo.png"
