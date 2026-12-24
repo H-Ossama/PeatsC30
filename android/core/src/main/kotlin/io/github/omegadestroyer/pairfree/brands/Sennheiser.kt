@@ -140,7 +140,7 @@ class SennheiserDriver(host: DriverHost, private val device: Paired) : TalkDrive
                 appendLine("Firmware:        ${old.firmware ?: "unknown"}")
                 reportApp(info)
                 appendLine()
-                appendLine("The last answer to each property PairFree read (name: payload as hex):")
+                appendLine("The last answer to each property PeatsC30 read (name: payload as hex):")
                 reportReplies(old.replies)
             }
         }
@@ -152,7 +152,7 @@ class SennheiserDriver(host: DriverHost, private val device: Paired) : TalkDrive
                 appendLine("Firmware:        ${old.firmware ?: "unknown"}")
                 reportApp(info)
                 appendLine()
-                appendLine("The last answer to each property PairFree read (name: payload as hex):")
+                appendLine("The last answer to each property PeatsC30 read (name: payload as hex):")
                 reportReplies(old.replies)
             }
         }
@@ -164,7 +164,7 @@ class SennheiserDriver(host: DriverHost, private val device: Paired) : TalkDrive
             appendLine("Firmware:        ${session.firmware ?: "unknown"}")
             reportApp(info)
             appendLine()
-            appendLine("The last answer to each property PairFree read (name: payload as hex):")
+            appendLine("The last answer to each property PeatsC30 read (name: payload as hex):")
             reportReplies(session.replies)
         }
     }

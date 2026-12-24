@@ -129,6 +129,14 @@ class EarbudsConnection(
         if (_status.value is LinkStatus.Connected) (driver as? SoundpeatsDriver)?.pollTelemetry()
     }
 
+    fun refreshWaterDrain() {
+        if (_status.value is LinkStatus.Connected) (driver as? SoundpeatsDriver)?.refreshWaterDrain()
+    }
+
+    fun refreshTouchControls() {
+        if (_status.value is LinkStatus.Connected) (driver as? SoundpeatsDriver)?.refreshTouchControls()
+    }
+
     fun cancelTelemetryPoll() {
         (driver as? SoundpeatsDriver)?.cancelTelemetryPoll()
     }

@@ -52,6 +52,7 @@ internal fun DeviceScreen(
     onSealCheck: () -> Unit = {},
     onSleepSounds: (() -> Unit)? = null,
     localSleep: LocalSleepSelection? = null,
+    appPreferences: (@Composable () -> Unit)? = null,
 ) {
     var picker by remember { mutableStateOf<Picker?>(null) }
     var confirmReset by remember { mutableStateOf(false) }
@@ -65,7 +66,8 @@ internal fun DeviceScreen(
     val c = Look.colors
 
     TabContent {
-        Panel {
+        appPreferences?.invoke()
+        if (appPreferences == null) Panel {
             Text(shownName, style = Look.type.title)
             state.firmware?.let {
                 Label(stringResource(R.string.firmware, it.version))
@@ -151,10 +153,9 @@ internal fun DeviceScreen(
                     color = c.secondaryText,
                 )
                 AppButton(
-                    stringResource(R.string.water_drain_start),
-                    { actions.set(Command.WATER_DRAIN, 1) },
+                    stringResource(if (draining) R.string.c30_drain_stop else R.string.water_drain_start),
+                    { actions.set(Command.WATER_DRAIN, if (draining) 0 else 1) },
                     Modifier.fillMaxWidth(),
-                    enabled = !draining,
                 )
             }
         }
@@ -204,8 +205,10 @@ internal fun DeviceScreen(
             AppButton(copyReport, { choosingReport = true }, Modifier.fillMaxWidth())
             if (copied) Text(stringResource(R.string.report_copied), style = Look.type.small, color = c.secondaryText)
             AppButton(stringResource(R.string.capture_open), actions::openCapture, Modifier.fillMaxWidth())
-            LanguageButton(Modifier.fillMaxWidth())
-            LookButton(Modifier.fillMaxWidth())
+            if (appPreferences == null) {
+                LanguageButton(Modifier.fillMaxWidth())
+                LookButton(Modifier.fillMaxWidth())
+            }
             // Factory reset is known for SoundPEATS only so far.
             if (Brands[device.brand].hasFactoryReset) {
                 AppButton(stringResource(R.string.factory_reset), { confirmReset = true }, Modifier.fillMaxWidth(), destructive = true)

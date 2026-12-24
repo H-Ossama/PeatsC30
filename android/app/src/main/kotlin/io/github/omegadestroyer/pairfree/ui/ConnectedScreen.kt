@@ -80,7 +80,12 @@ internal enum class Tab(@StringRes val title: Int) {
 
 /** The tabs for connected earbuds. [live] is false while the channel is being reopened; the last state stays. */
 @Composable
-internal fun ConnectedScreen(vm: AppViewModel, device: Paired, live: Boolean, localSleep: LocalSleepSelection, startTab: Tab = Tab.HOME, showTabBar: Boolean = true) {
+internal fun ConnectedScreen(vm: AppViewModel, device: Paired, live: Boolean, localSleep: LocalSleepSelection, startTab: Tab = Tab.HOME, showTabBar: Boolean = true, appPreferences: (@Composable () -> Unit)? = null) {
+    LaunchedEffect(device.address, live, startTab) {
+        if (live && startTab == Tab.CONTROLS && device.brand == Brand.SOUNDPEATS) {
+            vm.connection.refreshTouchControls()
+        }
+    }
     val state by vm.connection.state.collectAsStateWithLifecycle()
     val model = remember(device, state.firmware?.code, state.firmware?.text, state.supports(Command.BATTERY_RIGHT)) { modelOf(device, state) }
     LaunchedEffect(device.address, model) { vm.openEqualizer(device, model) }
@@ -101,7 +106,10 @@ internal fun ConnectedScreen(vm: AppViewModel, device: Paired, live: Boolean, lo
     StatusPrompts(prompt, device.address, vm::statusPromptDone)
     ConnectedScreen(
         device, state, vm, eq, vm.equalizer, live = live, touch = soundcore?.let(SoundcoreTouch::of), settings = settings,
-        status = status?.takeIf { it.address == device.address }, localSleep = localSleep, startTab = startTab, showTabBar = showTabBar,
+        status = status?.takeIf { it.address == device.address }, localSleep = localSleep, startTab = startTab, showTabBar = showTabBar, appPreferences = appPreferences,
+        onRetryControls = {
+            if (device.brand == Brand.SOUNDPEATS) vm.connection.refreshTouchControls() else vm.connect(device)
+        },
     )
 }
 
@@ -124,6 +132,8 @@ internal fun ConnectedScreen(
     status: StatusUi? = null,
     localSleep: LocalSleepSelection? = null,
     showTabBar: Boolean = true,
+    onRetryControls: (() -> Unit)? = null,
+    appPreferences: (@Composable () -> Unit)? = null,
 ) {
     var tab by rememberSaveable { mutableStateOf(startTab) }
     var fitTest by rememberSaveable { mutableStateOf(false) }
@@ -204,8 +214,8 @@ internal fun ConnectedScreen(
                     onHearingTest = if (samsungHearing || qcyHearing != null || jblPersonifi != null || soundcoreHearing != null || soundcoreHearId5 != null || oneplusTest != null || hearing != null) ({ hearingTest = true }) else null,
                     onFinder = if (eq != null && eq.target.hasCustom) ({ finder = true }) else null,
                 )
-                Tab.CONTROLS -> ControlsScreen(device, state, actions, touch, settings, model)
-                Tab.DEVICE -> DeviceScreen(device, state, model, actions, settings, status, { fitTest = true }, { sealCheck = true }, if (uploader != null) ({ sleepSounds = true }) else null, localSleep)
+                Tab.CONTROLS -> ControlsScreen(device, state, actions, touch, settings, model, onRetryControls)
+                Tab.DEVICE -> DeviceScreen(device, state, model, actions, settings, status, { fitTest = true }, { sealCheck = true }, if (uploader != null) ({ sleepSounds = true }) else null, localSleep, appPreferences)
             }
         }
         if (showTabBar) TabBar(tab) { tab = it }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="c30_preferences_permissions">Berechtigungen</string>
+    <string name="c30_preferences_window">Minifenster</string>
+    <string name="c30_preferences_overlay">Über anderen Apps anzeigen</string>
+    <string name="c30_preferences_on">Aktiviert</string>
+    <string name="c30_preferences_off">Deaktiviert</string>
+    <string name="c30_preferences_test">Minifenster testen</string>
+    <string name="c30_drain_stop">Wasserentfernung stoppen</string>
+    <string name="c30_drain_active">Wasserentfernung läuft</string>
+    <string name="c30_drain_ready">Bereit</string>
+    <string name="c30_drain_visual_note">Darstellung des Entfernungssignals</string>
+    <string name="c30_drain_unavailable">Verbinde kompatible Ohrhörer, um Wasser zu entfernen.</string>
+</resources>

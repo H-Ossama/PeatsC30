@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="c30_preferences_permissions">Autorisations</string>
+    <string name="c30_preferences_window">Mini-fenêtre</string>
+    <string name="c30_preferences_overlay">Afficher par-dessus les autres applications</string>
+    <string name="c30_preferences_on">Activé</string>
+    <string name="c30_preferences_off">Désactivé</string>
+    <string name="c30_preferences_test">Tester la mini-fenêtre</string>
+    <string name="c30_drain_stop">Arrêter l\'évacuation de l\'eau</string>
+    <string name="c30_drain_active">Évacuation en cours</string>
+    <string name="c30_drain_ready">Prêt</string>
+    <string name="c30_drain_visual_note">Illustration du signal d’évacuation</string>
+    <string name="c30_drain_unavailable">Connectez des écouteurs compatibles pour utiliser cette fonction.</string>
+</resources>

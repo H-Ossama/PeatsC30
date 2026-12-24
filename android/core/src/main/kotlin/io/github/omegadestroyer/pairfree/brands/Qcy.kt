@@ -155,7 +155,7 @@ class QcyDriver(host: DriverHost, private val device: Paired) : TalkDriver<ByteA
             appendLine("Firmware:        ${session.firmware ?: "unknown"}")
             reportApp(info)
             appendLine()
-            appendLine("The last value of each item and characteristic PairFree read (item or name: value as hex):")
+            appendLine("The last value of each item and characteristic PeatsC30 read (item or name: value as hex):")
             reportReplies(session.replies)
         }
     }

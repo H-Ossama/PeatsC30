@@ -112,7 +112,7 @@ class SamsungDriver(host: DriverHost, private val device: Paired) : TalkDriver<B
             appendLine("The earbuds' full state (message 97, revision ${session.status?.revision ?: "?"}, ${payload?.size ?: 0} bytes), as hex:")
             appendLine(payload?.reportHex() ?: "no state yet")
             appendLine()
-            appendLine("As PairFree read it:")
+            appendLine("As PeatsC30 read it:")
             session.status?.values?.forEach { (k, v) -> appendLine("  $k = $v") }
         }
     }

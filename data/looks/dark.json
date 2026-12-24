@@ -1,21 +1,6 @@
 {
-  "name": "Wearable",
+  "name": "Dark",
   "order": 0,
-  "light": {
-    "background": "#FAFAFC",
-    "panel": "#E9E9EC",
-    "raised": "#FFFFFF",
-    "hairline": "#D2D3D8",
-    "text": "#181A1F",
-    "secondary_text": "#555B66",
-    "label": "#555B66",
-    "accent": "#2869ED",
-    "on_accent": "#FFFFFF",
-    "destructive": "#B3261E",
-    "highlight": "#DCE7FC",
-    "art_fill": "#DDE5F1",
-    "art_accent": "#5074B3"
-  },
   "type": {
     "text": "system",
     "numbers": "system",

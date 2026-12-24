@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="c30_preferences_permissions">Permissions</string>
+    <string name="c30_preferences_window">Mini window</string>
+    <string name="c30_preferences_overlay">Display over other apps</string>
+    <string name="c30_preferences_on">Enabled</string>
+    <string name="c30_preferences_off">Disabled</string>
+    <string name="c30_preferences_test">Test mini window</string>
+    <string name="c30_drain_stop">Stop water drain</string>
+    <string name="c30_drain_active">Draining</string>
+    <string name="c30_drain_ready">Ready</string>
+    <string name="c30_drain_visual_note">Illustration of the drain signal</string>
+    <string name="c30_drain_unavailable">Connect supported earbuds to use water drain.</string>
+</resources>

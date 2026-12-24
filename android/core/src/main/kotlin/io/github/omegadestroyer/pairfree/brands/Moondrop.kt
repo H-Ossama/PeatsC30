@@ -194,7 +194,7 @@ internal class MoondropDriver(host: DriverHost, private val product: MoondropMod
                 appendLine("Last sent:       ${session.sentFrames.joinToString(" ").ifEmpty { "nothing" }}")
             }
             appendLine()
-            appendLine("The last answer to each command PairFree read (feature:command: payload as hex):")
+            appendLine("The last answer to each command PeatsC30 read (feature:command: payload as hex):")
             if (session != null) for ((id, bytes) in session.answered) appendLine("  $id: ${hex(bytes)}")
             (any as? MoondropSpvSession)?.let { spv -> for ((id, bytes) in spv.answered) appendLine("  ${id.toString(16)}: ${hex(bytes)}") }
         }

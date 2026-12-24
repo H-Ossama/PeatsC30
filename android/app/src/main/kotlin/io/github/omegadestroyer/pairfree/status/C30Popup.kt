@@ -66,11 +66,12 @@ internal class C30PopupCard(context: Context, private val dismiss: () -> Unit) :
         setPadding(context.dp(28), context.dp(22), context.dp(28), context.dp(28))
         elevation = context.dp(4).toFloat()
         isClickable = true
+        addView(DragHandle(context, muted), LayoutParams(LayoutParams.MATCH_PARENT, context.dp(20)))
         val header = LinearLayout(context).apply {
             gravity = Gravity.CENTER_VERTICAL
             addView(label("SOUNDPEATS C30", 23f, ink, true).apply { gravity = Gravity.START or Gravity.CENTER_VERTICAL },
                 LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
-            addView(action("Done", dismiss), LayoutParams(context.dp(64), context.dp(44)))
+            addView(CountdownClose(context, ink, muted, accent, dismiss), LayoutParams(context.dp(48), context.dp(48)))
         }
         addView(header)
         connection.apply { textSize = 14f; setTextColor(muted); gravity = Gravity.START }
@@ -123,6 +124,50 @@ internal class C30PopupCard(context: Context, private val dismiss: () -> Unit) :
         addView(reconnect, LayoutParams(LayoutParams.MATCH_PARENT, context.dp(48)).apply { topMargin = context.dp(8) })
     }
 
+    private var downX = 0f
+    private var downY = 0f
+    private var dragging = false
+    private val slop = android.view.ViewConfiguration.get(context).scaledTouchSlop
+
+    override fun onInterceptTouchEvent(event: android.view.MotionEvent): Boolean {
+        when (event.actionMasked) {
+            android.view.MotionEvent.ACTION_DOWN -> {
+                downX = event.rawX
+                downY = event.rawY
+                dragging = false
+            }
+            android.view.MotionEvent.ACTION_MOVE -> {
+                val dy = event.rawY - downY
+                if (dy > slop && dy > kotlin.math.abs(event.rawX - downX)) {
+                    dragging = true
+                    return true
+                }
+            }
+        }
+        return super.onInterceptTouchEvent(event)
+    }
+
+    override fun onTouchEvent(event: android.view.MotionEvent): Boolean {
+        when (event.actionMasked) {
+            android.view.MotionEvent.ACTION_MOVE -> {
+                if (!dragging) {
+                    val dy = event.rawY - downY
+                    dragging = dy > slop && dy > kotlin.math.abs(event.rawX - downX)
+                }
+                if (!dragging) return super.onTouchEvent(event)
+                translationY = (event.rawY - downY).coerceAtLeast(0f)
+                return true
+            }
+            android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> if (dragging) {
+                dragging = false
+                if (event.actionMasked == android.view.MotionEvent.ACTION_UP && translationY > context.dp(64)) dismiss()
+                else animate().translationY(0f).setDuration(180).start()
+                return true
+            }
+        }
+        return super.onTouchEvent(event)
+    }
+
     fun render(state: BudsUiState) {
         connection.text = if (state.isConnected) {
             listOfNotNull(context.getString(R.string.c30_connected), state.codec).joinToString(" · ")
@@ -144,6 +189,109 @@ internal class C30PopupCard(context: Context, private val dismiss: () -> Unit) :
             item.alpha = if (state.isConnected) 1f else 0.5f
         }
         reconnect.visibility = if (state.isConnected) View.GONE else View.VISIBLE
+    }
+}
+
+/** A subtle hint that the card can be pulled downward. */
+private class DragHandle(context: Context, private val tint: Int) : View(context) {
+    private val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+    private var progress = 0f
+    private var animator: android.animation.ValueAnimator? = null
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if (android.animation.ValueAnimator.areAnimatorsEnabled()) {
+            animator = android.animation.ValueAnimator.ofFloat(0f, 1f, 1f, 0f).apply {
+                duration = 1600
+                startDelay = 700
+                repeatMode = android.animation.ValueAnimator.RESTART
+                repeatCount = android.animation.ValueAnimator.INFINITE
+                interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+                addUpdateListener { progress = it.animatedValue as Float; invalidate() }
+                start()
+            }
+        }
+    }
+
+    override fun onDetachedFromWindow() {
+        animator?.cancel()
+        animator = null
+        super.onDetachedFromWindow()
+    }
+
+    override fun onDraw(canvas: android.graphics.Canvas) {
+        super.onDraw(canvas)
+        val x = width / 2f
+        val y = height / 2f
+        val half = context.dp(18).toFloat()
+        val bend = context.dp(5).toFloat() * progress
+        paint.color = tint
+        paint.alpha = 170
+        paint.style = android.graphics.Paint.Style.STROKE
+        paint.strokeWidth = context.dp(4).toFloat()
+        paint.strokeCap = android.graphics.Paint.Cap.ROUND
+        paint.strokeJoin = android.graphics.Paint.Join.ROUND
+        val path = android.graphics.Path().apply {
+            moveTo(x - half, y - bend / 2)
+            lineTo(x, y + bend / 2)
+            lineTo(x + half, y - bend / 2)
+        }
+        canvas.drawPath(path, paint)
+    }
+}
+
+/** Close button and elapsed-time indicator, shared by overlay and fallback window. */
+private class CountdownClose(
+    context: Context, private val ink: Int, private val track: Int, private val accent: Int,
+    private val close: () -> Unit,
+) : View(context) {
+    private val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+    private var deadline = 0L
+    private val tick = object : Runnable {
+        override fun run() {
+            val remaining = deadline - android.os.SystemClock.elapsedRealtime()
+            if (remaining <= 0) { close(); return }
+            invalidate()
+            postDelayed(this, 100)
+        }
+    }
+    init {
+        contentDescription = "Close popup"
+        isClickable = true
+        setOnClickListener { close() }
+    }
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        deadline = android.os.SystemClock.elapsedRealtime() + 30_000
+        post(tick)
+    }
+    override fun onDetachedFromWindow() {
+        removeCallbacks(tick)
+        super.onDetachedFromWindow()
+    }
+    override fun onDraw(canvas: android.graphics.Canvas) {
+        super.onDraw(canvas)
+        val remaining = (deadline - android.os.SystemClock.elapsedRealtime()).coerceIn(0L, 30_000L)
+        val cx = width / 2f
+        val cy = height / 2f
+        val r = minOf(cx, cy) - context.dp(4)
+        paint.style = android.graphics.Paint.Style.STROKE
+        paint.strokeWidth = context.dp(3).toFloat()
+        paint.strokeCap = android.graphics.Paint.Cap.ROUND
+        paint.color = track
+        paint.alpha = 90
+        canvas.drawCircle(cx, cy, r, paint)
+        paint.color = when {
+            remaining < 5_000 -> Color.rgb(220, 55, 55)
+            remaining < 15_000 -> Color.rgb(238, 145, 30)
+            else -> accent
+        }
+        canvas.drawArc(cx-r, cy-r, cx+r, cy+r, -90f, remaining / 30_000f * 360f, false, paint)
+        paint.color = ink
+        paint.strokeWidth = context.dp(2).toFloat()
+        val d = context.dp(7).toFloat()
+        canvas.drawLine(cx-d, cy-d, cx+d, cy+d, paint)
+        canvas.drawLine(cx-d, cy+d, cx+d, cy-d, paint)
     }
 }
 

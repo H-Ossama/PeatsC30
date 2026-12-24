@@ -35,7 +35,7 @@
     <string name="c30_eq_unavailable">Equalizer unavailable until the device reports its settings.</string>
     <string name="c30_connections">Connections</string>
     <string name="c30_multipoint">Multipoint Connection</string>
-    <string name="c30_multipoint_note">Note: Enabling multipoint temporarily disables LDAC.</string>
+    <string name="c30_multipoint_note">LDAC and dual-device connection cannot be enabled together. Enabling either turns the other off.</string>
     <string name="c30_ldac">LDAC</string>
     <string name="c30_more">More controls</string>
     <string name="c30_touch">Touch controls</string>

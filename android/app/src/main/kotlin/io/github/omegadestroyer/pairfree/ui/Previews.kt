@@ -108,22 +108,6 @@ private fun FitTestPreview() {
 
 // The other looks (data/looks), on the two screens that show the most of a look: the drawings and the equalizer.
 
-@Preview(widthDp = 390, heightDp = 844, backgroundColor = 0xFFF4F2ED, showBackground = true)
-@Composable
-private fun HomeStudioLightPreview() = Connected(Tab.HOME, look = "studio-light")
-
-@Preview(widthDp = 390, heightDp = 844, backgroundColor = 0xFFF4F2ED, showBackground = true)
-@Composable
-private fun SoundStudioLightPreview() = Connected(Tab.SOUND, look = "studio-light")
-
-@Preview(widthDp = 390, heightDp = 844, showBackground = true)
-@Composable
-private fun HomeMaterialYouPreview() = Connected(Tab.HOME, look = "material-you")
-
-@Preview(widthDp = 390, heightDp = 844, showBackground = true)
-@Composable
-private fun SoundMaterialYouPreview() = Connected(Tab.SOUND, look = "material-you")
-
 @Preview(widthDp = 390, heightDp = 844, backgroundColor = 0xFFEEF3EF, showBackground = true)
 @Composable
 private fun HomeSketchbookPreview() = Connected(Tab.HOME, look = "sketchbook")

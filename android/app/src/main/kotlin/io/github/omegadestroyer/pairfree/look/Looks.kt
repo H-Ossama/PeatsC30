@@ -90,7 +90,7 @@ data class LookSpec(
 object Looks {
     val ALL: List<LookSpec> = BUILT_IN_LOOKS
 
-    const val DEFAULT = "c30-console"
+    const val DEFAULT = "dark"
     private const val PREFS = "pairfree"
     private const val KEY = "look"
 
@@ -98,7 +98,7 @@ object Looks {
 
     private fun stored(context: Context): LookSpec {
         val id = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-        return ALL.firstOrNull { it.id == id } ?: ALL.firstOrNull { it.id == DEFAULT } ?: ALL.first()
+        return ALL.firstOrNull { it.id == (if (id == "c30-console") "dark" else id) } ?: ALL.firstOrNull { it.id == DEFAULT } ?: ALL.first()
     }
 
     /** The chosen look, and every later choice. */

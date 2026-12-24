@@ -134,17 +134,8 @@ internal fun SoundScreen(
         // Profiles: Stock, presets, saved, and New. The row opens at the one on the earbuds.
         DetailSection {
             if (LocalC30Details.current) Label(stringResource(R.string.tab_sound))
-            val chips = rememberLazyListState()
-            LaunchedEffect(Unit) {
-                val on = eq.profiles.indexOf(eq.selected ?: eq.basis)
-                if (on > 0) chips.scrollToItem(on)
-            }
-            LazyRow(state = chips, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(eq.profiles, key = { it.id }) { profile ->
-                    Chip(profileName(profile), eq.selected == profile) { actions.select(profile) }
-                }
-                if (eq.target.hasCustom) item { Chip(stringResource(R.string.eq_new), selected = false) { actions.startNew() } }
-            }
+            PresetStrip(eq, actions)
+            if (eq.target.hasCustom) Chip(stringResource(R.string.eq_new), selected = false) { actions.startNew() }
             Label(stringResource(R.string.eq_on_earbuds, currentProfileName(eq)))
             val stock = eq.profiles.firstOrNull { it.id == io.github.omegadestroyer.pairfree.eq.EqProfile.STOCK }
             if (stock != null && LocalC30Details.current) {

@@ -156,7 +156,7 @@ abstract class BrandDriver(protected val host: DriverHost) {
 
     /** The first lines of every device report. */
     protected fun StringBuilder.reportHead(info: ReportInfo, bluetoothName: Boolean = true) {
-        appendLine("PairFree device report")
+        appendLine("PeatsC30 device report")
         appendLine("Paste this whole report into a new issue at")
         appendLine("${info.issues} to help check")
         appendLine("this model. It holds no serial number, address or other personal data.")
@@ -166,7 +166,7 @@ abstract class BrandDriver(protected val host: DriverHost) {
 
     /** The app, phone and time lines of a device report. */
     protected fun StringBuilder.reportApp(info: ReportInfo, phone: Boolean = false) {
-        appendLine("App:             PairFree ${info.version}")
+        appendLine("App:             PeatsC30 ${info.version}")
         appendLine("OS:              ${if (phone) info.osAndPhone else info.os}")
         appendLine("Captured:        ${info.date}")
     }

@@ -129,7 +129,7 @@ class SkullcandyGaiaDriver(host: DriverHost, private val device: Paired) : TalkD
             appendLine("Model:           ${t.product.name}")
             reportApp(info)
             appendLine()
-            appendLine("The last payload to each GAIA command PairFree asked (command, then the bytes):")
+            appendLine("The last payload to each GAIA command PeatsC30 asked (command, then the bytes):")
             reportReplies(t.replies)
         }
     }
@@ -166,7 +166,7 @@ class SkullcandyQualcommDriver(host: DriverHost, private val device: Paired) : T
             appendLine("Model:           ${t.product.name}")
             reportApp(info)
             appendLine()
-            appendLine("The last payload to each frame type PairFree asked (type, then the bytes):")
+            appendLine("The last payload to each frame type PeatsC30 asked (type, then the bytes):")
             reportReplies(t.replies)
         }
     }

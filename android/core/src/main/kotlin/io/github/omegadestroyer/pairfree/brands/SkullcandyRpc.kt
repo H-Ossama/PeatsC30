@@ -107,7 +107,7 @@ class SkullcandyRpcDriver(host: DriverHost, private val device: Paired) : TalkDr
             appendLine("Requests the earbuds refused (service.method: status):")
             t.failures.forEach { (k, v) -> appendLine("  ${k.first}.${k.second}: $v") }
             appendLine()
-            appendLine("The last reply body to each request PairFree sent (service.method, then the bytes):")
+            appendLine("The last reply body to each request PeatsC30 sent (service.method, then the bytes):")
             reportReplies(t.replies)
         }
     }

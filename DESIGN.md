@@ -1,22 +1,21 @@
-# SoundBeats design
+# PeatsC30 design
 
 ## Direction
 
-The Wearable look uses a near-white canvas, soft gray surfaces, blue selection indicators, and the Android system sans-serif. The C30 artwork overlaps the battery surface. Controls use a shared set of line icons on a 24-unit grid. The reference image informs the hierarchy and rounded surfaces.
+The C30 artwork anchors the dashboard and Settings. Compact controls, rounded surfaces and clear state indicators keep everyday listening actions easy to scan.
+
+## Settings
+
+Settings combines app preferences and device configuration. The device identity appears first, followed by language, theme, permissions and mini-window options. Device controls and maintenance remain available on the same screen. The theme picker shows all three choices with the current selection marked.
+
+## Themes
+
+Dark, White and Sketchbook share the same navigation and controls. Theme definitions live in `data/looks`. Text follows Android font scaling.
 
 ## Dashboard
 
-The header opens navigation and settings. The product artwork sits above the device name, connection status, and battery indicators. Noise modes use a connected row of selectable icons. Ambient volume appears when supported and selected. The media surface provides playback controls when Android notification access is available. Sound, touch, and device settings remain accessible below.
-
-## Behavior
-
-- Unknown battery values use a dash.
-- Noise controls are disabled while disconnected.
-- LDAC and multipoint retain their existing conflict handling.
-- The system font scales with Android accessibility settings.
-- The Wearable palette includes light and dark variants. Other available looks remain selectable.
+The header provides navigation and Bluetooth access. Battery indicators show reported values, and noise controls appear alongside media and equalizer controls. Touch controls have their own entry.
 
 ## Verification
 
-- Build the Android app and check the dashboard on a connected device.
-- Verify noise modes, ambient volume, equalizer, touch controls, and settings with connected C30 earbuds.
+Build the Android app and check the dashboard and Settings on a connected device. Verify theme selection, language selection and available device controls.

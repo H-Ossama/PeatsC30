@@ -82,7 +82,7 @@ class EarfunDriver(host: DriverHost, private val device: Paired) : TalkDriver<By
             appendLine("Firmware:        ${session.firmware ?: "unknown"}")
             reportApp(info)
             appendLine()
-            appendLine("The last answer to each read PairFree sent (command: payload as hex):")
+            appendLine("The last answer to each read PeatsC30 sent (command: payload as hex):")
             reportReplies(session.replies)
         }
     }

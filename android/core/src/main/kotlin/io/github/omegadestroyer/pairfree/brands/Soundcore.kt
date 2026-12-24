@@ -305,7 +305,7 @@ class SoundcoreDriver(host: DriverHost, private val device: Paired) : TalkDriver
     override fun report(info: ReportInfo): String? {
         val session = session ?: return null
         return buildString {
-            appendLine("PairFree device report")
+            appendLine("PeatsC30 device report")
             appendLine("Paste this whole report into a new issue at")
             appendLine("${info.issues} to help add support")
             appendLine("for this model. The serial number's Bluetooth address is masked.")

@@ -239,7 +239,7 @@ internal class KzDriver(host: DriverHost, private val product: KzModel?) : TalkD
             appendLine("Bytes received:  ${t.received} (${t.framesRead} messages read)${if (first.isEmpty()) "" else ", starting $first"}")
             appendLine("Last sent:       ${t.sentFrames.joinToString(" ").ifEmpty { "nothing" }}")
             appendLine()
-            appendLine("The last answer to each read PairFree made (id: payload as hex):")
+            appendLine("The last answer to each read PeatsC30 made (id: payload as hex):")
             for ((id, bytes) in t.answered) appendLine("  $id: ${hex(bytes)}")
         }
     }

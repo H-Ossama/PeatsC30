@@ -294,7 +294,7 @@ class JblDriver(host: DriverHost, private val device: Paired) : TalkDriver<JblFr
             }
             reportApp(info)
             appendLine()
-            appendLine("The last answer to each of PairFree's reads (command, with the status type or feature id:")
+            appendLine("The last answer to each of PeatsC30's reads (command, with the status type or feature id:")
             appendLine("payload as hex; the device info's name and address are blanked):")
             reportReplies(session.replies)
         }
@@ -313,7 +313,7 @@ class AvneraDriver(host: DriverHost, private val device: Paired) : TalkDriver<Av
             appendLine("Model:           ${talk.model.name}")
             reportApp(info)
             appendLine()
-            appendLine("The last answer to each of PairFree's reads (the key, then the buffer as hex):")
+            appendLine("The last answer to each of PeatsC30's reads (the key, then the buffer as hex):")
             reportReplies(talk.replies.mapKeys { it.key.toString() })
         }
     }

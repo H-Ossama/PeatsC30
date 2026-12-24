@@ -271,7 +271,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         val app = getApplication<Application>()
         val version = app.packageManager.getPackageInfo(app.packageName, 0).versionName
         val phone = "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
-        return UnlistedReport.text(missing.device, missing.verdict, "PairFree $version", phone, ISSUES, hub.lastScan?.text())
+        return UnlistedReport.text(missing.device, missing.verdict, "PeatsC30 $version", phone, ISSUES, hub.lastScan?.text())
     }
 
     /**
@@ -282,7 +282,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         val attempt = (connection.status.value as? LinkStatus.Failed)?.attempt ?: return null
         val app = getApplication<Application>()
         val version = app.packageManager.getPackageInfo(app.packageName, 0).versionName
-        return ConnectionReport.text(ConnectionReport.Attempt(attempt.name, listOf("App" to "PairFree $version") + attempt.facts, attempt.steps), ISSUES)
+        return ConnectionReport.text(ConnectionReport.Attempt(attempt.name, listOf("App" to "PeatsC30 $version") + attempt.facts, attempt.steps), ISSUES)
     }
 
     /**
@@ -409,20 +409,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         val version = app.packageManager.getPackageInfo(app.packageName, 0).versionName
         val first = (named.map { it.second.timeMicros }).minOrNull()
         return buildString {
-            appendLine("PairFree recording from the official app")
+            appendLine("PeatsC30 recording from the official app")
             appendLine("Paste this whole report into a new issue at")
             appendLine("$ISSUES so this model's controls and")
             appendLine("equalizer can be added. It holds no names, addresses or other personal data.")
             appendLine()
             appendLine("Model:     ${captureModel(done)}")
-            appendLine("App:       PairFree $version")
+            appendLine("App:       PeatsC30 $version")
             appendLine("Phone:     Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER} ${Build.MODEL}")
             // Snoop log times are the phone's local time (SnoopScanner.Found).
             if (first != null) appendLine("Recorded:  ${DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").format(Instant.ofEpochMilli(first / 1000).atOffset(ZoneOffset.UTC))}, phone's local time")
             RecordingReport.sections(done.reads, ownReads(done), named, compact, done.vendorNames.zip(done.vendor)).forEach(::appendLine)
             ownVendorReport(done)?.let { (name, lines) ->
                 appendLine()
-                appendLine("---- PairFree's own device report for $name ----")
+                appendLine("---- PeatsC30's own device report for $name ----")
                 lines.forEach(::appendLine)
             }
             if (done.vendor.isNotEmpty()) {
@@ -495,7 +495,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
 
         /** GitHub refuses links much longer than this; a longer report is pasted instead. */
         const val MAX_LINK = 8000
-        const val PASTE_HERE = "Paste the report that PairFree copied here."
+        const val PASTE_HERE = "Paste the report that PeatsC30 copied here."
 
         const val KEY_RECORD_OPENED = "record_opened"
 

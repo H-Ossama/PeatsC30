@@ -155,7 +155,7 @@ private class BaseusDriver(host: DriverHost, private val product: BaseusProduct?
             }
             if (replies.isNotEmpty()) {
                 appendLine()
-                appendLine("The last answer to each read PairFree made (command: payload as hex); the paired devices' list is left out:")
+                appendLine("The last answer to each read PeatsC30 made (command: payload as hex); the paired devices' list is left out:")
                 reportReplies(replies)
             }
             reportApp(info)

@@ -62,19 +62,19 @@ class CambridgeDriver(host: DriverHost, private val device: Paired) : TalkDriver
     override fun report(info: ReportInfo): String? {
         connectSession?.let { c ->
             return buildString {
-                appendLine("PairFree device report")
+                appendLine("PeatsC30 device report")
                 appendLine("Bluetooth name:  ${info.name}")
                 appendLine("Brand:           Cambridge Audio (Melomania Connect)")
                 appendLine("Model:           ${c.model.name}")
                 appendLine("Firmware:        ${c.firmware ?: "unknown"}")
                 reportApp(info)
-                appendLine("Only known fields from PairFree's own reads follow; addresses are never read.")
+                appendLine("Only known fields from PeatsC30's own reads follow; addresses are never read.")
                 reportReplies(c.replies.mapKeys { it.key })
             }
         }
         val session = session ?: return null
         return buildString {
-            appendLine("PairFree device report")
+            appendLine("PeatsC30 device report")
             appendLine("Bluetooth name:  ${info.name}")
             appendLine("Brand:           Cambridge Audio (legacy Melomania)")
             appendLine("Model:           ${session.model.name}")

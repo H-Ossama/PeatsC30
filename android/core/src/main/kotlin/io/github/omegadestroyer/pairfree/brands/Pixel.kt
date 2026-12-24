@@ -85,7 +85,7 @@ class PixelDriver(host: DriverHost, private val device: Paired) : TalkDriver<Pix
             appendLine("Firmware:        ${session.firmware ?: "unknown"}")
             reportApp(info)
             appendLine()
-            appendLine("The last answer to each read PairFree sent (setting N: the field as protobuf, or the error")
+            appendLine("The last answer to each read PeatsC30 sent (setting N: the field as protobuf, or the error")
             appendLine("status the earbuds gave; the battery and firmware as protobuf):")
             reportReplies(session.replies)
             if (session.refused.isNotEmpty()) appendLine("Settings the earbuds do not have: ${session.refused.joinToString(", ")}")

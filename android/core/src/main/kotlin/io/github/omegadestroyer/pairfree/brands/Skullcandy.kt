@@ -216,7 +216,7 @@ class SkullcandyDriver(host: DriverHost, private val device: Paired) : TalkDrive
             appendLine("RACE channel:    ${if (raceTalk == null) "none" else "open"}")
             reportApp(info)
             appendLine()
-            appendLine("The last answer to each line PairFree sent (line, then the reply lines):")
+            appendLine("The last answer to each line PeatsC30 sent (line, then the reply lines):")
             reportReplies(s.replies)
         }
     }
@@ -255,7 +255,7 @@ class SkullcandyBesDriver(host: DriverHost, private val device: Paired) : TalkDr
             appendLine("Key agreed:      ${if (t.secured) "yes" else if (t.refused) "refused" else "no"}")
             reportApp(info)
             appendLine()
-            appendLine("The last decrypted reply to each command PairFree sent (command, then the reply):")
+            appendLine("The last decrypted reply to each command PeatsC30 sent (command, then the reply):")
             reportReplies(t.replies)
         }
     }

@@ -32,6 +32,7 @@ import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.brands.Brands
 import io.github.omegadestroyer.pairfree.brands.Controls
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.bluetooth.Brand
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.CustomKeys
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
@@ -60,6 +61,7 @@ internal fun ControlsScreen(
     touch: SoundcoreTouch? = null,
     settings: List<SettingGroup> = emptyList(),
     model: Model? = null,
+    onRetryControls: (() -> Unit)? = null,
 ) {
     val kind = Brands[device.brand].controls
     if (kind == Controls.SOUNDCORE) {
@@ -71,7 +73,12 @@ internal fun ControlsScreen(
         TabContent {
             if (!LocalC30Details.current) Text(stringResource(R.string.tab_controls), style = Look.type.title)
             if (settings.none { it.tab == SettingTab.CONTROLS }) {
-                Text(stringResource(R.string.no_controls), color = Look.colors.secondaryText)
+                if (device.brand == Brand.APPLE && onRetryControls != null) {
+                    Text(stringResource(R.string.apple_controls_waiting), color = Look.colors.secondaryText)
+                    AppButton(stringResource(R.string.apple_controls_retry), onRetryControls, Modifier.fillMaxWidth())
+                } else {
+                    Text(stringResource(R.string.no_controls), color = Look.colors.secondaryText)
+                }
             }
             SettingGroups(settings, SettingTab.CONTROLS, actions::changeSetting)
         }
@@ -88,7 +95,12 @@ internal fun ControlsScreen(
     TabContent {
         if (!LocalC30Details.current) Text(stringResource(R.string.tab_controls), style = Look.type.title)
         if (!hasKeys && !hasTouchSwitch) {
-            Text(stringResource(R.string.no_controls), color = Look.colors.secondaryText)
+            if (device.brand == Brand.SOUNDPEATS && onRetryControls != null) {
+                Text(stringResource(R.string.touch_controls_waiting), color = Look.colors.secondaryText)
+                AppButton(stringResource(R.string.touch_controls_refresh), onRetryControls, Modifier.fillMaxWidth())
+            } else {
+                Text(stringResource(R.string.no_controls), color = Look.colors.secondaryText)
+            }
         }
         if (hasKeys) {
             if (LocalC30Details.current) {

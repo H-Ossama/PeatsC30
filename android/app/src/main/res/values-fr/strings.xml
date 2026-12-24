@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-      PairFree's text, all of it: the one file a translation is made from (docs/TRANSLATING.md).
+      PeatsC30's text, all of it: the one file a translation is made from (docs/TRANSLATING.md).
       A translation is a copy of this file at res/values-<language code>/strings.xml with the texts changed and the
       names left as they are. Keep the placeholders (%1$s, %2$d, %%) and the escapes (\' \" \n). Leave out the entries
       marked translatable="false". An entry a translation leaves out shows in English, so a partial translation works.
@@ -17,20 +17,17 @@
     <string name="app_look">Apparence : %1$s</string>
     <string name="app_look_title">Apparence</string>
     <!-- The looks' names, one per file in data/looks (docs/LOOKS.md). Proper names: a translation may keep them. -->
-    <string name="look_studio">Studio</string>
-    <string name="look_studio_light">Studio clair</string>
-    <string name="look_material_you">Material You</string>
     <string name="look_sketchbook">Sketchbook</string>
-    <!-- Home tab, when PairFree can reach the earbuds' settings but the phone is not playing sound through them (issue #48). -->
+    <!-- Home tab, when PeatsC30 can reach the earbuds' settings but the phone is not playing sound through them (issue #48). -->
     <string name="sound_link_title">Ce téléphone ne diffuse pas le son via ces écouteurs</string>
     <string name="sound_link_connected">Ils sont connectés, mais Android envoie le son ailleurs.</string>
-    <string name="sound_link_none">PairFree peut accéder à leurs paramètres, mais Android ne les a pas connectés pour le son. Cela arrive lorsqu’un autre appareil les utilise.</string>
+    <string name="sound_link_none">PeatsC30 peut accéder à leurs paramètres, mais Android ne les a pas connectés pour le son. Cela arrive lorsqu’un autre appareil les utilise.</string>
     <string name="sound_link_use">Utiliser pour le son sur ce téléphone</string>
     <string name="sound_link_asked">Android a reçu la demande de basculer. Si rien ne change dans quelques secondes, choisissez-les dans les paramètres Bluetooth.</string>
     <string name="sound_link_refused">Android n’a pas accepté la demande sur ce téléphone. Choisissez-les dans les paramètres Bluetooth.</string>
 
     <string name="permission_title">Accès Bluetooth</string>
-    <string name="permission_body">PairFree communique avec vos écouteurs via Bluetooth, et Android vous demande de l’autoriser. Plus tard, il pourra demander deux choses supplémentaires, toutes deux uniquement pour sa notification d’état et toutes deux facultatives : afficher des notifications, et lier PairFree à vos écouteurs afin que la notification puisse apparaître lorsqu’ils se connectent.</string>
+    <string name="permission_body">PeatsC30 communique avec vos écouteurs via Bluetooth, et Android vous demande de l’autoriser. Plus tard, il pourra demander deux choses supplémentaires, toutes deux uniquement pour sa notification d’état et toutes deux facultatives : afficher des notifications, et lier PeatsC30 à vos écouteurs afin que la notification puisse apparaître lorsqu’ils se connectent.</string>
     <string name="permission_allow">Autoriser l’accès Bluetooth</string>
     <string name="permission_denied">Sans accès Bluetooth, l’application ne peut pas accéder à vos écouteurs.</string>
     <string name="permission_settings">Ouvrir les paramètres de l’application</string>
@@ -51,30 +48,30 @@
     <string name="desktop_start_minimized">Démarrer réduit</string>
     <string name="desktop_on_off">%1$s : %2$s</string>
     <string name="desktop_settings_file">Fichier de paramètres : %1$s</string>
-    <string name="desktop_close_question">Que doit faire le bouton de fermeture ? Oui réduit PairFree dans la zone de notification, où il continue de fonctionner ; Non ferme l’application. Vous pouvez changer ce choix dans Paramètres.</string>
-    <string name="desktop_tray_open">Ouvrir PairFree</string>
+    <string name="desktop_close_question">Que doit faire le bouton de fermeture ? Oui réduit PeatsC30 dans la zone de notification, où il continue de fonctionner ; Non ferme l’application. Vous pouvez changer ce choix dans Paramètres.</string>
+    <string name="desktop_tray_open">Ouvrir PeatsC30</string>
     <string name="desktop_tray_exit">Quitter</string>
     <string name="desktop_tray_disconnect">Déconnecter</string>
     <string name="desktop_tray_noise">Contrôle du bruit</string>
     <string name="desktop_tray_sound">Profil sonore</string>
-    <string name="desktop_test_no_volume">PairFree ne peut pas régler le volume de cet ordinateur, ce dont le test a besoin. Sous Linux, il utilise la commande pactl (PulseAudio ou PipeWire) et l’un des outils paplay, pw-play ou aplay.</string>
+    <string name="desktop_test_no_volume">PeatsC30 ne peut pas régler le volume de cet ordinateur, ce dont le test a besoin. Sous Linux, il utilise la commande pactl (PulseAudio ou PipeWire) et l’un des outils paplay, pw-play ou aplay.</string>
     <string name="desktop_fit_quiet">Avant de commencer, arrêtez tout autre son joué sur cet ordinateur (musique, vidéo, appel) : cela fausserait le test.</string>
     <string name="desktop_fit_sound_playing">Un son est en cours de lecture sur cet ordinateur. Arrêtez-le avant de commencer le test.</string>
     <string name="desktop_update_title">Mises à jour</string>
-    <string name="desktop_update_toggle">Vérifier si une nouvelle version est disponible au démarrage de PairFree</string>
+    <string name="desktop_update_toggle">Vérifier si une nouvelle version est disponible au démarrage de PeatsC30</string>
     <string name="desktop_update_question_title">Vérifier les mises à jour ?</string>
-    <string name="desktop_update_question">PairFree peut vérifier si une nouvelle version est disponible sur GitHub au démarrage. Il ne consulte que la page des versions de GitHub, et n’envoie rien à votre sujet ni sur vos écouteurs. Vous pouvez changer ce choix dans Paramètres.</string>
+    <string name="desktop_update_question">PeatsC30 peut vérifier si une nouvelle version est disponible sur GitHub au démarrage. Il ne consulte que la page des versions de GitHub, et n’envoie rien à votre sujet ni sur vos écouteurs. Vous pouvez changer ce choix dans Paramètres.</string>
     <string name="desktop_update_yes">Vérifier les mises à jour</string>
     <string name="desktop_update_no">Ne pas vérifier</string>
     <string name="desktop_update_check_now">Vérifier maintenant</string>
     <string name="desktop_update_checking">Vérification…</string>
-    <string name="desktop_update_latest">PairFree est à jour.</string>
+    <string name="desktop_update_latest">PeatsC30 est à jour.</string>
     <string name="desktop_update_available">La version %1$s est disponible.</string>
     <string name="desktop_update_install">Installer et redémarrer</string>
     <string name="desktop_update_installing">Téléchargement et vérification de la nouvelle version…</string>
     <string name="desktop_update_failed">Impossible de vérifier ou d’installer une mise à jour : %1$s</string>
     <string name="desktop_update_open_page">Ouvrir la page de la version</string>
-    <string name="desktop_update_no_key">Cette copie de PairFree n’a pas de clé pour vérifier les téléchargements, elle ne peut donc pas installer une mise à jour elle-même.</string>
+    <string name="desktop_update_no_key">Cette copie de PeatsC30 n’a pas de clé pour vérifier les téléchargements, elle ne peut donc pas installer une mise à jour elle-même.</string>
     <string name="desktop_update_sidebar">Mise à jour disponible</string>
     <string name="no_paired">Aucun écouteur pris en charge n’est appairé. Appairez-les d’abord dans les paramètres Bluetooth.</string>
     <string name="bluetooth_off">Le Bluetooth est désactivé.</string>
@@ -84,11 +81,11 @@
     <string name="failed_could_not_open_airpods">Impossible d’accéder aux commandes de %1$s. Vérifiez qu’ils sont connectés pour l’audio (dans vos oreilles ou le boîtier ouvert), puis réessayez.</string>
     <string name="failed_lost">La connexion à %1$s a été interrompue.</string>
     <string name="failed_bluetooth_off">Le Bluetooth est désactivé.</string>
-    <string name="failed_no_permission">L’accès Bluetooth est désactivé pour PairFree.</string>
+    <string name="failed_no_permission">L’accès Bluetooth est désactivé pour PeatsC30.</string>
     <string name="failed_needs_newer_android">Les paramètres de %1$s nécessitent Android 17 sur ce téléphone. Avant Android 17, le Bluetooth d’Android n’ouvre leur canal que sur les Pixel avec Android 16 QPR3 et sur les téléphones OnePlus, OPPO et realme avec Android 16.</string>
-    <string name="failed_hidden_by_android">Cette version d’Android masque aux applications le socket Bluetooth dont les paramètres de %1$s ont besoin, même après que PairFree a demandé à Android de le lui montrer uniquement (aucun root n’est utilisé). Envoyez le rapport de connexion pour que le projet puisse voir ce que fait ce téléphone.</string>
-    <string name="failed_not_found">PairFree n’a pas trouvé %1$s à proximité via Bluetooth. Sortez les écouteurs du boîtier, vérifiez qu’ils sont connectés pour l’audio, fermez l’application officielle, puis réessayez.</string>
-    <string name="failed_no_scan_permission">Pour accéder à %1$s, PairFree doit le rechercher à proximité via Bluetooth, ce qui nécessite votre autorisation pour trouver les appareils à proximité. PairFree ne l’utilise jamais pour votre localisation.</string>
+    <string name="failed_hidden_by_android">Cette version d’Android masque aux applications le socket Bluetooth dont les paramètres de %1$s ont besoin, même après que PeatsC30 a demandé à Android de le lui montrer uniquement (aucun root n’est utilisé). Envoyez le rapport de connexion pour que le projet puisse voir ce que fait ce téléphone.</string>
+    <string name="failed_not_found">PeatsC30 n’a pas trouvé %1$s à proximité via Bluetooth. Sortez les écouteurs du boîtier, vérifiez qu’ils sont connectés pour l’audio, fermez l’application officielle, puis réessayez.</string>
+    <string name="failed_no_scan_permission">Pour accéder à %1$s, PeatsC30 doit le rechercher à proximité via Bluetooth, ce qui nécessite votre autorisation pour trouver les appareils à proximité. PeatsC30 ne l’utilise jamais pour votre localisation.</string>
 
     <string name="connected">Connecté</string>
     <string name="reconnecting">Reconnexion…</string>
@@ -146,16 +143,16 @@
     <string name="needs_ldac_off">Désactivez le LDAC pour utiliser ceci</string>
     <string name="ldac_phone_note">Votre téléphone choisit le codec. Sur les téléphones Samsung, vérifiez aussi que le LDAC est activé pour ces écouteurs dans les paramètres Bluetooth du téléphone.</string>
     <string name="ldac_on_title">Activez aussi le LDAC sur le téléphone</string>
-    <string name="ldac_on_body">Les écouteurs proposent maintenant le LDAC, mais c’est votre téléphone qui choisit le codec utilisé. Sur les téléphones Samsung, ouvrez les paramètres Bluetooth, appuyez sur l’engrenage à côté de ces écouteurs et vérifiez que le LDAC y est activé. D’autres téléphones peuvent avoir un commutateur similaire, comme Audio HD. Android ne permet pas à PairFree de voir quel codec le téléphone utilise.</string>
+    <string name="ldac_on_body">Les écouteurs proposent maintenant le LDAC, mais c’est votre téléphone qui choisit le codec utilisé. Sur les téléphones Samsung, ouvrez les paramètres Bluetooth, appuyez sur l’engrenage à côté de ces écouteurs et vérifiez que le LDAC y est activé. D’autres téléphones peuvent avoir un commutateur similaire, comme Audio HD. Android ne permet pas à PeatsC30 de voir quel codec le téléphone utilise.</string>
     <string name="close">Fermer</string>
     <string name="ldac_or_multipoint">Sur ces écouteurs, le LDAC et les deux appareils s’alternent : activer l’un désactive l’autre. Les écouteurs se reconnectent à chaque fois, ce qui prend quelques secondes.</string>
 
     <string name="sound_profile">Son</string>
-    <string name="eq_soundcore_unchecked">PairFree ne connaît pas encore l’égaliseur de ce modèle. Un enregistrement de l’application Soundcore le réglant, envoyé depuis le bouton ci-dessous, l’ajoute pour tout le monde.</string>
-    <string name="report_only_title">PairFree ne peut pas encore lire ces écouteurs</string>
-    <string name="report_only_note">L’application Soundcore liste ce modèle, mais PairFree ne sait pas encore où se trouvent sa batterie et ses paramètres. Copiez le rapport d’appareil dans l’onglet Appareil et envoyez-le : il contient ce que les écouteurs ont répondu, et les ajoute pour tout le monde.</string>
-    <string name="eq_unconfirmed">Pas encore essayé sur ce modèle : PairFree envoie l’égaliseur tel que le code d’OpenSCQ30 le fournit. Si le son ne change pas comme indiqué, un enregistrement de l’application officielle le réglant corrige cela pour tout le monde.</string>
-    <string name="eq_unavailable">PairFree ne prend pas encore en charge l’égaliseur pour ces écouteurs. Si vous voulez modifier les réglages d’égaliseur, vous pouvez contribuer au projet en appuyant sur le bouton ci-dessous. Cela prend quelques minutes avec l’application officielle PeatsAudio.</string>
+    <string name="eq_soundcore_unchecked">PeatsC30 ne connaît pas encore l’égaliseur de ce modèle. Un enregistrement de l’application Soundcore le réglant, envoyé depuis le bouton ci-dessous, l’ajoute pour tout le monde.</string>
+    <string name="report_only_title">PeatsC30 ne peut pas encore lire ces écouteurs</string>
+    <string name="report_only_note">L’application Soundcore liste ce modèle, mais PeatsC30 ne sait pas encore où se trouvent sa batterie et ses paramètres. Copiez le rapport d’appareil dans l’onglet Appareil et envoyez-le : il contient ce que les écouteurs ont répondu, et les ajoute pour tout le monde.</string>
+    <string name="eq_unconfirmed">Pas encore essayé sur ce modèle : PeatsC30 envoie l’égaliseur tel que le code d’OpenSCQ30 le fournit. Si le son ne change pas comme indiqué, un enregistrement de l’application officielle le réglant corrige cela pour tout le monde.</string>
+    <string name="eq_unavailable">PeatsC30 ne prend pas encore en charge l’égaliseur pour ces écouteurs. Si vous voulez modifier les réglages d’égaliseur, vous pouvez contribuer au projet en appuyant sur le bouton ci-dessous. Cela prend quelques minutes avec l’application officielle PeatsAudio.</string>
     <!-- The name an imported EQ profile gets when its file gives none. -->
     <string name="eq_imported_name">Importé</string>
     <string name="eq_stock">Original</string>
@@ -182,14 +179,14 @@
     <string name="eq_exported">Fichier de profil enregistré.</string>
     <string name="eq_export_failed">Impossible d’écrire le fichier.</string>
     <string name="eq_imported">Profil ajouté depuis le fichier.</string>
-    <string name="eq_import_wrong">Ce fichier n’est pas un profil PairFree pour ces écouteurs.</string>
+    <string name="eq_import_wrong">Ce fichier n’est pas un profil PeatsC30 pour ces écouteurs.</string>
     <string name="eq_delete">Supprimer %1$s</string>
     <string name="eq_delete_title">Supprimer %1$s ?</string>
     <string name="eq_delete_body">Le profil est supprimé de ce téléphone. Les écouteurs gardent le son qu’ils ont actuellement.</string>
     <string name="eq_note_reported">Les écouteurs signalent leur égaliseur, donc ceci montre ce qu’ils contiennent, quelle que soit l’application qui l’a réglé.</string>
-    <string name="eq_note_samsung">Les écouteurs signalent quel préréglage ils utilisent, mais pas une courbe personnalisée, et ils oublient une courbe personnalisée lorsqu’ils s’éteignent. PairFree garde la dernière qu’il a définie et la renvoie à chaque connexion.</string>
+    <string name="eq_note_samsung">Les écouteurs signalent quel préréglage ils utilisent, mais pas une courbe personnalisée, et ils oublient une courbe personnalisée lorsqu’ils s’éteignent. PeatsC30 garde la dernière qu’il a définie et la renvoie à chaque connexion.</string>
     <string name="eq_preset_applied_by_earbuds">Les écouteurs appliquent ce préréglage eux-mêmes. Leur fabricant ne publie pas sa courbe.</string>
-    <string name="eq_note">0 dB sur chaque bande correspond au réglage propre des écouteurs. Les écouteurs ne peuvent pas signaler leur égaliseur, donc à chaque connexion PairFree remet celui que ce téléphone a défini en dernier, comme le fait l’application officielle.</string>
+    <string name="eq_note">0 dB sur chaque bande correspond au réglage propre des écouteurs. Les écouteurs ne peuvent pas signaler leur égaliseur, donc à chaque connexion PeatsC30 remet celui que ce téléphone a défini en dernier, comme le fait l’application officielle.</string>
 
     <string name="taps">Appuis</string>
     <string name="gesture_tap">Appui</string>
@@ -343,10 +340,10 @@
     <string name="setting_find_phone_note">Votre téléphone joue un son fort dans les écouteurs : retirez-les de vos oreilles d’abord. Coupez le son d’un côté pour entendre l’autre.</string>
     <string name="setting_find_start">Faire biper les écouteurs</string>
     <string name="setting_find_hub_open">Ouvrir Find Hub</string>
-    <string name="setting_find_hub_note">Le Find Hub de Google fait sonner et localise les Pixel Buds. Il utilise une clé que les écouteurs partagent avec votre compte Google, que seuls les services Google Play détiennent, donc PairFree ouvre Find Hub, comme l’application Pixel Buds le laisse aux services Play.</string>
+    <string name="setting_find_hub_note">Le Find Hub de Google fait sonner et localise les Pixel Buds. Il utilise une clé que les écouteurs partagent avec votre compte Google, que seuls les services Google Play détiennent, donc PeatsC30 ouvre Find Hub, comme l’application Pixel Buds le laisse aux services Play.</string>
     <string name="setting_group_find_hub">Retrouver mes écouteurs</string>
     <string name="setting_group_sk_tile">Retrouver avec Tile</string>
-    <string name="setting_sk_tile_note">Ces écouteurs embarquent le traceur Tile, que seule l’application et le compte Tile peuvent utiliser pour les faire sonner ou afficher leur dernière position. PairFree ouvre l’application Tile (ou sa page) et ne fait rien de plus.</string>
+    <string name="setting_sk_tile_note">Ces écouteurs embarquent le traceur Tile, que seule l’application et le compte Tile peuvent utiliser pour les faire sonner ou afficher leur dernière position. PeatsC30 ouvre l’application Tile (ou sa page) et ne fait rien de plus.</string>
     <string name="setting_sk_tile_open">Ouvrir Tile</string>
     <string name="setting_find_stop">Arrêter le bip</string>
     <string name="setting_find_mute">Couper le son %1$s</string>
@@ -378,16 +375,16 @@
     <string name="hearing_test_done">Test terminé</string>
     <string name="hearing_test_apply">Enregistrer sous %1$s et l’utiliser</string>
     <string name="seal_check">Vérification de l’étanchéité</string>
-    <string name="seal_check_about">Pas de test d’ajustement propre à ces écouteurs : PairFree peut vérifier l’étanchéité avec des basses fréquences depuis le téléphone, un écouteur à la fois.</string>
+    <string name="seal_check_about">Pas de test d’ajustement propre à ces écouteurs : PeatsC30 peut vérifier l’étanchéité avec des basses fréquences depuis le téléphone, un écouteur à la fois.</string>
     <string name="seal_check_open">Vérifier l’étanchéité avec des tonalités</string>
-    <string name="seal_check_intro">Une tonalité grave n’est bien entendue que lorsque l’embout scelle votre conduit auditif. PairFree joue une tonalité grave dans un écouteur à la fois, normale puis plus douce, et vous indiquez si vous l’entendez. Mettez les deux écouteurs, trouvez un endroit calme et arrêtez toute musique ou vidéo d’abord. Le volume média du téléphone passe au maximum pour la vérification, puis revient à son niveau initial.</string>
+    <string name="seal_check_intro">Une tonalité grave n’est bien entendue que lorsque l’embout scelle votre conduit auditif. PeatsC30 joue une tonalité grave dans un écouteur à la fois, normale puis plus douce, et vous indiquez si vous l’entendez. Mettez les deux écouteurs, trouvez un endroit calme et arrêtez toute musique ou vidéo d’abord. Le volume média du téléphone passe au maximum pour la vérification, puis revient à son niveau initial.</string>
     <string name="seal_check_normal">Une tonalité joue dans l’écouteur %1$s</string>
     <string name="seal_check_softer">Une tonalité plus douce joue dans l’écouteur %1$s</string>
     <string name="seal_check_listen">Entendez-vous une tonalité grave ? Ajustez l’écouteur si ce n’est pas le cas, puis répondez.</string>
     <string name="seal_check_good">Bonne étanchéité</string>
     <string name="seal_check_fair">Étanchéité moyenne</string>
     <string name="seal_check_poor">Mauvaise étanchéité</string>
-    <string name="seal_check_advice">Pour une étanchéité moyenne ou mauvaise, ajustez l’écouteur ou essayez une autre taille d’embout et relancez la vérification. Les niveaux sont propres à PairFree, comparez donc les deux écouteurs entre eux.</string>
+    <string name="seal_check_advice">Pour une étanchéité moyenne ou mauvaise, ajustez l’écouteur ou essayez une autre taille d’embout et relancez la vérification. Les niveaux sont propres à PeatsC30, comparez donc les deux écouteurs entre eux.</string>
     <string name="oneplus_hearing_slider_intro">Les écouteurs jouent une tonalité pour chacun des douze points, six hauteurs par écouteur. Placez le curseur au niveau le plus faible auquel vous entendez encore la tonalité, puis appuyez sur Suivant. Trouvez un endroit calme et mettez les deux écouteurs. À la fin, vous pourrez écouter le résultat avant de l’enregistrer.</string>
     <string name="oneplus_hearing_point">Écouteur %1$s, hauteur %2$d sur %3$d</string>
     <string name="oneplus_hearing_listen">Baissez le curseur jusqu’à ce que la tonalité disparaisse, puis remontez-le un peu.</string>
@@ -407,7 +404,7 @@
     <string name="oneplus_hearing_done">Terminé. Les écouteurs ont votre amélioration auditive et elle est activée ; le commutateur de l’onglet Son la désactive.</string>
     <string name="finder_open">Trouver mon son (A/B)</string>
     <string name="finder_title">Trouver mon son</string>
-    <string name="finder_intro">Écoutez une musique que vous connaissez bien. PairFree fait passer les écouteurs entre deux sons, A et B : appuyez sur A ou B pour les entendre, puis gardez celui que vous préférez. Il essaie ensuite une petite variation de votre préféré, jusqu’à douze fois, et termine par une courbe à enregistrer. Si vous n’entendez pas de différence, gardez A. Si vous quittez avant la fin, les écouteurs reviennent à leur état précédent.</string>
+    <string name="finder_intro">Écoutez une musique que vous connaissez bien. PeatsC30 fait passer les écouteurs entre deux sons, A et B : appuyez sur A ou B pour les entendre, puis gardez celui que vous préférez. Il essaie ensuite une petite variation de votre préféré, jusqu’à douze fois, et termine par une courbe à enregistrer. Si vous n’entendez pas de différence, gardez A. Si vous quittez avant la fin, les écouteurs reviennent à leur état précédent.</string>
     <string name="finder_round">Comparaison %1$d sur %2$d au maximum</string>
     <string name="finder_listen">Basculez entre A et B pendant que la musique joue.</string>
     <string name="finder_a">Son A</string>
@@ -459,7 +456,7 @@
     <string name="capture_open">Ouvrir l’enregistrement</string>
     <string name="capture_title">Enregistrer l’application officielle</string>
     <string name="capture_close">Fermer</string>
-    <string name="capture_intro">Enregistrez ce que fait l’application officielle pour que PairFree puisse prendre en charge ces écouteurs.</string>
+    <string name="capture_intro">Enregistrez ce que fait l’application officielle pour que PeatsC30 puisse prendre en charge ces écouteurs.</string>
     <string name="capture_step_developer">Options développeur</string>
     <string name="capture_step_log">Journal</string>
     <string name="capture_step_app">Ouvrez l’application officielle</string>
@@ -498,7 +495,7 @@
     <string name="capture_show_recording">Afficher l’enregistrement</string>
     <string name="capture_earbuds">Écouteurs</string>
     <string name="capture_no_firmware">Pas de micrologiciel</string>
-    <string name="capture_new_model">Un modèle que PairFree ne connaît pas encore (%1$s)</string>
+    <string name="capture_new_model">Un modèle que PeatsC30 ne connaît pas encore (%1$s)</string>
     <string name="capture_own_report">Votre rapport</string>
     <string name="capture_own_report_missing">Rapport manquant</string>
     <string name="capture_no_curves">Pas de courbes</string>
@@ -540,8 +537,8 @@
     <string name="setting_dsee_note">La mise à l’échelle de Sony pour la musique compressée. Activé signifie automatique.</string>
     <string name="setting_pause_taken_off">Mettre en pause lorsqu’ils sont retirés</string>
     <string name="setting_voice_guidance">Guidage vocal</string>
-    <string name="eq_note_sony">Les écouteurs Sony signalent quel préréglage ils utilisent, mais pas une courbe personnalisée. PairFree garde la dernière qu’il a définie.</string>
-    <string name="eq_sony_none">Ces écouteurs Sony n’ont pas indiqué d’égaliseur que PairFree peut lire, ou n’ont pas encore répondu. Certains modèles Sony proposent un effet sonore ou un égaliseur ULT d’un autre type que PairFree ne peut pas encore lire : « Enregistrer depuis l’application officielle » aide à l’ajouter.</string>
+    <string name="eq_note_sony">Les écouteurs Sony signalent quel préréglage ils utilisent, mais pas une courbe personnalisée. PeatsC30 garde la dernière qu’il a définie.</string>
+    <string name="eq_sony_none">Ces écouteurs Sony n’ont pas indiqué d’égaliseur que PeatsC30 peut lire, ou n’ont pas encore répondu. Certains modèles Sony proposent un effet sonore ou un égaliseur ULT d’un autre type que PeatsC30 ne peut pas encore lire : « Enregistrer depuis l’application officielle » aide à l’ajouter.</string>
     <string name="setting_audio_mode">Mode</string>
     <string name="setting_anr">Réduction de bruit</string>
     <string name="setting_anr_wind">Vent</string>
@@ -615,7 +612,7 @@
     <string name="setting_jbl_style_travel">Voyage</string>
     <string name="setting_jbl_style_active">Actif</string>
     <string name="setting_jbl_assistant">Assistant vocal</string>
-    <string name="setting_jbl_assistant_note">L’assistant auquel les écouteurs s’adressent quand vous maintenez une commande tactile. Google Assistant et Alexa doivent d’abord être configurés dans leurs propres applications ; PairFree attribue l’appui long des commandes tactiles à celui que vous choisissez, comme le fait l’application JBL.</string>
+    <string name="setting_jbl_assistant_note">L’assistant auquel les écouteurs s’adressent quand vous maintenez une commande tactile. Google Assistant et Alexa doivent d’abord être configurés dans leurs propres applications ; PeatsC30 attribue l’appui long des commandes tactiles à celui que vous choisissez, comme le fait l’application JBL.</string>
     <string name="setting_jbl_assistant_phone">Assistant du téléphone</string>
     <string name="setting_jbl_assistant_google">Google Assistant</string>
     <string name="setting_jbl_assistant_alexa">Amazon Alexa</string>
@@ -644,9 +641,9 @@
     <string name="personifi_hold">Maintenir enfoncé</string>
     <string name="personifi_listen">Maintenez tant que vous entendez la tonalité, et relâchez dès qu’elle s’est estompée.</string>
     <string name="personifi_waiting">Préparation des écouteurs pour cette tonalité…</string>
-    <string name="personifi_volume_off">Le volume multimédia du téléphone est à 0. Montez-le jusqu’à un niveau d’écoute confortable, puis lancez le test ; PairFree ne le modifie pas, tout comme l’application JBL.</string>
+    <string name="personifi_volume_off">Le volume multimédia du téléphone est à 0. Montez-le jusqu’à un niveau d’écoute confortable, puis lancez le test ; PeatsC30 ne le modifie pas, tout comme l’application JBL.</string>
     <string name="personifi_short">C’était trop court pour être pris en compte. Appuyez de nouveau et maintenez jusqu’à ce que la tonalité ait disparu.</string>
-    <string name="personifi1_intro">PersoniFi sur le Club One : une tonalité douce et pulsée est jouée dans une oreille et vous la baissez jusqu’à l’entendre à peine, puis vous continuez. Il y a neuf hauteurs par oreille, en commençant par la gauche. Trouvez un endroit calme, mettez le casque et arrêtez d’abord toute musique ou vidéo. PairFree règle le volume multimédia du téléphone à 60 %% pour le test puis le rétablit, et règle le niveau de sortie du casque pour chaque tonalité, comme le fait l’application JBL. Le résultat est un profil sonore de quatre bandes au maximum.</string>
+    <string name="personifi1_intro">PersoniFi sur le Club One : une tonalité douce et pulsée est jouée dans une oreille et vous la baissez jusqu’à l’entendre à peine, puis vous continuez. Il y a neuf hauteurs par oreille, en commençant par la gauche. Trouvez un endroit calme, mettez le casque et arrêtez d’abord toute musique ou vidéo. PeatsC30 règle le volume multimédia du téléphone à 60 %% pour le test puis le rétablit, et règle le niveau de sortie du casque pour chaque tonalité, comme le fait l’application JBL. Le résultat est un profil sonore de quatre bandes au maximum.</string>
     <string name="personifi1_adjust">Baissez la tonalité jusqu’à l’entendre à peine, puis appuyez sur Suivant.</string>
     <string name="personifi1_level">Niveau %1$d dB</string>
     <string name="personifi1_softer">Plus faible</string>
@@ -805,9 +802,9 @@
     <string name="setting_jbl_fn_voice_aware">Activer ou désactiver VoiceAware</string>
     <string name="setting_jbl_fn_assistant">Assistant vocal</string>
     <string name="setting_jbl_touch_note">Ce que font les appuis sur cet écouteur.</string>
-    <string name="eq_beats">L’application Beats d’Apple n’a pas d’égaliseur pour Beats, donc PairFree n’en a pas à afficher.</string>
+    <string name="eq_beats">L’application Beats d’Apple n’a pas d’égaliseur pour Beats, donc PeatsC30 n’en a pas à afficher.</string>
     <string name="earbuds_battery">Écouteurs</string>
-    <string name="beats_bcd_home">PairFree ne lit pas la batterie de ces Beats ; Android l’affiche dans ses paramètres Bluetooth lorsque les Beats la signalent. Leurs paramètres sont dans l’onglet Appareil.</string>
+    <string name="beats_bcd_home">PeatsC30 ne lit pas la batterie de ces Beats ; Android l’affiche dans ses paramètres Bluetooth lorsque les Beats la signalent. Leurs paramètres sont dans l’onglet Appareil.</string>
     <string name="eq_oneplus">Les préréglages d’égaliseur de HeyMelody et les égaliseurs personnalisés que les écouteurs conservent sont dans cet onglet, lorsque les écouteurs les signalent.</string>
     <string name="setting_op_eq_preset">Préréglage d’égaliseur</string>
     <string name="setting_op_sw_4">Pause au retrait</string>
@@ -873,10 +870,10 @@
     <string name="op_level_standard">Standard</string>
     <string name="op_level_more">Plus de bruit</string>
     <string name="eq_apple">Les AirPods n’ont un égaliseur que sur le tout dernier micrologiciel bêta d’Apple. Lorsqu’ils en signalent un, il s’affiche ci-dessous.</string>
-    <string name="eq_jbl">L’égaliseur s’affiche une fois que le casque ou les écouteurs ont signalé le leur. Sur certains modèles JBL, il fonctionne autrement dans l’application JBL, ce que PairFree n’envoie pas encore.</string>
+    <string name="eq_jbl">L’égaliseur s’affiche une fois que le casque ou les écouteurs ont signalé le leur. Sur certains modèles JBL, il fonctionne autrement dans l’application JBL, ce que PeatsC30 n’envoie pas encore.</string>
     <string name="eq_bose">Les écouteurs et casques Bose ont un contrôle de tonalité plutôt qu’un égaliseur par bandes de fréquence. Lorsque le modèle en a un, il s’affiche ci-dessous.</string>
-    <string name="eq_nothing">PairFree affiche l’égaliseur une fois que les écouteurs ont indiqué quel modèle ils sont, pour les modèles qu’il connaît.</string>
-    <string name="eq_qcy">PairFree affiche l’égaliseur une fois que les écouteurs ont signalé le leur.</string>
+    <string name="eq_nothing">PeatsC30 affiche l’égaliseur une fois que les écouteurs ont indiqué quel modèle ils sont, pour les modèles qu’il connaît.</string>
+    <string name="eq_qcy">PeatsC30 affiche l’égaliseur une fois que les écouteurs ont signalé le leur.</string>
     <string name="setting_anc_scene">Scène de réduction de bruit</string>
     <string name="setting_anc_scene_level">Intensité</string>
     <string name="setting_transparency_strength">Niveau de transparence</string>
@@ -913,7 +910,7 @@
     <string name="setting_head_tracking">Suivi de la tête</string>
     <string name="setting_audio_360">360 Audio</string>
     <string name="setting_samsung_game_mode">Mode jeu</string>
-    <string name="setting_samsung_game_mode_note">Moins de décalage entre l’image et le son. L’application Samsung ne le propose que sur les téléphones Samsung et l’active tant qu’un jeu est ouvert ; sur les autres téléphones, PairFree le garde activé jusqu’à ce que vous le désactiviez. Le son peut être coupé là où de nombreux appareils sans fil sont utilisés.</string>
+    <string name="setting_samsung_game_mode_note">Moins de décalage entre l’image et le son. L’application Samsung ne le propose que sur les téléphones Samsung et l’active tant qu’un jeu est ouvert ; sur les autres téléphones, PeatsC30 le garde activé jusqu’à ce que vous le désactiviez. Le son peut être coupé là où de nombreux appareils sans fil sont utilisés.</string>
     <string name="setting_adjust_sound_fit">Adapter le son au port</string>
     <string name="setting_adjust_sound_fit_note">Les écouteurs règlent leur son selon leur placement dans vos oreilles.</string>
     <string name="setting_voice_boost">Renfort des voix</string>
@@ -1039,25 +1036,25 @@
     <string name="rename_title">Nom</string>
     <string name="rename_hint">Nom de ces écouteurs</string>
     <string name="rename_confirm">Renommer</string>
-    <string name="rename_note">Seul ce téléphone affiche le nouveau nom, comme dans les paramètres Bluetooth d’Android ; les écouteurs gardent le leur. Android vous demande d’associer PairFree aux écouteurs la première fois.</string>
-    <string name="rename_failed">Android n’a pas accepté le nom. Associez PairFree aux écouteurs et réessayez.</string>
+    <string name="rename_note">Seul ce téléphone affiche le nouveau nom, comme dans les paramètres Bluetooth d’Android ; les écouteurs gardent le leur. Android vous demande d’associer PeatsC30 aux écouteurs la première fois.</string>
+    <string name="rename_failed">Android n’a pas accepté le nom. Associez PeatsC30 aux écouteurs et réessayez.</string>
     <string name="status_title">Notification d’état</string>
-    <string name="status_option_pairfree">PairFree</string>
+    <string name="status_option_pairfree">PeatsC30</string>
     <string name="status_option_fast_pair">Fast Pair</string>
     <string name="status_option_none">Aucune</string>
-    <string name="status_note_pairfree">La batterie et les boutons de contrôle du bruit dans le volet de notifications pendant que ces écouteurs sont connectés. PairFree maintient leur connexion ouverte pendant ce temps, donc leur application officielle ne peut pas se connecter.</string>
-    <string name="status_note_fast_pair">La notification Fast Pair de Google affiche leur batterie. PairFree n’en affiche aucune.</string>
-    <string name="status_note_none">PairFree n’affiche aucune notification pour ces écouteurs.</string>
-    <string name="status_google_also">Google affiche aussi sa propre notification de batterie pour ces écouteurs, et PairFree ne peut pas la masquer. Pour n’en voir qu’une, désactivez celle de Google dans les paramètres de notification des services Google Play. Cela concerne tous les appareils Fast Pair sur ce téléphone.</string>
+    <string name="status_note_pairfree">La batterie et les boutons de contrôle du bruit dans le volet de notifications pendant que ces écouteurs sont connectés. PeatsC30 maintient leur connexion ouverte pendant ce temps, donc leur application officielle ne peut pas se connecter.</string>
+    <string name="status_note_fast_pair">La notification Fast Pair de Google affiche leur batterie. PeatsC30 n’en affiche aucune.</string>
+    <string name="status_note_none">PeatsC30 n’affiche aucune notification pour ces écouteurs.</string>
+    <string name="status_google_also">Google affiche aussi sa propre notification de batterie pour ces écouteurs, et PeatsC30 ne peut pas la masquer. Pour n’en voir qu’une, désactivez celle de Google dans les paramètres de notification des services Google Play. Cela concerne tous les appareils Fast Pair sur ce téléphone.</string>
     <string name="status_google_settings">Paramètres de notification de Google</string>
-    <string name="status_needs_permission">Android ne permet pas encore à PairFree d’afficher des notifications.</string>
+    <string name="status_needs_permission">Android ne permet pas encore à PeatsC30 d’afficher des notifications.</string>
     <string name="status_allow">Autoriser les notifications</string>
-    <string name="status_link_note">Pour l’afficher lorsque les écouteurs se connectent alors que PairFree est fermé, Android demande une fois de lier PairFree à ces écouteurs. Son invite indique qu’une application liée peut synchroniser des informations telles que le nom d’un appelant ; PairFree utilise le lien uniquement pour démarrer cette notification.</string>
+    <string name="status_link_note">Pour l’afficher lorsque les écouteurs se connectent alors que PeatsC30 est fermé, Android demande une fois de lier PeatsC30 à ces écouteurs. Son invite indique qu’une application liée peut synchroniser des informations telles que le nom d’un appelant ; PeatsC30 utilise le lien uniquement pour démarrer cette notification.</string>
     <string name="status_link_title">L’afficher quand les écouteurs se connectent ?</string>
-    <string name="status_link_body">Android démarre la notification de PairFree lorsque ces écouteurs se connectent, avec PairFree fermé, uniquement une fois que PairFree leur est lié. L’invite Android qui suit indique qu’une application liée peut synchroniser des informations telles que le nom d’un appelant. PairFree utilise le lien uniquement pour démarrer cette notification, et il n’a toujours pas d’accès à Internet.</string>
+    <string name="status_link_body">Android démarre la notification de PeatsC30 lorsque ces écouteurs se connectent, avec PeatsC30 fermé, uniquement une fois que PeatsC30 leur est lié. L’invite Android qui suit indique qu’une application liée peut synchroniser des informations telles que le nom d’un appelant. PeatsC30 utilise le lien uniquement pour démarrer cette notification, et il n’a toujours pas d’accès à Internet.</string>
     <string name="status_link_continue">Continuer</string>
     <string name="status_link_later">Pas maintenant</string>
-    <string name="status_link">Lier PairFree à ces écouteurs</string>
+    <string name="status_link">Lier PeatsC30 à ces écouteurs</string>
     <string name="status_channel">État des écouteurs</string>
     <string name="status_channel_description">La batterie et le contrôle du bruit des écouteurs connectés.</string>
     <string name="status_connecting">Connexion…</string>
@@ -1065,9 +1062,9 @@
     <string name="status_connected">Connecté</string>
     <string name="status_noise_button">Bruit : %1$s</string>
     <string name="status_noise_description">Contrôle du bruit : %1$s. Appuyez pour passer au mode suivant.</string>
-    <string name="tile_noise_connect_description">Aucun écouteur connecté. Appuyez pour ouvrir PairFree.</string>
+    <string name="tile_noise_connect_description">Aucun écouteur connecté. Appuyez pour ouvrir PeatsC30.</string>
     <string name="tile_noise_none">Pas de contrôle du bruit</string>
-    <string name="tile_noise_none_description">Ces écouteurs ne signalent pas de contrôle du bruit. Appuyez pour ouvrir PairFree.</string>
+    <string name="tile_noise_none_description">Ces écouteurs ne signalent pas de contrôle du bruit. Appuyez pour ouvrir PeatsC30.</string>
     <string name="tile_noise_description">Contrôle du bruit. Appuyez pour passer au mode suivant.</string>
     <string name="status_game_is_on">Mode jeu : activé</string>
     <string name="status_toggle_on">%1$s : activé</string>
@@ -1094,13 +1091,13 @@
     <string name="missing_device_pick">Quel appareil appairé manque ?</string>
     <string name="missing_device_copied">Ce qu’Android en dit a été copié. Collez-le dans un nouveau ticket sur la page du projet.</string>
     <string name="missing_device_none">Tous les appareils appairés sont déjà dans la liste. Si le vôtre manque, appairez-le d’abord dans les paramètres Bluetooth d’Android.</string>
-    <string name="scan_renamed_hint">Vos écouteurs sont appairés sous un nom que vous avez choisi ? PairFree peut rechercher leurs annonces Bluetooth, comme le fait leur propre application, pour savoir de quel modèle il s’agit. Cela nécessite l’autorisation de détecter les appareils à proximité ; PairFree ne l’utilise jamais pour votre position.</string>
+    <string name="scan_renamed_hint">Vos écouteurs sont appairés sous un nom que vous avez choisi ? PeatsC30 peut rechercher leurs annonces Bluetooth, comme le fait leur propre application, pour savoir de quel modèle il s’agit. Cela nécessite l’autorisation de détecter les appareils à proximité ; PeatsC30 ne l’utilise jamais pour votre position.</string>
     <string name="scan_renamed">Trouver des écouteurs renommés par une recherche</string>
     <string name="scan_renamed_scanning">Recherche à proximité…</string>
     <string name="scan_renamed_found">Trouvé. Vos écouteurs sont maintenant dans la liste. S’il en manque encore, allumez-les et gardez-les près du téléphone.</string>
     <string name="scan_renamed_none">Rien trouvé. Sortez les écouteurs du boîtier, gardez-les près du téléphone et réessayez. Si cela échoue encore, copiez ce qu’Android dit de l’appareil et collez-le dans un nouveau ticket.</string>
     <string name="scan_renamed_failed">La recherche n’a pas pu se lancer. Vérifiez que le Bluetooth est activé.</string>
-    <string name="scan_renamed_denied">Sans cette autorisation, PairFree ne peut pas rechercher les écouteurs.</string>
+    <string name="scan_renamed_denied">Sans cette autorisation, PeatsC30 ne peut pas rechercher les écouteurs.</string>
     <string name="copy_connection_report">Copier le rapport de connexion</string>
     <string name="connection_report_copied">Rapport de connexion copié.</string>
     <string name="factory_reset">Réinitialisation d’usine</string>
@@ -1306,7 +1303,7 @@
     <string name="setting_dirac_classical">Classique</string>
     <string name="setting_dirac_custom">Personnalisé</string>
     <string name="setting_le_audio">LE Audio</string>
-    <string name="setting_le_audio_note">Bascule entre le LE Audio et l’ancien audio Bluetooth classique. Le casque se reconnecte quand vous changez ce réglage : la connexion est coupée un instant et PairFree se reconnecte de lui-même.</string>
+    <string name="setting_le_audio_note">Bascule entre le LE Audio et l’ancien audio Bluetooth classique. Le casque se reconnecte quand vous changez ce réglage : la connexion est coupée un instant et PeatsC30 se reconnecte de lui-même.</string>
     <string name="setting_le_audio_mode">Mode de connexion LE Audio</string>
     <string name="setting_le_audio_mode_note">Choisit entre une connexion plus fiable et un retard plus faible. Le retard le plus faible limite l’égaliseur. Le casque se reconnecte quand vous changez ce réglage.</string>
     <string name="setting_le_high_reliability">Haute fiabilité</string>
@@ -1319,8 +1316,8 @@
     <string name="setting_upmix_option_music">Musique</string>
     <string name="setting_vibrator_note">Active ou désactive les vibrations du casque.</string>
     <string name="setting_lr_balance_correction">Correction de l’équilibre gauche/droite</string>
-    <string name="setting_lr_balance_correction_note">Compense une différence entre vos deux oreilles. La mesure se fait dans l’application Sony ; PairFree ne fait qu’activer ou désactiver le résultat, et ne le peut pas tant qu’aucune mesure n’a été faite.</string>
-    <string name="setting_battery_safe_mode_note">Le mode de préservation de la batterie de Sony. Il vise à ménager la batterie, ce qui signifie en général charger moins qu’à fond. L’application Sony n’indique pas la limite, PairFree non plus.</string>
+    <string name="setting_lr_balance_correction_note">Compense une différence entre vos deux oreilles. La mesure se fait dans l’application Sony ; PeatsC30 ne fait qu’activer ou désactiver le résultat, et ne le peut pas tant qu’aucune mesure n’a été faite.</string>
+    <string name="setting_battery_safe_mode_note">Le mode de préservation de la batterie de Sony. Il vise à ménager la batterie, ce qui signifie en général charger moins qu’à fond. L’application Sony n’indique pas la limite, PeatsC30 non plus.</string>
     <string name="setting_caring_charge_note">La préservation de la batterie de Sony pour la charge du boîtier ou de l’arceau. Sa limite exacte est fixée par le micrologiciel des écouteurs ; l’application Sony ne l’indique pas.</string>
     <string name="setting_caring_charge_threshold_note">La préservation de la batterie de Sony pendant la charge. Sa limite exacte est fixée par le micrologiciel des écouteurs ; l’application Sony ne l’indique pas.</string>
     <string name="setting_stamina_note">Le mode Stamina économise la batterie. L’application Sony ne dit pas quelles fonctions il limite.</string>
@@ -1339,13 +1336,13 @@
     <string name="setting_ef_extra_ambient_voice_note">Laisse passer votre voix et les paroles autour de vous pendant que le casque réduit le bruit.</string>
     <string name="setting_ef_extra_call_env_note">Règle les micros selon le lieu d’où vous appelez.</string>
     <string name="setting_ef_extra_voice_tip_note">Active ou désactive les annonces vocales (comme « allumé » ou « connecté »).</string>
-    <string name="setting_ef_codec_in_use_note">Le codec audio Bluetooth que les écouteurs disent utiliser en ce moment. C’est votre téléphone qui le choisit ; PairFree ne fait que l’afficher.</string>
+    <string name="setting_ef_codec_in_use_note">Le codec audio Bluetooth que les écouteurs disent utiliser en ce moment. C’est votre téléphone qui le choisit ; PeatsC30 ne fait que l’afficher.</string>
     <string name="setting_sound_mode_note">Bascule entre le son musical normal des écouteurs et leur son de sommeil. Le mode sommeil suit l’application 1MORE, qui ne le décrit pas davantage.</string>
     <string name="setting_voice_enhancement_note">Rend les voix plus claires, comme le propose l’application 1MORE sur le Q50.</string>
     <string name="setting_qcy_music_mode_note">Choisit un mode sonore pour la musique, les jeux ou les films, tel que le panneau des écouteurs dans l’application QCY le liste.</string>
     <string name="setting_qcy_touch_sensitivity_note">La légèreté du toucher à laquelle la zone tactile réagit. L’application QCY dit que le changement prend effet après le redémarrage des écouteurs.</string>
     <string name="setting_dual_connection_note">Garde les écouteurs connectés à deux appareils à la fois, comme un téléphone et un ordinateur portable. Certains modèles redémarrent quand vous changez ce réglage.</string>
-    <string name="setting_personalised_anc_note">Règle la réduction de bruit selon le placement des écouteurs dans vos oreilles. PairFree peut l’activer et la désactiver ; la mesure initiale se fait uniquement dans Nothing X.</string>
+    <string name="setting_personalised_anc_note">Règle la réduction de bruit selon le placement des écouteurs dans vos oreilles. PeatsC30 peut l’activer et la désactiver ; la mesure initiale se fait uniquement dans Nothing X.</string>
     <string name="setting_personalised_anc">Réduction de bruit personnalisée</string>
     <string name="setting_qcy_music_mode">Mode sonore</string>
     <string name="setting_qcy_mode_music">Musique</string>
@@ -1422,7 +1419,7 @@
 
     <!-- Home screen widget (docs/DESIGN.md, Widget) -->
     <string name="widget_description">Batterie et contrôle du bruit de vos écouteurs.</string>
-    <string name="widget_set_up">Appuyez pour configurer le widget de PairFree</string>
+    <string name="widget_set_up">Appuyez pour configurer le widget de PeatsC30</string>
     <string name="widget_caption_noise">Bruit</string>
     <string name="widget_caption_eq">EQ</string>
     <string name="widget_caption_sound">Son</string>
@@ -1432,11 +1429,11 @@
     <string name="widget_working">Modification de %1$s…</string>
     <string name="widget_syncing">Lecture de vos écouteurs…</string>
     <string name="widget_title">Boutons du widget</string>
-    <string name="widget_needs_permission">PairFree a d’abord besoin de l’autorisation Bluetooth. Ouvrez PairFree pour l’accorder.</string>
-    <string name="widget_open_app">Ouvrir PairFree</string>
+    <string name="widget_needs_permission">PeatsC30 a d’abord besoin de l’autorisation Bluetooth. Ouvrez PeatsC30 pour l’accorder.</string>
+    <string name="widget_open_app">Ouvrir PeatsC30</string>
     <string name="widget_no_earbuds">Aucun écouteur pris en charge n’est appairé avec ce téléphone.</string>
-    <string name="widget_connect_once">Certains choix apparaissent après que ces écouteurs se sont connectés une fois à PairFree.</string>
-    <string name="widget_nothing_to_offer">PairFree n’a rien à mettre sur un bouton de widget pour ces écouteurs.</string>
+    <string name="widget_connect_once">Certains choix apparaissent après que ces écouteurs se sont connectés une fois à PeatsC30.</string>
+    <string name="widget_nothing_to_offer">PeatsC30 n’a rien à mettre sur un bouton de widget pour ces écouteurs.</string>
     <string name="widget_size_hint">Un widget 1×1 affiche le premier bouton ; les widgets plus larges affichent davantage de la première rangée, et deux rangées affichent la seconde.</string>
     <string name="widget_follows_hint">Le widget affiche les boutons des écouteurs connectés parmi ceux-ci.</string>
     <string name="widget_not_set_up">Non configuré</string>
@@ -1510,12 +1507,12 @@
     <string name="setting_ca_celebrity">Voix de célébrité</string>
     <string name="setting_ca_never">Jamais</string>
     <string name="eq_sennheiser">Choisissez un préréglage ou faites glisser les bandes. L’application Sennheiser règle le même égaliseur ; les écouteurs passent en mode égaliseur utilisateur lorsqu’une courbe est envoyée.</string>
-    <string name="eq_cambridge_connect">Choisissez un préréglage ou faites glisser les bandes. Les écouteurs signalent leurs propres fréquences de bande ; Melomania Connect permet à chaque bande d’aller de -9 dB à +3 dB, donc PairFree limite toute valeur supérieure à +3 dB.</string>
+    <string name="eq_cambridge_connect">Choisissez un préréglage ou faites glisser les bandes. Les écouteurs signalent leurs propres fréquences de bande ; Melomania Connect permet à chaque bande d’aller de -9 dB à +3 dB, donc PeatsC30 limite toute valeur supérieure à +3 dB.</string>
     <string name="setting_ca_balance">Équilibre gauche/droite</string>
     <string name="setting_ca_pairing_mode_control">Commande du mode appairage</string>
     <string name="setting_ca_wear_detect_control">Commande de détection de port</string>
     <string name="setting_ca_case_group">Gestes du boîtier et d’alimentation</string>
-    <string name="setting_ca_case_note">Melomania Connect active ou désactive ceux-ci mais ne peut pas les relire : les lignes montrent seulement ce que PairFree a envoyé cette fois.</string>
+    <string name="setting_ca_case_note">Melomania Connect active ou désactive ceux-ci mais ne peut pas les relire : les lignes montrent seulement ce que PeatsC30 a envoyé cette fois.</string>
     <string name="setting_ca_case_power">Geste d’allumage et d’extinction</string>
     <string name="setting_ca_case_pairing">Geste d’appairage du boîtier</string>
     <string name="setting_ca_case_reset">Geste de réinitialisation d’usine du boîtier</string>
@@ -1555,11 +1552,11 @@
     <string name="setting_sc_hear_id_delete">Supprimer le résultat HearID</string>
     <string name="setting_sc_hear_id_delete_body">Les écouteurs oublient le résultat du test auditif. Pour le retrouver, il faut refaire le test.</string>
     <string name="sc_hearing_title">Test auditif HearID</string>
-    <string name="sc_hearing_intro">Ceci est le test auditif de Soundcore, réalisé comme son application le fait. Asseyez-vous dans un endroit calme avec les deux écouteurs. Votre téléphone joue des tonalités dans une oreille à la fois, avec le volume média au maximum (il est rétabli ensuite) ; les tonalités elles-mêmes sont très faibles. Indiquez à chaque fois si vous en entendez une. PairFree n’a pas été vérifié face à l’application Soundcore sur de vrais écouteurs, et ce n’est pas un test médical.</string>
+    <string name="sc_hearing_intro">Ceci est le test auditif de Soundcore, réalisé comme son application le fait. Asseyez-vous dans un endroit calme avec les deux écouteurs. Votre téléphone joue des tonalités dans une oreille à la fois, avec le volume média au maximum (il est rétabli ensuite) ; les tonalités elles-mêmes sont très faibles. Indiquez à chaque fois si vous en entendez une. PeatsC30 n’a pas été vérifié face à l’application Soundcore sur de vrais écouteurs, et ce n’est pas un test médical.</string>
     <string name="sc_hearing_no_output">Connectez d’abord les écouteurs pour l’audio : les tonalités ne doivent pas sortir du haut-parleur du téléphone.</string>
     <string name="sc_hearing_wait">Préparation des écouteurs…</string>
     <string name="sc_hearing_question">Entendez-vous la tonalité ?</string>
-    <string name="sc_hearing_intro_both">Ceci est le test auditif HearID de Soundcore, réalisé comme son application le fait. Asseyez-vous dans un endroit calme avec les deux écouteurs ou le casque. Votre téléphone joue de faibles bips dans les deux oreilles, avec le volume média au maximum (il est rétabli ensuite). Réglez chacune des huit tonalités au point où vous pouvez tout juste l’entendre. PairFree n’a pas été vérifié face à l’application Soundcore sur de vrais écouteurs, et ce n’est pas un test médical.</string>
+    <string name="sc_hearing_intro_both">Ceci est le test auditif HearID de Soundcore, réalisé comme son application le fait. Asseyez-vous dans un endroit calme avec les deux écouteurs ou le casque. Votre téléphone joue de faibles bips dans les deux oreilles, avec le volume média au maximum (il est rétabli ensuite). Réglez chacune des huit tonalités au point où vous pouvez tout juste l’entendre. PeatsC30 n’a pas été vérifié face à l’application Soundcore sur de vrais écouteurs, et ce n’est pas un test médical.</string>
     <string name="sc_hearing_tone_both">Tonalité %1$d sur %2$d</string>
     <string name="sc_hearing_loudness">Intensité %1$s sur 4</string>
     <string name="sc_hearing_adjust">Rendez les bips plus faibles ou plus forts jusqu’à ce que vous puissiez tout juste les entendre.</string>
@@ -1583,7 +1580,7 @@
     <string name="sc_hearing_applied">Envoyé aux écouteurs. HearID est activé.</string>
     <string name="sc_hearing_failed">Impossible d’envoyer. Vérifiez que les écouteurs sont toujours connectés.</string>
     <string name="sc_hearid5_title">Test sonore HearID</string>
-    <string name="sc_hearid5_intro">Voici le test sonore HearID de Soundcore, réalisé comme dans son application : sept étapes au cours desquelles vous entendez deux profils sonores et dites lequel vous préférez. Lancez sur votre téléphone une musique que vous connaissez bien et laissez-la jouer ; les écouteurs changent de profil quand vous appuyez sur Écouter. Après la dernière étape, vous comparez le résultat au son que vous aviez, puis vous le gardez ou non. Un deuxième test part de ce que le premier a déterminé. PairFree n’a pas été comparé à l’application Soundcore sur de vrais écouteurs.</string>
+    <string name="sc_hearid5_intro">Voici le test sonore HearID de Soundcore, réalisé comme dans son application : sept étapes au cours desquelles vous entendez deux profils sonores et dites lequel vous préférez. Lancez sur votre téléphone une musique que vous connaissez bien et laissez-la jouer ; les écouteurs changent de profil quand vous appuyez sur Écouter. Après la dernière étape, vous comparez le résultat au son que vous aviez, puis vous le gardez ou non. Un deuxième test part de ce que le premier a déterminé. PeatsC30 n’a pas été comparé à l’application Soundcore sur de vrais écouteurs.</string>
     <string name="sc_hearid5_round">Écoutez les deux profils sur votre musique, puis dites lequel vous préférez.</string>
     <string name="sc_hearid5_result">Le son retenu par ce test</string>
     <string name="sc_hearid5_compare">Comparez-le au son que vous aviez avant le test.</string>
@@ -1640,7 +1637,7 @@
     <string name="setting_sc_a10_countdown">Arrêter après</string>
     <string name="setting_sc_keep_playing">Continuer la lecture</string>
     <string name="setting_sc_health">Santé</string>
-    <string name="setting_sc_health_note">Les mesures s’affichent pendant la prise. PairFree n’en conserve aucune. Ce ne sont pas des mesures médicales.</string>
+    <string name="setting_sc_health_note">Les mesures s’affichent pendant la prise. PeatsC30 n’en conserve aucune. Ce ne sont pas des mesures médicales.</string>
     <string name="setting_sc_heart_rate">Mesurer la fréquence cardiaque</string>
     <string name="setting_sc_heart_rate_value">Fréquence cardiaque (battements par minute)</string>
     <string name="setting_sc_blood_oxygen">Oxygène dans le sang</string>
@@ -1812,7 +1809,7 @@
     <string name="setting_sh_fit_bad">Mauvais ajustement</string>
     <string name="setting_sh_fit_invalid">Aucun résultat exploitable</string>
     <string name="setting_sh_fit_not_ready">Pas prêt : portez les deux écouteurs</string>
-    <string name="setting_sh_fit_note">Portez les deux écouteurs et lancez le test. PairFree émet un son grave continu depuis le téléphone pendant que les écouteurs mesurent, pendant environ 25 secondes ; gardez le volume du téléphone à un niveau moyen confortable et restez silencieux.</string>
+    <string name="setting_sh_fit_note">Portez les deux écouteurs et lancez le test. PeatsC30 émet un son grave continu depuis le téléphone pendant que les écouteurs mesurent, pendant environ 25 secondes ; gardez le volume du téléphone à un niveau moyen confortable et restez silencieux.</string>
     <string name="setting_sh_peer_connect">Connecter un appareil appairé</string>
     <string name="setting_bose_peer_connect">Connecter un appareil appairé</string>
     <string name="setting_bose_peer_disconnect">Déconnecter un appareil</string>
@@ -1858,9 +1855,9 @@
     <string name="sleep_upload_title">Sons de sommeil</string>
     <string name="sleep_upload_about">Mettez un son de ce téléphone sur les écouteurs, pour le lire dans leur mode local. Expérimental : jamais essayé sur des Sleep A30.</string>
     <string name="sleep_upload_open">Envoyer un son aux écouteurs</string>
-    <string name="sleep_upload_intro">Choisissez un fichier audio. PairFree le coupe à 60 secondes, le passe en mono, le convertit comme le fait l’application Soundcore et l’envoie aux écouteurs via leur second canal Bluetooth. Gardez le téléphone près des écouteurs et chargez-les d’abord.</string>
+    <string name="sleep_upload_intro">Choisissez un fichier audio. PeatsC30 le coupe à 60 secondes, le passe en mono, le convertit comme le fait l’application Soundcore et l’envoie aux écouteurs via leur second canal Bluetooth. Gardez le téléphone près des écouteurs et chargez-les d’abord.</string>
     <string name="sleep_upload_warning_title">Jamais essayé sur de vrais écouteurs</string>
-    <string name="sleep_upload_warning">Ceci a été construit à partir du code de l’application Soundcore et vérifié uniquement contre un écouteur simulé. Personne ne l’a essayé sur des Sleep A30. Cela utilise le même transfert que les écouteurs utilisent pour les mises à jour, et PairFree invente l’ID du son lui-même, car l’application Soundcore le prend sur le serveur de Soundcore. Les écouteurs peuvent refuser le son, ou l’emplacement de son peut devoir être configuré à nouveau dans l’application Soundcore. Si quelque chose ne va pas, signalez-le dans les issues du projet.</string>
+    <string name="sleep_upload_warning">Ceci a été construit à partir du code de l’application Soundcore et vérifié uniquement contre un écouteur simulé. Personne ne l’a essayé sur des Sleep A30. Cela utilise le même transfert que les écouteurs utilisent pour les mises à jour, et PeatsC30 invente l’ID du son lui-même, car l’application Soundcore le prend sur le serveur de Soundcore. Les écouteurs peuvent refuser le son, ou l’emplacement de son peut devoir être configuré à nouveau dans l’application Soundcore. Si quelque chose ne va pas, signalez-le dans les issues du projet.</string>
     <string name="sleep_upload_understood">Je comprends, et je veux essayer</string>
     <string name="sleep_upload_sound">Son</string>
     <string name="sleep_upload_pick">Choisir un fichier audio</string>
@@ -1871,7 +1868,7 @@
     <string name="sleep_upload_quality_note">Utilise 32 kHz au lieu de 16 kHz. Le fichier a la même taille au même débit, mais l’application Soundcore ne le fait que pour certains de ses propres sons.</string>
     <string name="sleep_upload_start">Envoyer aux écouteurs</string>
     <string name="sleep_upload_confirm_title">Envoyer ce son ?</string>
-    <string name="sleep_upload_confirm">PairFree remplacera le son %2$d sur les écouteurs par « %1$s ». C’est expérimental et n’a jamais été essayé sur des Sleep A30. Gardez le téléphone près des écouteurs jusqu’à la fin.</string>
+    <string name="sleep_upload_confirm">PeatsC30 remplacera le son %2$d sur les écouteurs par « %1$s ». C’est expérimental et n’a jamais été essayé sur des Sleep A30. Gardez le téléphone près des écouteurs jusqu’à la fin.</string>
     <string name="sleep_upload_confirm_yes">Envoyer</string>
     <string name="sleep_upload_preparing">Préparation du son…</string>
     <string name="sleep_upload_connecting">Ouverture du canal son des écouteurs…</string>
@@ -1879,9 +1876,9 @@
     <string name="sleep_upload_done">Envoyé : %1$d s de son. Passez les écouteurs en mode local (onglet Appareil) pour le lire.</string>
     <string name="sleep_upload_clipped">Le son durait plus de 60 secondes, il a donc été coupé.</string>
     <string name="sleep_upload_slot_holds">Son %1$d : %2$s</string>
-    <string name="sleep_upload_slot_unknown">pas envoyé depuis PairFree</string>
+    <string name="sleep_upload_slot_unknown">pas envoyé depuis PeatsC30</string>
     <string name="sleep_upload_already">« %1$s » est déjà sur les écouteurs dans le son %2$d, donc rien n’a été envoyé.</string>
-    <string name="sleep_upload_already_note">PairFree se souvient de ce qu’il a envoyé. Si vous avez changé le son avec l’application Soundcore depuis, renvoyez-le.</string>
+    <string name="sleep_upload_already_note">PeatsC30 se souvient de ce qu’il a envoyé. Si vous avez changé le son avec l’application Soundcore depuis, renvoyez-le.</string>
     <string name="sleep_upload_send_anyway">Renvoyer quand même</string>
     <string name="sleep_upload_catalogue">Sons envoyés auparavant</string>
     <string name="sleep_upload_catalogue_note">Conservés sur ce téléphone, pour que vous n’ayez pas à retrouver le fichier. L’envoi va vers le son %1$d, choisi ci-dessus. Supprimer l’oublie seulement ici ; les écouteurs le conservent.</string>
@@ -1894,7 +1891,7 @@
     <string name="sleep_upload_failed_next">Rien d’autre ne change sur les écouteurs. Réessayez, et si cela échoue encore, signalez-le dans les issues du projet avec le texte ci-dessus.</string>
 
     <!-- BEGIN EQ PRESET NAMES: generated by tools/gen_vendor_strings.py. In this English file, do not edit by hand. -->
-    <!-- Names PairFree gives the vendors' presets. Translate these. -->
+    <!-- Names PeatsC30 gives the vendors' presets. Translate these. -->
     <string name="preset_name_acoustic">Acoustique</string>
     <string name="preset_name_acoustic_1">Acoustique 1</string>
     <string name="preset_name_acoustic_2">Acoustique 2</string>
@@ -2429,7 +2426,7 @@
     <string name="setting_hw_game_lock">Empêcher les autres appareils de prendre la main (mode jeu)</string>
     <string name="setting_hw_game_latency">Faible latence (mode jeu)</string>
     <string name="setting_hw_game_sound">Amélioration du son de jeu</string>
-    <string name="setting_hw_sleep">Mode sommeil (garder PairFree connecté)</string>
+    <string name="setting_hw_sleep">Mode sommeil (garder PeatsC30 connecté)</string>
     <string name="setting_hw_sleep_timer">Le mode sommeil se termine après</string>
     <string name="setting_hw_sleep_mute">Couper la sonnerie des appels en mode sommeil</string>
     <string name="setting_hw_sleep_state">Mode sommeil</string>
@@ -2585,7 +2582,7 @@
     <string name="setting_baseus_lighting">Effets lumineux</string>
     <string name="eq_baseus">Choisissez Normal sous Son panoramique pour utiliser l’égaliseur.</string>
     <string name="eq_verification_pending">L’égaliseur reste à vérifier sur du matériel réel.</string>
-    <string name="eq_note_preset_readback">Le casque indique le mode d’égaliseur choisi. Les gains personnalisés apparaissent après que PairFree les a réglés pendant cette connexion.</string>
+    <string name="eq_note_preset_readback">Le casque indique le mode d’égaliseur choisi. Les gains personnalisés apparaissent après que PeatsC30 les a réglés pendant cette connexion.</string>
     <string name="setting_baseus_auto_sides">Adapter la gauche et la droite à votre façon de les porter</string>
     <string name="setting_baseus_tip_time">Utilisation des embouts</string>
     <string name="setting_baseus_tip_reset">Remettre à zéro l’utilisation des embouts</string>
@@ -3117,7 +3114,7 @@
     <string name="setting_op_wm_key">Saisir la clé</string>
     <string name="setting_op_wm_key_hint">La clé HMAC de l’application officielle</string>
     <string name="setting_op_wm_key_needed">Les écouteurs ont besoin de la clé HMAC de l’application officielle</string>
-    <string name="setting_op_wm_key_note">Ces écouteurs ont besoin de la clé HMAC de l’application officielle avant de répondre. PairFree ne la fournit pas : saisissez-la une fois. Elle est conservée uniquement sur cet appareil, utilisée pour tous les écouteurs de cette famille et jamais incluse dans un rapport.</string>
+    <string name="setting_op_wm_key_note">Ces écouteurs ont besoin de la clé HMAC de l’application officielle avant de répondre. PeatsC30 ne la fournit pas : saisissez-la une fois. Elle est conservée uniquement sur cet appareil, utilisée pour tous les écouteurs de cette famille et jamais incluse dans un rapport.</string>
     <string name="setting_op_wm_key_remove">Supprimer la clé enregistrée</string>
     <string name="setting_op_wm_key_save">Enregistrer la clé</string>
     <string name="setting_op_wm_key_state">Clé</string>
@@ -3451,4 +3448,6 @@
     <string name="setting_yandex_touch">Commandes tactiles</string>
     <string name="setting_yandex_triple">Triple appui</string>
     <string name="setting_yandex_volume">Volume à la voix</string>
+    <string name="look_dark">Sombre</string>
+    <string name="look_white">Blanc</string>
 </resources>

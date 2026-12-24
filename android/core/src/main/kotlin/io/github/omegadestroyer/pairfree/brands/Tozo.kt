@@ -90,7 +90,7 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
             if (model != null) {
                 if (model.kind != "earbuds") {
                     link.close()
-                    throw IOException("This TOZO product (mark $mark) is a ${model.kind}, which PairFree does not offer yet")
+                    throw IOException("This TOZO product (mark $mark) is a ${model.kind}, which PeatsC30 does not offer yet")
                 }
                 tozo.product = model
             }
@@ -136,7 +136,7 @@ private class TozoDriver(host: DriverHost, var product: TozoModel?) : TalkDriver
             appendLine("Bytes received:  ${current.received}")
             appendLine("Last sent:       ${current.sentFrames.joinToString(" ").ifEmpty { "nothing" }}")
             appendLine()
-            appendLine("The last answer to each read PairFree made (command: payload as hex):")
+            appendLine("The last answer to each read PeatsC30 made (command: payload as hex):")
             for ((id, bytes) in current.answered) appendLine("  ${id.toString(16).padStart(4, '0')}: ${hex(bytes)}")
             reportApp(info)
         }

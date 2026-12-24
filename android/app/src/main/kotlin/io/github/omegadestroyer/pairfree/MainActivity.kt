@@ -13,6 +13,15 @@ import io.github.omegadestroyer.pairfree.ui.PairFreeApp
 import io.github.omegadestroyer.pairfree.ui.theme.LookSystemBars
 import io.github.omegadestroyer.pairfree.ui.theme.LookTheme
 
+object UsageNavigation {
+    val requested = kotlinx.coroutines.flow.MutableStateFlow(false)
+}
+
+object DashboardNavigation {
+    const val OPEN_DASHBOARD = "openDashboard"
+    val requested = kotlinx.coroutines.flow.MutableStateFlow(false)
+}
+
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
 
@@ -20,6 +29,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        dashboardIntent(intent)
+        if (intent.getBooleanExtra("openUsage", false)) { UsageNavigation.requested.value = true; intent.removeExtra("openUsage") }
         if (savedInstanceState == null) shared(intent)
         enableEdgeToEdge()
         setContent {
@@ -33,7 +44,16 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        dashboardIntent(intent)
+        if (intent.getBooleanExtra("openUsage", false)) { UsageNavigation.requested.value = true; intent.removeExtra("openUsage") }
         shared(intent)
+    }
+
+    private fun dashboardIntent(intent: Intent) {
+        if (intent.getBooleanExtra(DashboardNavigation.OPEN_DASHBOARD, false)) {
+            DashboardNavigation.requested.value = true
+            intent.removeExtra(DashboardNavigation.OPEN_DASHBOARD)
+        }
     }
 
     /**

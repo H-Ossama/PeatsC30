@@ -94,7 +94,7 @@ class JabraGaiaDriver(host: DriverHost, private val device: Paired) : TalkDriver
             appendLine("Features:        ${s.featureIds.sorted().joinToString(" ")}")
             reportApp(info)
             appendLine()
-            appendLine("The last answer to each read PairFree made (feature/command: payload as hex):")
+            appendLine("The last answer to each read PeatsC30 made (feature/command: payload as hex):")
             reportReplies(s.answered)
         }
     }
@@ -134,7 +134,7 @@ class JabraDriver(host: DriverHost, private val device: Paired) : TalkDriver<Jab
             appendLine("Snapshot:        ${s.profile?.snapshot ?: "none"}")
             reportApp(info)
             appendLine()
-            appendLine("The last answer to each read PairFree made (command, selector bytes: payload as hex):")
+            appendLine("The last answer to each read PeatsC30 made (command, selector bytes: payload as hex):")
             reportReplies(s.answered)
         }
     }

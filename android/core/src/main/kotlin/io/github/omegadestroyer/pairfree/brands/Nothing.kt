@@ -95,7 +95,7 @@ class NothingDriver(host: DriverHost, private val device: Paired) : TalkDriver<N
                 }
             }
             appendLine()
-            appendLine("The last answer to each read PairFree sent, and the battery and noise events")
+            appendLine("The last answer to each read PeatsC30 sent, and the battery and noise events")
             appendLine("(command: payload as hex; empty means the earbuds answered without a value):")
             reportReplies(session.replies)
             // Issue #255: a report with no answers could not tell a silent channel from bytes PairFree could not read.

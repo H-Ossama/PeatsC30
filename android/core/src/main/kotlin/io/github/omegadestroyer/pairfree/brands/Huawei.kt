@@ -79,7 +79,7 @@ private class HuaweiDriver(host: DriverHost, private val product: HuaweiProduct)
             appendLine("Firmware:        ${current.state.firmware?.version ?: "unknown"}")
             reportApp(info)
             appendLine()
-            appendLine("The last answer to each of PairFree's reads (service and command, then tag=bytes in hex):")
+            appendLine("The last answer to each of PeatsC30's reads (service and command, then tag=bytes in hex):")
             current.reportLines.forEach { appendLine("  $it") }
         }
     }

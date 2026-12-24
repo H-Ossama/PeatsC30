@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
 import io.github.omegadestroyer.pairfree.MainActivity
+import io.github.omegadestroyer.pairfree.DashboardNavigation
 import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.hub
 import io.github.omegadestroyer.pairfree.status.BudsAncMode
@@ -99,7 +100,9 @@ internal object C30Widgets {
                 look.text(views, label) { it.secondaryText }
                 look.text(views, value) { it.text }
             }
-            val open = Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            val open = Intent(context, MainActivity::class.java)
+                .putExtra(DashboardNavigation.OPEN_DASHBOARD, !controls)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             views.setOnClickPendingIntent(R.id.c30_widget_root, PendingIntent.getActivity(context, 0, open,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
             if (controls) {

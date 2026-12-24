@@ -446,7 +446,7 @@ class Equalizer(
 
     override fun exportJson(): String {
         val s = _state.value ?: return ""
-        val name = s.basis?.takeIf { !it.builtIn }?.name ?: "PairFree EQ"
+        val name = s.basis?.takeIf { !it.builtIn }?.name ?: "PeatsC30 EQ"
         return Stored.printed(
             buildJsonObject {
                 put("format", FORMAT)

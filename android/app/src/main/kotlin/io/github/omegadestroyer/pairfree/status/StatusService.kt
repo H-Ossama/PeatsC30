@@ -96,7 +96,7 @@ class StatusService : Service() {
             ACTION_AMBIENT -> hub.c30Repository.setMode(BudsAncMode.AMBIENT)
             ACTION_OFF -> hub.c30Repository.setMode(BudsAncMode.OFF)
             ACTION_RECONNECT -> hub.connection.connect(target)
-            ACTION_POPUP -> popup.show(hub.c30Repository.uiState.value)
+            ACTION_POPUP -> if (!hub.screenVisibility.value) popup.show(hub.c30Repository.uiState.value)
             else -> if (currentAddress() != target.address) hub.connection.connect(target)
         }
         if (!watching) {
@@ -116,6 +116,14 @@ class StatusService : Service() {
     private fun watch() {
         val repository = hub.c30Repository
         scope.launch {
+            hub.screenVisibility.collect { visible ->
+                if (visible) {
+                    showOnConnection = false
+                    popup.hide()
+                }
+            }
+        }
+        scope.launch {
             repository.uiState.collect { state ->
                 popup.render(state)
                 if (state != lastNotice && canNotify(this@StatusService)) {
@@ -134,7 +142,7 @@ class StatusService : Service() {
                     hub.connection.pollTelemetry()
                     if (showOnConnection) {
                         showOnConnection = false
-                        popup.show(repository.uiState.value)
+                        if (!hub.screenVisibility.value) popup.show(repository.uiState.value)
                     }
                 }
             }

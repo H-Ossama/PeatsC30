@@ -136,6 +136,7 @@ class Hub(private val app: Application) {
 
     /** Whether paired earbuds are connected to the phone for sound, for the status notification. */
     val audio = AudioLinks(app, adapter)
+    val usage = UsageTracker(app, this, scope)
 
     /** EQ profiles and the current EQ, kept on the phone; changes go out over [connection]. */
     init { io.github.omegadestroyer.pairfree.brands.WmKeys.store = PrefsTextStore(prefs) }
@@ -145,12 +146,15 @@ class Hub(private val app: Application) {
     val eqOpener = EqOpener(connection, equalizer, scope)
 
     private var screensVisible = false
+    private val _screenVisibility = kotlinx.coroutines.flow.MutableStateFlow(false)
+    val screenVisibility: kotlinx.coroutines.flow.StateFlow<Boolean> = _screenVisibility
     private var notificationHolds = false
     private var widgetHolds = false
 
     /** The screens are on view, or not: they need the channel only while they are. */
     fun screens(visible: Boolean) {
         screensVisible = visible
+        _screenVisibility.value = visible
         releaseIfUnused()
     }
 
@@ -283,7 +287,7 @@ class Hub(private val app: Application) {
         val major = d.bluetoothClass?.majorDeviceClass
         val brand = spec.brand.name.lowercase()
         if (!spec.listedForClass(major)) return null to "taken for $brand, but Android classes it as 0x%04x (${classWord(major)}), not as audio".format(major ?: 0)
-        val paired = spec.paired(d.address, name, uuids) ?: return null to "taken for $brand, but PairFree cannot control this one"
+        val paired = spec.paired(d.address, name, uuids) ?: return null to "taken for $brand, but PeatsC30 cannot control this one"
         return paired.copy(alias = d.alias?.takeIf { it.isNotBlank() && it != name }) to ""
     }
 
@@ -298,7 +302,7 @@ class Hub(private val app: Application) {
         val spec = Brands[placed.maker]
         val major = d.bluetoothClass?.majorDeviceClass
         if (!spec.listedForClass(major)) return null to "placed as ${placed.maker.name.lowercase()} by a scan, but Android classes it as 0x%04x, not as audio".format(major ?: 0)
-        val paired = spec.paired(d.address, placed.name, uuids) ?: return null to "placed as ${placed.maker.name.lowercase()} by a scan, but PairFree cannot control this one"
+        val paired = spec.paired(d.address, placed.name, uuids) ?: return null to "placed as ${placed.maker.name.lowercase()} by a scan, but PeatsC30 cannot control this one"
         return paired.copy(alias = (d.alias ?: d.name)?.takeIf { it.isNotBlank() && it != placed.name }) to ""
     }
 
@@ -367,7 +371,7 @@ class Hub(private val app: Application) {
     }
 
     companion object {
-        const val LOG_TAG = "PairFree"
+        const val LOG_TAG = "PeatsC30"
         private const val GOOGLE_ASSISTANT = "com.google.android.googlequicksearchbox"
         private const val KEY_OWN_SESSIONS = "own_sessions"
         private const val KEY_PLACED = "placed_by_advert"

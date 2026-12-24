@@ -30,7 +30,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /** SOUNDPEATS (docs/soundpeats/PROTOCOL.md). Its QCY-built models go to [QcySpec]'s driver under SOUNDPEATS' name. */
 object SoundpeatsSpec : BrandSpec(Brand.SOUNDPEATS) {
-    override val officialApp = "PeatsAudio or SOUNDPEATS"
+    override val officialApp = "PeatsAudio or SOUNDPEATS"
+
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.SoundpeatsRows.data
     override val controls: Controls get() = Controls.SOUNDPEATS
@@ -88,6 +89,17 @@ class SoundpeatsDriver(host: DriverHost, private val device: Paired) : TalkDrive
     fun pollTelemetry() {
         val current = talk ?: return
         send(current, current.poll(), emptyList(), replaces = TELEMETRY_POLL)
+    }
+
+    /** Request the current gesture assignments and touch switch when Controls opens. */
+    fun refreshTouchControls() {
+        val current = talk ?: return
+        send(current, listOf(Requests.get(Command.TOUCH_DISABLED), Requests.get(Command.CUSTOM_KEYS)), emptyList())
+    }
+
+    fun refreshWaterDrain() {
+        val current = talk ?: return
+        send(current, listOf(Requests.get(Command.WATER_DRAIN)), emptyList())
     }
 
     fun cancelTelemetryPoll() { cancelPending(TELEMETRY_POLL) }
@@ -158,7 +170,7 @@ class SoundpeatsDriver(host: DriverHost, private val device: Paired) : TalkDrive
          */
         fun plainReport(info: ReportInfo, replies: Map<Command, ByteArray>, state: EarbudState): String = buildString {
             val firmware = state.firmware
-            appendLine("PairFree device report")
+            appendLine("PeatsC30 device report")
             appendLine("Paste this whole report into a new issue at")
             appendLine("${info.issues} to help add support")
             appendLine("for this model. It holds no account, address or other personal data.")
@@ -166,7 +178,7 @@ class SoundpeatsDriver(host: DriverHost, private val device: Paired) : TalkDrive
             appendLine("Bluetooth name:  ${info.name}")
             appendLine("Firmware:        ${firmware?.text ?: "unknown"}")
             appendLine("Firmware code:   ${firmware?.code ?: "unknown"}")
-            appendLine("App:             PairFree ${info.version} (SPP)")
+            appendLine("App:             PeatsC30 ${info.version} (SPP)")
             appendLine("OS:              ${info.os}")
             appendLine("Captured:        ${info.date}")
             appendLine()
@@ -178,7 +190,7 @@ class SoundpeatsDriver(host: DriverHost, private val device: Paired) : TalkDrive
             state.gaiaFeatures?.let { appendLine(DeviceReport.gaiaLine(it)) }
             appendLine()
             appendLine("This is enough to add this model's controls. For its equalizer too, use")
-            appendLine("\"Record from the official app\" on PairFree's Device tab instead.")
+            appendLine("\"Record from the official app\" on PeatsC30's Device tab instead.")
         }
     }
 }

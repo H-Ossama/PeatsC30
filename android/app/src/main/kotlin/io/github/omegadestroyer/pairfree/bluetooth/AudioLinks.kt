@@ -64,6 +64,16 @@ class AudioLinks(private val context: Context, private val adapter: BluetoothAda
         }
     }
 
+    /** Names of audio devices Android currently reports connected to this phone. */
+    @SuppressLint("MissingPermission")
+    fun connectedNames(): List<String> {
+        start()
+        return try {
+            proxies.values.flatMap { it.connectedDevices }.distinctBy { it.address }
+                .map { it.name ?: "Bluetooth audio device" }.sorted()
+        } catch (_: SecurityException) { emptyList() }
+    }
+
     /**
      * True when the LE Audio profile has the earbuds at [address] connected, false when it has not (or the system has no such profile), null while its proxy has not arrived.
      * Sony's app takes the LE Audio route to its GATT service on exactly this (13.3.0 `q0.e0`, docs/sony/PROTOCOL.md).
