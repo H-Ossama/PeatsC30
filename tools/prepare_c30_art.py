@@ -1,4 +1,4 @@
-"""Prepare the local C30 PNG originals for Android. Requires Pillow."""
+"""Prepare local assets/c30/c30_{left,right,case_open}.png originals for Android. Requires Pillow."""
 
 from pathlib import Path
 

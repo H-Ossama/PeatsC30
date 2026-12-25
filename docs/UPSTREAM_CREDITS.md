@@ -2,7 +2,7 @@
 
 ## Upstream attribution
 
-PeatsC30 retains the history and GPL licensing of PairFree by Omega-Destroyer and its contributors. The inherited project includes support for other brands and platforms. See [CONTRIBUTORS.md](CONTRIBUTORS.md) and the upstream credits below. SOUNDPEATS does not endorse this independent project.
+PeatsC30 incorporates code from [PairFree by Omega-Destroyer and its contributors](https://github.com/Omega-Destroyer/PairFree), under GPL version 3. The original contributor acknowledgements remain in the [upstream project](https://github.com/Omega-Destroyer/PairFree/blob/main/CONTRIBUTORS.md). SOUNDPEATS does not endorse this independent project.
 
 ## Credits
 

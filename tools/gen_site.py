@@ -584,7 +584,7 @@ Each model shows only what it has: the battery of each earbud and the case, nois
 - **One app to replace a drawer full of them.** Every brand gets the same screens.
 - **Open source** (GPL-3.0), with every protocol documented in the repository and tested.
 - **Reproducible builds:** the published APK can be rebuilt from the source and checked byte for byte.
-- **Grows with its users:** a device report from your earbuds adds your model for everyone ([how to help]({REPO}#help-add-your-model); the people who have are thanked in [CONTRIBUTORS.md]({REPO}/blob/main/CONTRIBUTORS.md)).
+- **Grows with its users:** a device report from your earbuds adds your model for everyone ([how to help]({REPO}#help-add-your-model)).
 
 ## Get PairFree
 

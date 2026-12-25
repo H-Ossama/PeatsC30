@@ -90,7 +90,7 @@ phone's language again. On Android 13 and later the choice also shows under the 
 | `zh-rCN` | `values-zh-rCN/strings.xml` | 76% (2444) | 90% (150) |
 <!-- END LANGUAGES -->
 
-Translators are credited in [CONTRIBUTORS.md](../CONTRIBUTORS.md).
+Preserve translation attribution in the relevant source files.
 
 ## For maintainers
 

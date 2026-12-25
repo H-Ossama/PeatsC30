@@ -12,4 +12,4 @@ The C30 native tray controller and its build instructions are in [desktop/c30-na
 
 ## Artwork
 
-Tracked C30 images are in `android/app/src/main/res/drawable-nodpi`. Local originals and preparation are described in [assets/c30/README.md](../assets/c30/README.md). Shared screens retain four generic vector fallbacks. Their index is `data/device_art_index.json`.
+Tracked C30 images are in `android/app/src/main/res/drawable-nodpi`. To regenerate them, place local `c30_left.png`, `c30_right.png` and `c30_case_open.png` in `assets/c30/` and run `python tools/prepare_c30_art.py` with Pillow installed. Shared screens retain four generic vector fallbacks. Their index is `data/device_art_index.json`.

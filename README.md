@@ -51,4 +51,4 @@ Pair the earbuds with Windows first. Close the phone companion if it is holding 
 
 ## License and credits
 
-This project incorporates work from PairFree and is distributed under the [GNU GPL version 3](LICENSE). See [upstream credits](docs/UPSTREAM_CREDITS.md) and [contributors](CONTRIBUTORS.md) for attribution. SOUNDPEATS does not endorse this project.
+This project incorporates work from PairFree and is distributed under the [GNU GPL version 3](LICENSE). See [upstream credits](docs/UPSTREAM_CREDITS.md) for attribution. SOUNDPEATS does not endorse this project.

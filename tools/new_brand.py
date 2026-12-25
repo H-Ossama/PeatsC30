@@ -1,12 +1,12 @@
 """Wires a new vendor into PairFree's shared files and writes the brand's compile-ready skeleton (docs/ADDING_A_VENDOR.md, step 5).
 
-    python tools/new_brand.py acme --maker ACME --name "Acme" --app "Acme Audio" --word Acme [--class Acme] [--contributor "@someone, pull request #N, the research"]
+    python tools/new_brand.py acme --maker ACME --name "Acme" --app "Acme Audio" --word Acme [--class Acme]
 
 Every edit is idempotent (running it twice changes nothing) and anchored on text that exists in the shared files; an anchor that is not found is reported, never
 guessed. What it does:
 
   shared files   Maker enum, Identify.kt (service and model rules), data/identify.json (brand words), Brands.ALL, the table generator task and source
-                 directory, GapAuditTest, IdentifyTest, device_pages.py, gen_site.py, gen_social_preview.py, README and F-Droid brand lists, CONTRIBUTORS.md,
+                 directory, GapAuditTest, IdentifyTest, device_pages.py, gen_site.py, gen_social_preview.py, README and F-Droid brand lists,
                  data/brands.json (the list tools/test_brand_wiring.py checks), data/completeness.json (the brand's build item)
   new files      tools/gen_<brand>_table.py, docs/devices/<brand>.md, data/<brand>/rows.json, data/<brand>/commands.json (if absent), the session and brand
                  skeletons: android/protocol/.../<brand>/<Class>Session.kt and android/core/.../brands/<Class>.kt
@@ -296,7 +296,6 @@ def main(argv=None):
     p.add_argument("--app", required=True, help="the official app's name")
     p.add_argument("--word", help="the brand word in Bluetooth names (default: --name)")
     p.add_argument("--class", dest="cls", help="the Kotlin class prefix (default: the folder name capitalised)")
-    p.add_argument("--contributor", help="the line for CONTRIBUTORS.md: 'handle, pull request #N, what was sent'")
     a = p.parse_args(argv)
     d, u = a.dir, a.dir.replace("-", "_")
     c = a.cls or "".join(part.capitalize() for part in re.split(r"[-_]", d))
@@ -372,8 +371,6 @@ val generate{c}Tables = tasks.register<GenerateBrandTables>("generate{c}Tables")
         edit(path, f"{path.name} brand list", lambda t: f" or {a.name}." in t, readme_list)
     edit(ROOT / "fastlane/metadata/android/en-US/full_description.txt", "F-Droid brand line", f"• {a.name}:",
          lambda t: insert_after_last(t, r"^• .*$", f"• {a.name}: models, none tried yet"))
-    if a.contributor:
-        edit(ROOT / "CONTRIBUTORS.md", "CONTRIBUTORS.md", a.contributor.split(",")[0].strip(), lambda t: t.rstrip("\n") + f"\n| {a.contributor} |\n")
 
     # New files.
     create(ROOT / f"android/protocol/src/main/kotlin/{PKG_DIR}/protocol/{d}/{c}Session.kt", SESSION.format(**fmt))
