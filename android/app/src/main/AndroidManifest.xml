@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- JBL and QCY only (docs/DESIGN.md, Permissions): most JBL models are controlled over
          Bluetooth LE, and when their LE side does not answer on the paired address, PairFree looks

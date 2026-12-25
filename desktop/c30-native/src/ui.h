@@ -19,6 +19,7 @@ class Graphics;
 extern const wchar_t kMainWindowClass[];
 extern const wchar_t kPopupWindowClass[];
 constexpr UINT kMsgShowMain = WM_APP + 3; // another instance asks the first one to show its window
+constexpr UINT kMsgExit = WM_APP + 4; // installer requests a graceful shutdown
 constexpr UINT kMsgTray = WM_APP + 10;
 constexpr UINT kTimerNotice = 1;
 constexpr UINT kTimerReset = 2;

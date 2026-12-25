@@ -51,6 +51,7 @@ import io.github.omegadestroyer.pairfree.ui.theme.Look
 
 @Composable
 fun PairFreeApp(vm: AppViewModel = viewModel()) {
+    CheckForUpdates()
     LifecycleStartEffect(vm) {
         vm.onStart()
         onStopOrDispose { vm.onStop() }

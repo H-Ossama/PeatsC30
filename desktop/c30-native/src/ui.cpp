@@ -542,6 +542,9 @@ LRESULT AppUi::mainMessage(UINT msg, WPARAM wParam, LPARAM lParam) {
     case kMsgShowMain:
         showMain();
         return 0;
+    case kMsgExit:
+        requestExit();
+        return 0;
     case kMsgTray: {
         const UINT event = LOWORD(lParam);
         if (event == NIN_SELECT || event == NIN_KEYSELECT || event == WM_LBUTTONUP || event == WM_LBUTTONDBLCLK) {

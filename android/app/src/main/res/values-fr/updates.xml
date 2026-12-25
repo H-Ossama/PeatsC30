@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_available">Mise à jour disponible · %1$s</string>
+    <string name="update_description">Une nouvelle APK est disponible sur GitHub.</string>
+    <string name="update_view_release">Voir la version</string>
+</resources>

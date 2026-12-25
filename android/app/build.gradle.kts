@@ -124,9 +124,10 @@ android {
         // Going lower would also need the old BLUETOOTH permission.
         minSdk = 31
         targetSdk = 37
-        // x.y.z, and the code is x * 1,000,000 + y * 1,000 + z (tools/test_version.py checks it).
-        versionCode = 31001
-        versionName = "0.5.9"
+        // Keep the Android code above the previously shipped 31001.
+        versionCode = 31002
+        versionName = "0.6.8 Beta"
+        buildConfigField("String", "GITHUB_REPOSITORY", "\"H-Ossama/PeatsC30\"")
         buildConfigField("String[]", "LANGUAGES", builtInLanguages.joinToString(prefix = "{", postfix = "}") { "\"$it\"" })
     }
 
@@ -187,6 +188,16 @@ android {
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.outputs.forEach { output ->
+            output.outputFileName.set(output.versionName.map { name ->
+                "SoundBeats-C30-${name.replace(' ', '-')}.apk"
+            })
+        }
     }
 }
 

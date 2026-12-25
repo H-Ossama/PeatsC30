@@ -344,6 +344,7 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
                     .padding(start = 16.dp, end = 16.dp, top = 76.dp, bottom = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                UpdateNotice()
                 C30Hero(buds.leftBattery.takeIf { live }, buds.caseBattery.takeIf { live },
                     buds.rightBattery.takeIf { live }, live)
                 if (device == null) {

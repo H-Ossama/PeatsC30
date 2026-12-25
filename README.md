@@ -16,7 +16,9 @@ Available controls depend on the earbuds and firmware.
 
 ### Android
 
-<img src="docs/screenshots/soundbeats-android-home.png" alt="SoundBeats C30 Android home screen" width="280">
+| Home | Mini window | Usage statistics |
+| --- | --- | --- |
+| <img src="docs/screenshots/soundbeats-android-home.png" alt="Android home" width="220"> | <img src="docs/screenshots/soundbeats-android-mini-window.png" alt="Android mini window preview" width="220"> | <img src="docs/screenshots/soundbeats-android-usage.png" alt="Android usage statistics" width="220"> |
 
 ### Windows
 
@@ -34,7 +36,11 @@ Set-Location android
 .\gradlew.bat :app:assembleDebug
 ```
 
-The APK is in `android/app/build/outputs/apk/debug/`. The application ID is `io.github.hossama.peatsc30`.
+The named APK is in `android/app/build/outputs/apk/debug/`. The application ID is `io.github.hossama.peatsc30`.
+
+For a GitHub release, run `.\gradlew.bat :app:assembleRelease` from `android` with the release signing properties configured. The APK is written to `android/app/build/outputs/apk/release/`. Without a configured release key, Gradle produces an unsigned APK.
+
+The Android app checks [GitHub releases](https://github.com/H-Ossama/PeatsC30/releases) when opened or resumed, at most once every 24 hours. Published releases with an APK and a version tag such as `v0.6.8-beta` can appear as an update on the dashboard. The update button opens the release page.
 
 ## Windows
 

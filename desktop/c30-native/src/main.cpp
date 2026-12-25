@@ -56,9 +56,16 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
     HANDLE mutex = CreateMutexW(nullptr, TRUE, L"Local\\PeatsC30NativeSingleInstance");
     if (mutex && GetLastError() == ERROR_ALREADY_EXISTS) {
         if (HWND existing = FindWindowW(kMainWindowClass, nullptr)) {
-            PostMessageW(existing, kMsgShowMain, 0, 0);
+            PostMessageW(existing, hasArg(L"--exit") ? kMsgExit : kMsgShowMain, 0, 0);
         }
         CloseHandle(mutex);
+        return 0;
+    }
+    if (hasArg(L"--exit")) {
+        if (mutex) {
+            ReleaseMutex(mutex);
+            CloseHandle(mutex);
+        }
         return 0;
     }
 
