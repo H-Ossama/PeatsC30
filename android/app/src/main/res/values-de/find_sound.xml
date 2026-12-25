@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_sound_title">Suchton</string>
+    <string name="find_sound_tone">Standardton</string>
+    <string name="find_sound_choose">Song auswählen</string>
+    <string name="find_sound_song">Song</string>
+</resources>

@@ -6,4 +6,6 @@
     <string name="credit_code">Code and libraries</string>
     <string name="credit_references">Research and references</string>
     <string name="credit_fonts">Fonts</string>
+    <string name="credit_show">Show projects</string>
+    <string name="credit_hide">Hide projects</string>
 </resources>

@@ -16,13 +16,13 @@ Available controls depend on the earbuds and firmware.
 
 ### Android
 
-![SoundBeats C30 Android home screen](docs/screenshots/soundbeats-android-home.png)
+<img src="docs/screenshots/soundbeats-android-home.png" alt="SoundBeats C30 Android home screen" width="280">
 
 ### Windows
 
 | Home | Sound |
 | --- | --- |
-| ![Windows home](docs/screenshots/soundbeats-windows-home.png) | ![Windows sound](docs/screenshots/soundbeats-windows-sound.png) |
+| <img src="docs/screenshots/soundbeats-windows-home.png" alt="Windows home" width="260"> | <img src="docs/screenshots/soundbeats-windows-sound.png" alt="Windows sound" width="260"> |
 ## Android
 
 Pair the C30 in Android Bluetooth settings, open SoundBeats C30 and grant the requested Bluetooth permissions.

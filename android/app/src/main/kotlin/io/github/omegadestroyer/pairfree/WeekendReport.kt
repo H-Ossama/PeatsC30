@@ -25,6 +25,20 @@ fun weekendTotals(days: List<UsageDay>, start: LocalDate): WeekendTotals {
     return WeekendTotals(start, entries.sumOf { it.connectedSeconds }, entries.sumOf { it.volumeSeconds }, entries.sumOf { it.volumeWeight }, entries.sumOf { it.playingSeconds }, entries.sumOf { it.sessions }, entries.sumOf { it.ancSeconds }, entries.sumOf { it.ambientSeconds }, entries.sumOf { it.offSeconds })
 }
 
+/** Completed weekends with data on both sides of the comparison, newest first. */
+internal fun availableWeekendComparisons(days: List<UsageDay>, today: LocalDate): List<LocalDate> {
+    val recorded = days.filter { it.connectedSeconds > 0 }
+        .mapNotNull { runCatching { LocalDate.parse(it.date) }.getOrNull() }
+        .filter { !it.isAfter(today) }
+    val first = recorded.minOrNull() ?: return emptyList()
+    if (today.isBefore(first.plusWeeks(2))) return emptyList()
+    val latest = latestCompletedWeekend(today)
+    return recorded.map { it.with(TemporalAdjusters.previousOrSame(DayOfWeek.SATURDAY)) }
+        .distinct()
+        .filter { !it.isAfter(latest) && weekendTotals(days, it).hasData && weekendTotals(days, it.minusWeeks(1)).hasData }
+        .sortedDescending()
+}
+
 fun timeChange(current: WeekendTotals, previous: WeekendTotals): String {
     if (!current.hasData || !previous.hasData) return "Not enough recorded time to compare."
     val change = current.connected - previous.connected
@@ -49,7 +63,9 @@ fun volumeChange(current: WeekendTotals, previous: WeekendTotals): String {
 
 @SuppressLint("MissingPermission")
 fun publishWeeklyReport(context: Context, days: List<UsageDay>) {
-    val start = latestCompletedWeekend(LocalDate.now())
+    val today = LocalDate.now()
+    val start = latestCompletedWeekend(today)
+    if (start !in availableWeekendComparisons(days, today)) return
     val prefs = context.getSharedPreferences("c30_usage", Context.MODE_PRIVATE)
     if (prefs.getString("reportedWeekend", null) == start.toString()) return
     val current = weekendTotals(days, start)

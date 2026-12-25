@@ -93,7 +93,7 @@ private val Slate: Color @Composable get() = Look.colors.accent
 private val Edge: Color @Composable get() = Look.colors.hairline
 private val Soft: Color @Composable get() = Look.colors.highlight
 
-private enum class ConsolePage { DASHBOARD, SETTINGS, QUICK, SOUND, CONTROLS, EAR_TIPS, WATER_DRAIN, MULTIPOINT, SETUP, ABOUT, USAGE }
+private enum class ConsolePage { DASHBOARD, SETTINGS, QUICK, SOUND, CONTROLS, EAR_TIPS, WATER_DRAIN, FIND_AIRPODS, MINI_WINDOW, MULTIPOINT, SETUP, ABOUT, USAGE }
 
 @Composable
 private fun Caption(text: String, modifier: Modifier = Modifier, size: Int = 14, color: Color = Ink, weight: FontWeight = FontWeight.Normal, align: TextAlign = TextAlign.Unspecified, maxLines: Int = Int.MAX_VALUE) {
@@ -127,8 +127,10 @@ private fun ConsoleIcon(name: String, modifier: Modifier = Modifier, color: Colo
             "chevron" -> "M9 5 L16 12 L9 19"
             "check" -> "M4 12 L9 17 L20 6"
             "up" -> "M5 15 L12 8 L19 15"
+            "down" -> "M5 9 L12 16 L19 9"
             "sound" -> "M3 10 V14 M7 6 V18 M12 3 V21 M17 6 V18 M21 10 V14"
             "ear" -> "M8 18 C8 21 13 22 14 18 C15 15 18 14 19 10 C20 5 16 2 12 2 C7 2 4 6 4 11 M8 11 C8 7 10 6 12 6 C15 6 16 9 15 11 C14 13 11 13 11 16"
+            "find" -> "M12 2 A10 10 0 1 1 12 22 A10 10 0 1 1 12 2 M12 7 A5 5 0 1 1 12 17 A5 5 0 1 1 12 7 M12 11 V13"
             "water" -> "M12 2 C10 6 5 10 5 15 A7 7 0 0 0 19 15 C19 10 14 6 12 2 Z M8 15 C8 18 10 20 12 20"
             "stop" -> "M6 6 H18 V18 H6 Z"
             "touch" -> "M9 12 V5 A3 3 0 0 1 15 5 V11 L18 10 Q22 10 21 15 L19 20 H10 L4 14 Q2 11 5 10 Z"
@@ -259,6 +261,12 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
     val eq by vm.equalizer.state.collectAsStateWithLifecycle()
     var ldacDialog by rememberSaveable { mutableStateOf(false) }
     if (ldacDialog) LdacPhoneDialog { ldacDialog = false }
+    val overlayGranted = rememberOverlayPermission()
+    var miniWindowDismissed by rememberSaveable(device?.address) { mutableStateOf(false) }
+    if (live && device != null && page == ConsolePage.DASHBOARD && !overlayGranted &&
+        !miniWindowDismissed && prompt == null && !ldacDialog && !drawer.visible) {
+        MiniWindowPermissionDialog { miniWindowDismissed = true }
+    }
     val back = { page = ConsolePage.DASHBOARD }
     val chooseEarbuds = {
         vm.switchEarbuds()
@@ -301,7 +309,8 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
         if (!dashboard) {
         Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            if (page == ConsolePage.WATER_DRAIN || page == ConsolePage.EAR_TIPS) {
+            if (page == ConsolePage.WATER_DRAIN || page == ConsolePage.EAR_TIPS ||
+                page == ConsolePage.FIND_AIRPODS || page == ConsolePage.MINI_WINDOW) {
                 IconAction("back", stringResource(R.string.c30_back)) { back() }
             } else {
                 IconAction("menu", stringResource(R.string.c30_open_menu)) { drawer.open() }
@@ -315,6 +324,8 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
                 ConsolePage.CONTROLS -> stringResource(R.string.c30_controls)
                 ConsolePage.EAR_TIPS -> stringResource(R.string.ear_tips)
                 ConsolePage.WATER_DRAIN -> stringResource(R.string.water_drain)
+                ConsolePage.FIND_AIRPODS -> stringResource(R.string.find_airpods_title)
+                ConsolePage.MINI_WINDOW -> stringResource(R.string.c30_preferences_window)
 
                 ConsolePage.MULTIPOINT -> "Connected devices"
 
@@ -364,8 +375,11 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
                         onAncLevel = { vm.set(Command.ANC_LEVEL, it) }
                     )
                     MediaCard(onEnable = { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) })
-                    ConsoleCard(gap = 4.dp) {
-                        Caption("Quick actions", size = 18, weight = FontWeight.SemiBold)
+                }
+                ConsoleCard(gap = 4.dp) {
+                    Caption("Quick actions", size = 18, weight = FontWeight.SemiBold)
+                    if (device != null && live) {
+                        DashboardRow("find", stringResource(R.string.find_airpods_title)) { page = ConsolePage.FIND_AIRPODS }
                         if (state.supports(Command.LDAC)) {
                             QuickAction("sound", stringResource(R.string.c30_ldac), state.switch(Command.LDAC), live,
                                 onOpen = { page = ConsolePage.SETTINGS }, onToggle = toggleLdac)
@@ -387,6 +401,8 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
                                 })
                         }
                     }
+                }
+                if (device != null && live) {
                     DashboardFeatureTiles(
                         draining = state.switch(Command.WATER_DRAIN) == true,
                         waterAvailable = state.supports(Command.WATER_DRAIN) && Command.WATER_DRAIN.set != null,
@@ -408,6 +424,8 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
                     }
                 }
             }
+            ConsolePage.FIND_AIRPODS -> FindAirPodsScreen(device = device, live = live)
+            ConsolePage.MINI_WINDOW -> MiniWindowSetup(device)
             ConsolePage.WATER_DRAIN -> WaterDrainScreen(
                 draining = state.switch(Command.WATER_DRAIN) == true,
                 available = live && state.supports(Command.WATER_DRAIN) && Command.WATER_DRAIN.set != null,
@@ -450,12 +468,12 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
                 if (device != null) {
                     androidx.compose.runtime.CompositionLocalProvider(LocalC30Details provides true) {
                         ConnectedScreen(vm, device, live, localSleep, startTab = Tab.DEVICE, showTabBar = false,
-                            appPreferences = { ConsoleAppPreferences(device.shownName, live) })
+                            appPreferences = { ConsoleAppPreferences(device.shownName, live) { page = ConsolePage.MINI_WINDOW } })
                     }
                 } else {
                     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        ConsoleAppPreferences(null, false)
+                        ConsoleAppPreferences(null, false) { page = ConsolePage.MINI_WINDOW }
                     }
                 }
             }
@@ -930,7 +948,7 @@ private fun MediaAction(icon: String, description: String, enabled: Boolean, onC
 
 
 @Composable
-private fun ConsoleAppPreferences(deviceName: String?, live: Boolean) {
+private fun ConsoleAppPreferences(deviceName: String?, live: Boolean, onMiniWindow: () -> Unit) {
     val context = LocalContext.current
     if (deviceName != null) {
         ConsoleCard {
@@ -963,8 +981,7 @@ private fun ConsoleAppPreferences(deviceName: String?, live: Boolean) {
     ConsoleCard {
         Caption(stringResource(R.string.c30_preferences_window), size = 20, weight = FontWeight.SemiBold)
         DashboardRow("device", stringResource(R.string.c30_preferences_overlay), stringResource(if (overlay) R.string.c30_preferences_on else R.string.c30_preferences_off)) {
-            context.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                android.net.Uri.parse("package:" + context.packageName)))
+            onMiniWindow()
         }
         ConsoleRow(stringResource(R.string.c30_preferences_test)) {
             context.startActivity(Intent(context, io.github.omegadestroyer.pairfree.status.C30PopupActivity::class.java)
@@ -1180,10 +1197,19 @@ private val creditGroups = listOf(
 @Composable
 private fun AboutCredits() {
     val context = LocalContext.current
+    var expanded by rememberSaveable { mutableStateOf(false) }
     ConsoleCard(gap = 10.dp) {
         Caption(stringResource(R.string.credit_thanks), size = 22, weight = FontWeight.SemiBold)
         Caption(stringResource(R.string.credit_message), size = 15, color = Muted)
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .clickable(role = Role.Button) { expanded = !expanded },
+            verticalAlignment = Alignment.CenterVertically) {
+            Caption(stringResource(if (expanded) R.string.credit_hide else R.string.credit_show),
+                Modifier.weight(1f), size = 16, color = Slate, weight = FontWeight.Medium)
+            ConsoleIcon(if (expanded) "up" else "down", Modifier.size(20.dp), Slate)
+        }
     }
+    if (!expanded) return
     creditGroups.forEach { (title, repos) ->
         ConsoleCard(gap = 6.dp) {
             Caption(stringResource(title), size = 18, weight = FontWeight.SemiBold)

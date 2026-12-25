@@ -3590,4 +3590,15 @@
     <string name="setting_yandex_volume">Volume by voice</string>
     <!-- Brand rows: end of the generated section. -->
     <string name="look_dark">Dark</string>
+    <string name="find_airpods_title">Find my earbuds</string>
+    <string name="find_airpods_mono">Turn off Mono audio in Android accessibility settings to play one earbud at a time.</string>
+    <string name="find_airpods_instruction">Tap the pod you have lost to play a sound. Tap it again to stop.</string>
+    <string name="find_airpods_left">Left</string>
+    <string name="find_airpods_right">Right</string>
+    <string name="find_airpods_playing">Playing sound</string>
+    <string name="find_airpods_ready">Tap to play</string>
+    <string name="find_airpods_stop">Stop sound</string>
+    <string name="find_airpods_unavailable">Connect your earbuds for audio to play the find sound.</string>
+    <string name="find_airpods_error">Could not play the sound. Check the audio connection and try again.</string>
+    <string name="find_airpods_note">The sound uses your current media volume. Remove the earbuds from your ears before playing it.</string>
 </resources>

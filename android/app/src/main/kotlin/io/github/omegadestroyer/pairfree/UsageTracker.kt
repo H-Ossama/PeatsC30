@@ -4,6 +4,7 @@ import android.content.Context
 import android.media.AudioManager
 import android.os.SystemClock
 import io.github.omegadestroyer.pairfree.status.BudsAncMode
+import io.github.omegadestroyer.pairfree.bluetooth.LinkStatus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +27,17 @@ data class UsageDay(
     val offSeconds: Long = 0,
 ) {
     val averageVolume: Int? get() = if (volumeSeconds > 0) (volumeWeight / volumeSeconds).toInt() else null
+}
+
+/** Attribute the sampled interval to the mode reported at its start. */
+internal fun UsageDay.withModeSample(mode: BudsAncMode, seconds: Long): UsageDay {
+    val elapsed = seconds.coerceAtLeast(0)
+    return when (mode) {
+        BudsAncMode.ANC -> copy(ancSeconds = ancSeconds + elapsed)
+        BudsAncMode.AMBIENT -> copy(ambientSeconds = ambientSeconds + elapsed)
+        BudsAncMode.OFF -> copy(offSeconds = offSeconds + elapsed)
+        BudsAncMode.UNKNOWN -> this
+    }
 }
 
 class UsageTracker(private val context: Context, private val hub: Hub, scope: CoroutineScope) {
@@ -71,7 +83,10 @@ class UsageTracker(private val context: Context, private val hub: Hub, scope: Co
                 val max = audio?.getStreamMaxVolume(AudioManager.STREAM_MUSIC) ?: 0
                 val volume = if (max > 0) ((audio?.getStreamVolume(AudioManager.STREAM_MUSIC) ?: 0) * 100 / max) else null
                 val playing = audio?.isMusicActive == true
-                val mode = hub.c30Repository.uiState.value.ancMode
+                val controlAddress = (hub.connection.status.value as? LinkStatus.Connected)?.device?.address
+                val buds = hub.c30Repository.uiState.value
+                val mode = if (address != null && address == controlAddress && buds.isConnected)
+                    buds.ancMode else BudsAncMode.UNKNOWN
                 val date = LocalDate.now().toString()
                 val elapsed = if (previousTime > 0) ((now - previousTime) / 1000).coerceIn(0, 45) else 0
                 if (address != null) {
@@ -85,10 +100,7 @@ class UsageTracker(private val context: Context, private val hub: Hub, scope: Co
                         volumeWeight = old.volumeWeight + if (same && previousVolume != null) seconds * previousVolume else 0,
                         peakVolume = maxOf(old.peakVolume, volume ?: 0),
                         sessions = old.sessions + if (!same) 1 else 0,
-                        ancSeconds = old.ancSeconds + if (same && previousMode == BudsAncMode.ANC) seconds else 0,
-                        ambientSeconds = old.ambientSeconds + if (same && previousMode == BudsAncMode.AMBIENT) seconds else 0,
-                        offSeconds = old.offSeconds + if (same && previousMode == BudsAncMode.OFF) seconds else 0,
-                    )
+                    ).withModeSample(previousMode, seconds)
                     save((mutable.value.filterNot { it.date == date } + updated).sortedByDescending { it.date })
                 }
                 publishWeeklyReport(context, mutable.value)

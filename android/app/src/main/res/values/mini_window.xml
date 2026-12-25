@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mini_window_enable_title">Enable mini window</string>
+    <string name="mini_window_enable_body">Allow display over other apps to see your earbud controls in a floating window while using other apps.</string>
+    <string name="mini_window_open_settings">Open permission settings</string>
+    <string name="mini_window_later">Later</string>
+    <string name="mini_window_permissions">Mini window permissions</string>
+    <string name="mini_window_ready">The permissions for the mini window are enabled.</string>
+    <string name="mini_window_notifications">Notifications</string>
+    <string name="mini_window_notifications_explanation">Allow notifications to show the earbud status and provide a way to reopen the mini window.</string>
+    <string name="mini_window_background">Background connection</string>
+    <string name="mini_window_background_explanation">Link these earbuds to let SoundBeats reconnect when they connect in the background.</string>
+    <string name="mini_window_enable">Enable</string>
+    <string name="mini_window_link_failed">Could not link the earbuds. Try again.</string>
+    <string name="mini_window_overlay_explanation">Lets SoundBeats show the floating controls over other apps.</string>
+</resources>

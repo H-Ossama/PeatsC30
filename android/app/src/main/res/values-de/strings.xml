@@ -2381,4 +2381,15 @@
     <string name="setting_qcy_phones_paired">Gekoppelte Handys</string>
     <string name="look_dark">Dunkel</string>
     <string name="look_white">Weiß</string>
+    <string name="find_airpods_title">Ohrhörer finden</string>
+    <string name="find_airpods_mono">Deaktiviere Mono-Audio in den Android-Bedienungshilfen, um einen einzelnen Ohrhörer abzuspielen.</string>
+    <string name="find_airpods_instruction">Tippe auf den verlorenen Ohrhörer, um einen Ton abzuspielen. Tippe erneut, um ihn zu stoppen.</string>
+    <string name="find_airpods_left">Links</string>
+    <string name="find_airpods_right">Rechts</string>
+    <string name="find_airpods_playing">Ton wird abgespielt</string>
+    <string name="find_airpods_ready">Tippen zum Abspielen</string>
+    <string name="find_airpods_stop">Ton stoppen</string>
+    <string name="find_airpods_unavailable">Verbinde die Ohrhörer für die Audiowiedergabe.</string>
+    <string name="find_airpods_error">Der Ton konnte nicht abgespielt werden. Prüfe die Audioverbindung und versuche es erneut.</string>
+    <string name="find_airpods_note">Der Ton verwendet die aktuelle Medienlautstärke. Nimm die Ohrhörer vor der Wiedergabe aus den Ohren.</string>
 </resources>

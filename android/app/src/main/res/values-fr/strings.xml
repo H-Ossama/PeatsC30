@@ -3450,4 +3450,15 @@
     <string name="setting_yandex_volume">Volume à la voix</string>
     <string name="look_dark">Sombre</string>
     <string name="look_white">Blanc</string>
+    <string name="find_airpods_title">Localiser mes écouteurs</string>
+    <string name="find_airpods_mono">Désactivez le son mono dans les paramètres d’accessibilité Android pour écouter un seul écouteur.</string>
+    <string name="find_airpods_instruction">Touchez l’écouteur perdu pour jouer un son. Touchez-le à nouveau pour arrêter.</string>
+    <string name="find_airpods_left">Gauche</string>
+    <string name="find_airpods_right">Droite</string>
+    <string name="find_airpods_playing">Lecture du son</string>
+    <string name="find_airpods_ready">Touchez pour écouter</string>
+    <string name="find_airpods_stop">Arrêter le son</string>
+    <string name="find_airpods_unavailable">Connectez les écouteurs pour la lecture audio.</string>
+    <string name="find_airpods_error">Impossible de lire le son. Vérifiez la connexion audio et réessayez.</string>
+    <string name="find_airpods_note">Le son utilise le volume multimédia actuel. Retirez les écouteurs de vos oreilles avant la lecture.</string>
 </resources>

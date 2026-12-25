@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_sound_title">Son de recherche</string>
+    <string name="find_sound_tone">Son par défaut</string>
+    <string name="find_sound_choose">Choisir un morceau</string>
+    <string name="find_sound_song">Morceau</string>
+</resources>

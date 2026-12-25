@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mini_window_enable_title">Activer la mini-fenêtre</string>
+    <string name="mini_window_enable_body">Autorisez l’affichage par-dessus les autres applications pour voir les commandes des écouteurs dans une fenêtre flottante.</string>
+    <string name="mini_window_open_settings">Ouvrir les autorisations</string>
+    <string name="mini_window_later">Plus tard</string>
+    <string name="mini_window_permissions">Autorisations de la mini-fenêtre</string>
+    <string name="mini_window_ready">Les autorisations de la mini-fenêtre sont activées.</string>
+    <string name="mini_window_notifications">Notifications</string>
+    <string name="mini_window_notifications_explanation">Autorisez les notifications pour afficher l’état des écouteurs et rouvrir la mini-fenêtre.</string>
+    <string name="mini_window_background">Connexion en arrière-plan</string>
+    <string name="mini_window_background_explanation">Associez ces écouteurs pour que SoundBeats puisse les reconnecter en arrière-plan.</string>
+    <string name="mini_window_enable">Activer</string>
+    <string name="mini_window_link_failed">Impossible d’associer les écouteurs. Réessayez.</string>
+    <string name="mini_window_overlay_explanation">Permet à SoundBeats d’afficher les commandes flottantes par-dessus les autres applications.</string>
+</resources>

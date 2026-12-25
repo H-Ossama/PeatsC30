@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mini_window_enable_title">Minifenster aktivieren</string>
+    <string name="mini_window_enable_body">Erlaube die Anzeige über anderen Apps, um die Ohrhörersteuerung in einem schwebenden Fenster zu sehen.</string>
+    <string name="mini_window_open_settings">Berechtigung öffnen</string>
+    <string name="mini_window_later">Später</string>
+    <string name="mini_window_permissions">Berechtigungen für das Minifenster</string>
+    <string name="mini_window_ready">Die Berechtigungen für das Minifenster sind aktiviert.</string>
+    <string name="mini_window_notifications">Benachrichtigungen</string>
+    <string name="mini_window_notifications_explanation">Erlaube Benachrichtigungen, um den Ohrhörerstatus anzuzeigen und das Minifenster erneut zu öffnen.</string>
+    <string name="mini_window_background">Hintergrundverbindung</string>
+    <string name="mini_window_background_explanation">Verknüpfe diese Ohrhörer, damit SoundBeats sie im Hintergrund erneut verbinden kann.</string>
+    <string name="mini_window_enable">Aktivieren</string>
+    <string name="mini_window_link_failed">Die Verknüpfung ist fehlgeschlagen. Versuche es erneut.</string>
+    <string name="mini_window_overlay_explanation">Ermöglicht SoundBeats, die schwebende Steuerung über anderen Apps anzuzeigen.</string>
+</resources>

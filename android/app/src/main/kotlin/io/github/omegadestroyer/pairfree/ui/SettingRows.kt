@@ -245,8 +245,8 @@ private fun FindTone(active: Boolean, group: SettingGroup) {
     }
 }
 
-private const val FIND_TONE_HZ = 2700f
-private const val FIND_TONE_DB = -3f
+internal const val FIND_TONE_HZ = 2700f
+internal const val FIND_TONE_DB = -3f
 
 private const val FIT_TONE_HZ = 120f
 private const val FIT_TONE_DB = -24f

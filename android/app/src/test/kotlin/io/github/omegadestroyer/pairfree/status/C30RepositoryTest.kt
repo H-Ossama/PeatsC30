@@ -37,7 +37,7 @@ class C30RepositoryTest {
     }
 
     @Test fun mapsNoiseModesAndUnknownValues() {
-        for ((value, mode) in listOf(0 to BudsAncMode.OFF, 1 to BudsAncMode.ANC, 7 to BudsAncMode.UNKNOWN)) {
+        for ((value, mode) in listOf(0 to BudsAncMode.OFF, 1 to BudsAncMode.ANC, 2 to BudsAncMode.AMBIENT, 7 to BudsAncMode.UNKNOWN)) {
             assertEquals(mode, mapBudsUiState(EarbudState(mapOf(Command.ANC_MODE to Value.Number(value))), true, null).ancMode)
         }
     }
