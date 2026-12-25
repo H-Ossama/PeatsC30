@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tip_both_normal">Tone playing in both earbuds</string>
+    <string name="tip_both_soft">Softer tone in both earbuds</string>
+    <string name="tip_both_question">Can you hear the tone clearly with both earbuds fitted?</string>
+    <string name="tip_both_complete">Complete</string>
+</resources>

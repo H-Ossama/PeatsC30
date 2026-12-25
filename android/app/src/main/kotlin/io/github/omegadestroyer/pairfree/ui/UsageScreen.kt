@@ -37,7 +37,7 @@ private fun duration(seconds: Long): String {
 }
 
 private fun shortDate(date: LocalDate) = date.format(DateTimeFormatter.ofPattern("MMM d", Locale.getDefault()))
-private val modeColors @Composable get() = listOf(Look.colors.accent, Color(0xFF219889), Color(0xFFBD8435), Look.colors.outline)
+
 
 @Composable
 internal fun UsageScreen() {

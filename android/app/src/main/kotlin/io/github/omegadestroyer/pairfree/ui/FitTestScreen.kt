@@ -95,79 +95,59 @@ internal fun FitTestScreen(
         onDispose { player.stop() }
     }
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.fit_test), Modifier.weight(1f), style = Look.type.title)
-            AppButton(stringResource(R.string.capture_close), onClose)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        if (!LocalC30Details.current) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.ear_tips), Modifier.weight(1f), style = Look.type.title)
+                AppButton(stringResource(R.string.capture_close), onClose)
+            }
         }
-        Text(stringResource(R.string.fit_test_intro), color = c.secondaryText)
+        EarTipsVisual(
+            art.bud,
+            fitTipStatus(result?.left, testing),
+            fitTipStatus(result?.right, testing),
+        )
+        if (testing) {
+            LevelBar((progress.value * 100).toInt())
+            Text(stringResource(R.string.fit_testing), style = Look.type.small, color = c.secondaryText)
+        } else {
+            EarTipsPreparation(usesPhoneTone = false)
+        }
         if (ancOn || (testing && switchingAnc)) {
             Text(stringResource(R.string.fit_anc_note), style = Look.type.small, color = c.secondaryText)
         }
-
-        Panel {
-            Physical {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Earbud(R.string.left, art.bud, mirrored = false, result?.left, testing, Modifier.weight(1f))
-                    Earbud(R.string.right, art.bud, mirrored = true, result?.right, testing, Modifier.weight(1f))
-                }
+        if (result != null) {
+            val good = result.left == FitResult.Fit.GOOD && result.right == FitResult.Fit.GOOD
+            Panel {
+                Text(stringResource(if (good) R.string.fit_advice_good else R.string.fit_advice_poor),
+                    color = if (good) c.text else c.secondaryText)
             }
-            if (testing) {
-                LevelBar((progress.value * 100).toInt())
-                Text(stringResource(R.string.fit_testing), style = Look.type.small, color = c.secondaryText)
-            }
+        } else if (timedOut && run > 0) {
+            Text(stringResource(R.string.fit_no_result), color = c.destructive)
         }
-
-        when {
-            result != null -> {
-                val good = result.left == FitResult.Fit.GOOD && result.right == FitResult.Fit.GOOD
-                Text(stringResource(if (good) R.string.fit_advice_good else R.string.fit_advice_poor))
-            }
-            timedOut && run > 0 -> Text(stringResource(R.string.fit_no_result), color = c.destructive)
-        }
-
         AppButton(
-            stringResource(if (run == 0) R.string.fit_start else R.string.fit_again),
+            stringResource(if (run == 0) R.string.fit_test_open else R.string.fit_again),
             {
                 timedOut = false
                 switchingAnc = ancOn
                 run++
                 actions.startFitTest()
             },
-            Modifier.fillMaxWidth(),
-            primary = true,
-            enabled = !testing,
+            Modifier.fillMaxWidth(), primary = true, enabled = !testing,
         )
     }
 }
 
 @Composable
-private fun Earbud(@StringRes side: Int, drawing: Int, mirrored: Boolean, fit: FitResult.Fit?, testing: Boolean, modifier: Modifier) = Reading {
+private fun fitTipStatus(fit: FitResult.Fit?, testing: Boolean): TipStatus {
     val c = Look.colors
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Image(
-            deviceArtPainter(drawing),
-            contentDescription = null,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(72.dp)
-                .graphicsLayer(scaleX = if (mirrored) -1f else 1f),
-        )
-        Label(stringResource(side))
-        val (text, color) = when {
-            testing -> stringResource(R.string.fit_measuring) to c.secondaryText
-            fit == FitResult.Fit.GOOD -> stringResource(R.string.fit_good) to c.accent
-            fit == FitResult.Fit.NOT_FIT -> stringResource(R.string.fit_not_fit) to c.destructive
-            fit == FitResult.Fit.UNKNOWN -> stringResource(R.string.fit_unknown) to c.secondaryText
-            else -> stringResource(R.string.fit_not_tested) to c.label
-        }
-        Text(text, style = Look.type.heading, color = color, textAlign = TextAlign.Center)
+    return when {
+        testing -> TipStatus(stringResource(R.string.fit_measuring), c.accent, true)
+        fit == FitResult.Fit.GOOD -> TipStatus(stringResource(R.string.fit_good), c.accent, true)
+        fit == FitResult.Fit.NOT_FIT -> TipStatus(stringResource(R.string.fit_not_fit), c.destructive)
+        fit == FitResult.Fit.UNKNOWN -> TipStatus(stringResource(R.string.fit_unknown), c.secondaryText)
+        else -> TipStatus(stringResource(R.string.fit_not_tested), c.secondaryText)
     }
 }
 

@@ -213,13 +213,6 @@ private fun SoundPeatsTitle(size: Int, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun batteryStatusColor(level: Int): Color = when {
-    level <= 20 -> if (Look.colors.dark) Color(0xFFFF7777) else Color(0xFFB3261E)
-    level <= 50 -> if (Look.colors.dark) Color(0xFFFFB454) else Color(0xFF925300)
-    else -> if (Look.colors.dark) Color(0xFF62D993) else Color(0xFF18733C)
-}
-
-@Composable
 internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, localSleep: LocalSleepSelection, setup: @Composable () -> Unit) {
     var page by rememberSaveable { mutableStateOf(ConsolePage.DASHBOARD) }
     val drawer = rememberSlidingDrawerState()
@@ -308,7 +301,7 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
         if (!dashboard) {
         Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            if (page == ConsolePage.WATER_DRAIN) {
+            if (page == ConsolePage.WATER_DRAIN || page == ConsolePage.EAR_TIPS) {
                 IconAction("back", stringResource(R.string.c30_back)) { back() }
             } else {
                 IconAction("menu", stringResource(R.string.c30_open_menu)) { drawer.open() }
@@ -422,10 +415,12 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
                 onStop = { vm.set(Command.WATER_DRAIN, 0) },
             )
             ConsolePage.EAR_TIPS -> if (device != null) {
-                if (state.hasFitTest) {
-                    FitTestScreen(device, state, vm, onClose = back)
-                } else {
-                    SealCheckScreen(onClose = back)
+                androidx.compose.runtime.CompositionLocalProvider(LocalC30Details provides true) {
+                    if (state.hasFitTest) {
+                        FitTestScreen(device, state, vm, onClose = back)
+                    } else {
+                        SealCheckScreen(onClose = back)
+                    }
                 }
             } else back()
             ConsolePage.MULTIPOINT -> {
@@ -481,6 +476,7 @@ internal fun C30Console(vm: AppViewModel, device: Paired?, status: LinkStatus, l
                         context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://www.linkedin.com/in/h-oussama")))
                     }
                 }
+                AboutCredits()
             }
             ConsolePage.SETUP -> setup()
             else -> if (device != null) {
@@ -1133,5 +1129,78 @@ private fun DrainControl(icon: String, label: String, modifier: Modifier, enable
         ConsoleIcon(icon, Modifier.size(20.dp), foreground)
         Spacer(Modifier.width(6.dp))
         Caption(label, size = 15, color = foreground, weight = FontWeight.SemiBold, align = TextAlign.Center)
+    }
+}
+
+
+private data class CreditRepo(val name: String, val url: String)
+
+private val creditGroups = listOf(
+    R.string.credit_foundation to listOf(
+        CreditRepo("PairFree", "https://github.com/Omega-Destroyer/PairFree"),
+    ),
+    R.string.credit_code to listOf(
+        CreditRepo("AndroidX", "https://github.com/androidx/androidx"),
+        CreditRepo("Kotlin", "https://github.com/JetBrains/kotlin"),
+        CreditRepo("Kotlin Coroutines", "https://github.com/Kotlin/kotlinx.coroutines"),
+        CreditRepo("Kotlin Serialization", "https://github.com/Kotlin/kotlinx.serialization"),
+        CreditRepo("Kotlin I/O", "https://github.com/Kotlin/kotlinx-io"),
+        CreditRepo("OpenSCQ30", "https://github.com/Oppzippy/OpenSCQ30"),
+        CreditRepo("GalaxyBudsClient", "https://github.com/timschneeb/GalaxyBudsClient"),
+        CreditRepo("LibrePods", "https://github.com/kavishdevar/librepods"),
+        CreditRepo("pbpctrl", "https://github.com/qzed/pbpctrl"),
+        CreditRepo("hiddenapibypass", "https://github.com/LSPosed/AndroidHiddenApiBypass"),
+        CreditRepo("FFmpeg", "https://github.com/ffmpeg/ffmpeg"),
+        CreditRepo("BlueZ", "https://github.com/bluez/bluez"),
+    ),
+    R.string.credit_references to listOf(
+        CreditRepo("LibreBuds", "https://github.com/librebuds/librebuds"),
+        CreditRepo("HuaweiPods", "https://github.com/Nshpiter/HuaweiPods"),
+        CreditRepo("OpenFreebuds", "https://github.com/melianmiko/OpenFreebuds"),
+        CreditRepo("Gadgetbridge", "https://codeberg.org/Freeyourgadget/Gadgetbridge"),
+        CreditRepo("bosectl", "https://github.com/aaronsb/bosectl"),
+        CreditRepo("JblTray", "https://github.com/emperorbug46/JblTray"),
+        CreditRepo("JBL-Headphones-App", "https://github.com/FajkPes/JBL-Headphones-App"),
+        CreditRepo("MagicPodsCore", "https://github.com/steam3d/MagicPodsCore"),
+        CreditRepo("nada", "https://github.com/chukfinley/nada"),
+        CreditRepo("nadamas", "https://github.com/ezvk/nadamas"),
+        CreditRepo("something-x", "https://github.com/SoaOaoS/something-x"),
+        CreditRepo("OpenControl for Pixel Buds Pro 2", "https://github.com/tedsluis/opencontrolpixelbudspro2"),
+        CreditRepo("OpenQCY-Desktop", "https://github.com/GiorgioRafael/OpenQCY-Desktop"),
+        CreditRepo("Quicky", "https://github.com/hui1601/Quicky"),
+    ),
+    R.string.credit_fonts to listOf(
+        CreditRepo("IBM Plex", "https://github.com/IBM/plex"),
+        CreditRepo("Fredoka", "https://github.com/hafontia/Fredoka-One"),
+        CreditRepo("Nunito", "https://github.com/googlefonts/nunito"),
+    ),
+
+)
+
+@Composable
+private fun AboutCredits() {
+    val context = LocalContext.current
+    ConsoleCard(gap = 10.dp) {
+        Caption(stringResource(R.string.credit_thanks), size = 22, weight = FontWeight.SemiBold)
+        Caption(stringResource(R.string.credit_message), size = 15, color = Muted)
+    }
+    creditGroups.forEach { (title, repos) ->
+        ConsoleCard(gap = 6.dp) {
+            Caption(stringResource(title), size = 18, weight = FontWeight.SemiBold)
+            repos.forEach { repo ->
+                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
+                    .clickable(role = Role.Button) {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(repo.url)))
+                    },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.weight(1f)) {
+                        Caption(repo.name, size = 16, weight = FontWeight.Medium)
+                        Caption(repo.url.removePrefix("https://"), size = 13, color = Slate)
+                    }
+                    ConsoleIcon("chevron", Modifier.size(18.dp), Muted)
+                }
+            }
+        }
     }
 }

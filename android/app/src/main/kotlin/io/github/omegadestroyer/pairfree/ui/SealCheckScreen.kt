@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -28,17 +27,17 @@ import io.github.omegadestroyer.pairfree.protocol.hearing.SealCheck
 import io.github.omegadestroyer.pairfree.ui.theme.Look
 
 /**
- * The ear tip seal check with tones from the phone ([SealCheck], after JBL's): a low tone in one earbud at a time, normal and then softer, and the user
+ * The ear tip seal check with tones from the phone ([SealCheck], after JBL's): a low tone in both earbuds together, normal and then softer, and the user
  * says whether they hear it. Works with any earbuds; the phone's media volume goes to the top for the check and back after, as the hearing test does.
  */
 @Composable
 internal fun SealCheckScreen(onClose: () -> Unit) {
     val context = LocalContext.current
     val player = remember { TonePlayer(context) }
-    val check = remember { SealCheck() }
+    var answers by remember { mutableStateOf(emptyList<Boolean>()) }
     var started by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
-    var step by remember { mutableIntStateOf(0) }
+    val step = answers.size
     val close = {
         player.end()
         onClose()
@@ -47,93 +46,87 @@ internal fun SealCheckScreen(onClose: () -> Unit) {
     DisposableEffect(Unit) { onDispose { player.end() } }
     LaunchedEffect(started, step) {
         if (!started) return@LaunchedEffect
-        val tone = check.current
-        if (tone == null) {
+        if (step >= 2) {
             player.end()
             return@LaunchedEffect
         }
-        // The tone repeats until the user answers: a low tone is easy to miss in one short burst.
-        player.playOnSide(SealCheck.HZ, tone.levelDb, SealCheck.SECONDS, if (tone.left) TonePlayer.LEFT else TonePlayer.RIGHT, loop = true)
+        val level = if (step == 0) SealCheck.NORMAL_DB else SealCheck.SOFTER_DB
+        player.playOnSide(SealCheck.HZ, level, SealCheck.SECONDS, TonePlayer.BOTH, loop = true)
     }
     val c = Look.colors
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.seal_check), Modifier.weight(1f), style = Look.type.title)
-            AppButton(stringResource(R.string.capture_close), close)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        if (!LocalC30Details.current) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.ear_tips), Modifier.weight(1f), style = Look.type.title)
+                AppButton(stringResource(R.string.capture_close), close)
+            }
         }
+        val drawing = remember { deviceArt(null, "").bud }
+        EarTipsVisual(
+            drawing,
+            combinedTipStatus(started, step),
+            combinedTipStatus(started, step),
+        )
         when {
             !started -> {
-                Text(stringResource(R.string.seal_check_intro), color = c.secondaryText)
+                EarTipsPreparation(usesPhoneTone = true)
                 if (busy) Text(stringResource(R.string.hearing_test_music), color = c.destructive)
-                AppButton(
-                    stringResource(R.string.hearing_test_start),
-                    {
-                        if (player.musicActive) {
-                            busy = true
-                        } else {
-                            busy = false
-                            player.begin()
-                            started = true
-                        }
-                    },
-                    Modifier.fillMaxWidth(),
-                    primary = true,
-                )
+                AppButton(stringResource(R.string.seal_check_open), {
+                    if (player.musicActive) {
+                        busy = true
+                    } else {
+                        busy = false
+                        player.begin()
+                        started = true
+                    }
+                }, Modifier.fillMaxWidth(), primary = true)
             }
-            !check.finished -> {
-                val tone = check.current
+            step < 2 -> {
                 Panel {
-                    val side = if (tone?.left == true) R.string.samsung_hearing_left else R.string.samsung_hearing_right
-                    Text(
-                        stringResource(if (tone?.softer == true) R.string.seal_check_softer else R.string.seal_check_normal, stringResource(side)),
-                        style = Look.type.heading,
-                    )
-                    LevelBar((check.progress * 100).toInt())
-                    Text(stringResource(R.string.seal_check_listen), style = Look.type.small, color = c.secondaryText)
+                    Text(stringResource(if (step == 0) R.string.tip_both_normal else R.string.tip_both_soft),
+                        style = Look.type.heading)
+                    LevelBar(step * 50)
+                    Text(stringResource(R.string.tip_both_question), style = Look.type.small, color = c.secondaryText)
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     for (heard in listOf(true, false)) {
-                        AppButton(
-                            stringResource(if (heard) R.string.samsung_hearing_yes else R.string.samsung_hearing_no),
-                            {
-                                player.stop()
-                                check.answer(heard)
-                                step++
-                            },
-                            Modifier.weight(1f),
-                            primary = heard,
-                        )
+                        AppButton(stringResource(if (heard) R.string.samsung_hearing_yes else R.string.samsung_hearing_no), {
+                            player.stop()
+                            answers = answers + heard
+                            if (answers.size == 2) player.end()
+                        }, Modifier.weight(1f), primary = heard)
                     }
                 }
             }
             else -> {
                 Panel {
-                    for ((side, seal) in listOf(R.string.samsung_hearing_left to check.left, R.string.samsung_hearing_right to check.right)) {
-                        Row {
-                            Text(stringResource(side), Modifier.weight(1f))
-                            Text(
-                                stringResource(
-                                    when (seal) {
-                                        SealCheck.Seal.GOOD -> R.string.seal_check_good
-                                        SealCheck.Seal.FAIR -> R.string.seal_check_fair
-                                        else -> R.string.seal_check_poor
-                                    },
-                                ),
-                                style = Look.type.number,
-                                color = if (seal == SealCheck.Seal.GOOD) c.accent else c.destructive,
-                            )
-                        }
+                    val verdict = when {
+                        answers.all { it } -> R.string.seal_check_good
+                        answers.firstOrNull() == true -> R.string.seal_check_fair
+                        else -> R.string.seal_check_poor
                     }
+                    Text(stringResource(verdict), style = Look.type.heading,
+                        color = if (answers.all { it }) c.accent else c.secondaryText)
+                    Text(stringResource(R.string.seal_check_advice), style = Look.type.small, color = c.secondaryText)
                 }
-                Text(stringResource(R.string.seal_check_advice), style = Look.type.small, color = c.secondaryText)
-                AppButton(stringResource(R.string.capture_close), close, Modifier.fillMaxWidth(), primary = true)
+                AppButton(stringResource(R.string.fit_again), {
+                    player.end()
+                    answers = emptyList()
+                    started = false
+                }, Modifier.fillMaxWidth(), primary = true)
+                AppButton(stringResource(R.string.capture_close), close, Modifier.fillMaxWidth())
             }
         }
+    }
+}
+
+@Composable
+private fun combinedTipStatus(started: Boolean, step: Int): TipStatus {
+    val c = Look.colors
+    return when {
+        started && step < 2 -> TipStatus(stringResource(R.string.fit_measuring), c.accent, true)
+        started -> TipStatus(stringResource(R.string.tip_both_complete), c.accent)
+        else -> TipStatus(stringResource(R.string.fit_not_tested), c.secondaryText)
     }
 }

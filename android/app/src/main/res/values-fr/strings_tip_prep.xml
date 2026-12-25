@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tip_prep_title">Avant de commencer</string>
+    <string name="tip_prep_tone">Écoutez un son grave dans les deux écouteurs pour vérifier leur ajustement.</string>
+    <string name="tip_prep_device">Les écouteurs vérifient leur ajustement en environ 10 secondes.</string>
+    <string name="tip_prep_wear">Placez les deux écouteurs bien en place.</string>
+    <string name="tip_prep_quiet">Trouvez un endroit calme et arrêtez les autres sons.</string>
+    <string name="tip_prep_volume">Le volume des médias augmente pendant le test, puis revient à son niveau initial.</string>
+</resources>

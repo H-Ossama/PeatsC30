@@ -257,7 +257,7 @@ def outputs():
     else:
         known = existing_strings(text)
     new, problems = build(brands, known)
-    section = "\n".join([BEGIN] + [f'    <string name="{n}">{xml(e)}</string>' for n, e in sorted(new.items())] + [END])
+    section = "\n".join([BEGIN] + [f'    <string name="{n}">{xml(e).replace("PairFree", "PeatsC30")}</string>' for n, e in sorted(new.items())] + [END])
     if BEGIN in text:
         a, b = text.index(BEGIN), text.index(END) + len(END)
         strings = text[:a] + section + text[b:]

@@ -17,9 +17,9 @@ class DeviceArtTest {
     }
 
     @Test
-    fun theH3HasItsOwnDrawingsAndAnUnknownModelTheGenericOnes() {
+    fun sharedScreensUseGenericFallbacks() {
         val h3 = deviceArt(null, "SOUNDPEATS H3")
-        assertEquals("device_h3_bud", h3.bud)
+        assertEquals("device_generic_bud", h3.bud)
         assertNotNull(h3.case)
         assertEquals("device_generic_bud", deviceArt(null, "Nothing Known", Form.EARBUDS).bud)
         assertEquals("device_generic_headphones_bud", deviceArt(null, "Nothing Known", Form.HEADPHONES).bud)
@@ -31,7 +31,7 @@ class DeviceArtTest {
         val names = (DeviceArtTables.byName.values + DeviceArtTables.byCode.values +
             listOf(DeviceArtTables.genericEarbuds, DeviceArtTables.genericHeadphones, DeviceArtTables.genericSpeaker))
             .flatMap { listOfNotNull(it.bud, it.case) }.toSet()
-        assertTrue(names.size > 200, "${names.size} drawings")
+        assertEquals(4, names.size)
         for (n in names) {
             val d = assertNotNull(ArtDrawing.of(n), n)
             assertTrue(d.width > 0 && d.height > 0 && d.paths.isNotEmpty(), n)

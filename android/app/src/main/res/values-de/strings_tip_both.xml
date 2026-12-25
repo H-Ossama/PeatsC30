@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tip_both_normal">Ton in beiden Ohrhörern</string>
+    <string name="tip_both_soft">Leiserer Ton in beiden Ohrhörern</string>
+    <string name="tip_both_question">Hörst du den Ton mit beiden eingesetzten Ohrhörern deutlich?</string>
+    <string name="tip_both_complete">Abgeschlossen</string>
+</resources>

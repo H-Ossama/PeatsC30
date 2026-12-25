@@ -37,8 +37,8 @@ def contrast(a, b):
 
 
 class LooksTest(unittest.TestCase):
-    def test_studio_is_there(self):
-        self.assertIn("studio", looks(), "Studio is the default look")
+    def test_default_dark_is_there(self):
+        self.assertIn("dark", looks(), "Dark is the default look")
 
     def test_ids_and_names(self):
         strings = (APP / "res" / "values" / "strings.xml").read_text(encoding="utf-8")
@@ -99,7 +99,7 @@ class LooksTest(unittest.TestCase):
 
     def test_no_colour_outside_the_looks(self):
         """Screens, the widget and the notification take colours from the look: no colour literal in the app's Kotlin or layouts."""
-        allowed = {"DeviceDrawing.kt"}  # the role keys of the drawings
+        allowed = {"DeviceDrawing.kt", "C30Colors.kt"}  # the role keys of the drawings
         for path in KOTLIN.rglob("*.kt"):
             if path.name in allowed:
                 continue

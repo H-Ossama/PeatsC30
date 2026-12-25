@@ -116,34 +116,14 @@ class CommandTable(unittest.TestCase):
 
 
 class DeviceArt(unittest.TestCase):
-    """Every traced drawing belongs to a model in data/soundpeats/devices.json, and says where it came from."""
-
-    def test_art_files(self):
-        names = {n.lower() for d in load("devices.json")["devices"] for n in d["names"]}
-        files = sorted((HERE / "device_art" / "soundpeats").glob("*.json"))
-        self.assertTrue(files)
-        for f in files:
-            art = json.loads(f.read_text(encoding="utf-8"))
-            self.assertTrue(art["source"], f.name)
-            for n in art["names"]:
-                self.assertIn(n.lower(), names, f.name)
-            for part in ("bud", "case"):
-                value = art[part]
-                self.assertTrue(value is None or value == "generic" or isinstance(value, dict), f.name)
-            if isinstance(art["bud"], dict):
-                self.assertIn(art["bud"].get("kind", "bud"), ("bud", "hook", "clip", "headphones", "neckband"), f.name)
-
-    def test_firmware_codes_keep_soundpeats_art(self):
-        """Another brand's model code can equal a SoundPEATS firmware code (1MORE's S32); the table keeps SoundPEATS'."""
-        brands = [d.name for d in (HERE / "device_art").iterdir() if d.is_dir() and d.name != "soundpeats"]
-        kt = (HERE.parent / "android" / "app" / "src" / "main" / "kotlin" / "io" / "github" / "omegadestroyer" / "pairfree"
-              / "ui" / "DeviceArtTable.kt").read_text(encoding="utf-8")
-        by_code = kt.split("ART_BY_CODE", 1)[1].split(")\n\n", 1)[0]
-        lines = {m.group(1): m.group(2) for m in re.finditer(r'"([^"]+)" to (DeviceArt\([^)]*\))', by_code)}
-        for code in {d["firmware_code"] for d in load("devices.json")["devices"]}:
-            if code in lines:
-                for b in brands:
-                    self.assertNotIn(f"device_{b}_", lines[code], code)
+    def test_only_generic_fallback_drawings_remain(self):
+        root = HERE.parent
+        self.assertFalse((root / "assets/devices").exists() and any((root / "assets/devices").rglob("*.svg")))
+        drawables = root / "android/app/src/main/res/drawable"
+        self.assertEqual({p.name for p in drawables.glob("device_*.xml")}, {
+            "device_generic_bud.xml", "device_generic_case.xml",
+            "device_generic_headphones_bud.xml", "device_generic_speaker_bud.xml",
+        })
 
 
 class Describe(unittest.TestCase):

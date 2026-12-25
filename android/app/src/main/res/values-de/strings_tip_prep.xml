@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tip_prep_title">Vor dem Start</string>
+    <string name="tip_prep_tone">Höre einen tiefen Ton in beiden Ohrhörern, um den Sitz zu prüfen.</string>
+    <string name="tip_prep_device">Die Ohrhörer prüfen den Sitz in etwa 10 Sekunden.</string>
+    <string name="tip_prep_wear">Setze beide Ohrhörer fest ein.</string>
+    <string name="tip_prep_quiet">Suche einen ruhigen Ort und stoppe andere Audiowiedergabe.</string>
+    <string name="tip_prep_volume">Die Medienlautstärke steigt während der Prüfung und wird danach zurückgesetzt.</string>
+</resources>

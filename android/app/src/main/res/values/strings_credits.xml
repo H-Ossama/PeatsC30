@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="credit_thanks">Thank you</string>
+    <string name="credit_message">Thanks to the maintainers and contributors whose code, research and fonts helped make this app possible.</string>
+    <string name="credit_foundation">Project foundation</string>
+    <string name="credit_code">Code and libraries</string>
+    <string name="credit_references">Research and references</string>
+    <string name="credit_fonts">Fonts</string>
+</resources>

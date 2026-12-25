@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="credit_thanks">Merci</string>
+    <string name="credit_message">Merci aux responsables et contributeurs dont le code, les recherches et les polices ont rendu cette application possible.</string>
+    <string name="credit_foundation">Base du projet</string>
+    <string name="credit_code">Code et bibliothèques</string>
+    <string name="credit_references">Recherches et références</string>
+    <string name="credit_fonts">Polices</string>
+</resources>

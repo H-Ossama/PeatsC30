@@ -17,7 +17,7 @@ import io.github.omegadestroyer.pairfree.ui.theme.LookArt
 import io.github.omegadestroyer.pairfree.ui.theme.LookColors
 
 /**
- * The colours tools/gen_device_art.py writes into every device drawing. They are Studio's, and here they are names: each
+ * The colours in the generic device drawings. They are Studio's, and here they are names: each
  * stands for a role, and a drawing is shown with the look's colour for that role (docs/LOOKS.md). tools/test_looks.py
  * fails when a drawing holds a colour that is not one of these.
  */

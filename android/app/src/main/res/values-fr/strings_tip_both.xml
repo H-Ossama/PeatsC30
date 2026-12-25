@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tip_both_normal">Son dans les deux écouteurs</string>
+    <string name="tip_both_soft">Son plus faible dans les deux écouteurs</string>
+    <string name="tip_both_question">Entendez-vous clairement le son avec les deux écouteurs en place ?</string>
+    <string name="tip_both_complete">Terminé</string>
+</resources>

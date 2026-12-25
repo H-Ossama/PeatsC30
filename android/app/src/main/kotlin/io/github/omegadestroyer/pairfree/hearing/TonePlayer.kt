@@ -82,19 +82,19 @@ class TonePlayer(context: Context) {
         val frames = RATE * seconds
         val amplitude = 10.0.pow(levelDb / 20.0)
         val fade = min(FADE_FRAMES, frames / 2)
-        val samples = FloatArray(frames * 2)
+        val samples = ShortArray(frames * 2)
         for (i in 0 until frames) {
             // A short fade at each end keeps the start and stop from clicking.
             val edge = min(1.0, min(i, frames - 1 - i).toDouble() / fade)
-            val v = (amplitude * edge * sin(2 * PI * hz * i / RATE)).toFloat()
-            samples[2 * i] = if (side == RIGHT) 0f else v
-            samples[2 * i + 1] = if (side == LEFT) 0f else v
+            val v = (amplitude * edge * sin(2 * PI * hz * i / RATE) * Short.MAX_VALUE).coerceIn(-32768.0, 32767.0).toInt().toShort()
+            samples[2 * i] = if (side == RIGHT) 0 else v
+            samples[2 * i + 1] = if (side == LEFT) 0 else v
         }
         val t = AudioTrack.Builder()
             .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-            .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_FLOAT).setSampleRate(RATE).setChannelMask(AudioFormat.CHANNEL_OUT_STEREO).build())
+            .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(RATE).setChannelMask(AudioFormat.CHANNEL_OUT_STEREO).build())
             .setTransferMode(AudioTrack.MODE_STATIC)
-            .setBufferSizeInBytes(samples.size * Float.SIZE_BYTES)
+            .setBufferSizeInBytes(samples.size * Short.SIZE_BYTES)
             .build()
         t.write(samples, 0, samples.size, AudioTrack.WRITE_BLOCKING)
         if (loop) t.setLoopPoints(0, frames, -1)

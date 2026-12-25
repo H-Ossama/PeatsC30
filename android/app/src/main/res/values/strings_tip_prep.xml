@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tip_prep_title">Before you start</string>
+    <string name="tip_prep_tone">Listen to a low tone in both earbuds together to check the fit.</string>
+    <string name="tip_prep_device">The earbuds check each seal in about 10 seconds.</string>
+    <string name="tip_prep_wear">Fit both earbuds snugly.</string>
+    <string name="tip_prep_quiet">Find a quiet place and stop other audio.</string>
+    <string name="tip_prep_volume">Media volume rises during the check and returns afterwards.</string>
+</resources>
