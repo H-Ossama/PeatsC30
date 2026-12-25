@@ -28,7 +28,7 @@ Install Visual Studio Build Tools with the C++ workload and a Windows SDK, then 
 build.bat
 ```
 
-The script calls `vcvars64.bat`, compiles with `cl /std:c++20 /O2 /MT /W4`, embeds the icon and artwork with `rc`, and writes `build\PeatsC30.exe`. Adjust the `VCVARS` path at the top of `build.bat` if your Build Tools live elsewhere.
+The script calls `vcvars64.bat`, compiles with `cl /std:c++20 /O2 /MT /W4`, embeds the icon and artwork with `rc`, and writes `build\SoundBeatsC30.exe`. Adjust the `VCVARS` path at the top of `build.bat` if your Build Tools live elsewhere.
 
 To regenerate the artwork and EQ tables from the repository's web assets:
 
@@ -38,7 +38,7 @@ python tools\generate.py
 
 ## Running
 
-- Start `PeatsC30.exe` to open the control window.
+- Start `SoundBeatsC30.exe` to open the control window.
 - Start it with `--tray` to stay in the notification area only (used by autostart).
 - Starting a second instance brings the existing window to the front.
 - Closing the window hides it to the tray; **Exit** in the tray menu quits.
@@ -87,3 +87,4 @@ The app mirrors the C30 support in the Android app in this repository:
 - Frame: `FF 04 00 LEN 00 0A CMD PAYLOAD`, with GET commands `03 xx` and SET commands `03 yy`; replies arrive as `83 xx` frames (masked with `0x8000`) and are reassembled by the length byte.
 - Battery: `0306`/`0307`/`0323`. ANC mode: `0310`/`0311`. Scenes: `0324`/`0325`. Environment adaptive: `0364`. Game mode: `030E`. Multipoint: `0314`. LDAC: `0338`. Touch disable: `0312`. Custom keys: `03AA`/`03AB` (`{gesture, action}`), reset `03AC`. Prompt volume: `0319`/`0320`. Movie mode: `0327`/`0328`. Water drain: `0350`/`033E`. Find left/right: `034A`/`033A`, `034B`/`033B`.
 - SET payloads are a single value byte unless noted above. Optimistic UI updates are followed by a read-back GET after about 2.2 s to pick up what the earbuds actually applied.
+

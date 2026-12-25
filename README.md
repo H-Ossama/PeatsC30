@@ -1,54 +1,67 @@
-# PeatsC30
+# SoundBeats C30
 
-A companion app for SOUNDPEATS C30 earbuds on Android and Windows.
+An independent Android and Windows companion for SOUNDPEATS C30 earbuds.
 
 ## Features
 
 - View left, right and case battery levels.
-- Select noise control modes and available ambient settings.
-- Use EQ presets and custom equalization.
+- Change noise control modes and available ambient settings.
+- Select EQ presets or adjust a custom equalizer.
 - Manage supported touch controls, game mode, LDAC and multipoint.
-- Open the connection mini window and use the Windows tray controller.
+- Use the Android connection popup or Windows tray controller.
 
 Available controls depend on the earbuds and firmware.
 
+## Screenshots
+
+### Android
+
+![SoundBeats C30 Android home screen](docs/screenshots/soundbeats-android-home.png)
+
+### Windows
+
+| Home | Sound |
+| --- | --- |
+| ![Windows home](docs/screenshots/soundbeats-windows-home.png) | ![Windows sound](docs/screenshots/soundbeats-windows-sound.png) |
 ## Android
 
-Pair the earbuds in Android Bluetooth settings, then open the app and grant the requested Bluetooth permissions.
+Pair the C30 in Android Bluetooth settings, open SoundBeats C30 and grant the requested Bluetooth permissions.
 
-With the Android SDK and a compatible JDK installed, build a debug APK from the repository root.
+To build a debug APK with the Android SDK and a compatible JDK installed, run from the repository root.
 
 ```powershell
 Set-Location android
 .\gradlew.bat :app:assembleDebug
 ```
 
-The Android application ID is `io.github.hossama.peatsc30`. It installs separately from PairFree. Existing PairFree app data remains in PairFree.
-
-The APK is written to `android/app/build/outputs/apk/debug/` relative to the repository root.
+The APK is in `android/app/build/outputs/apk/debug/`. The application ID is `io.github.hossama.peatsc30`.
 
 ## Windows
 
-The native controller is in [desktop/c30-native](desktop/c30-native/README.md). With Visual Studio Build Tools and a Windows SDK installed, run the following from the repository root.
+Pair the C30 with Windows. Close the phone companion if it is holding the earbuds' control connection.
+
+Install Visual Studio Build Tools with the C++ workload and a Windows SDK. From the repository root, run
 
 ```powershell
 Set-Location desktop/c30-native
-.uild.bat
+.\build.bat
+.\build\SoundBeatsC30.exe
 ```
 
-Pair the earbuds with Windows first. Close the phone companion if it is holding the control connection.
+The controller runs in the notification area when its window is closed. See the [Windows guide](desktop/c30-native/README.md) for shortcuts and controls.
 
 ## Project layout
 
 | Path | Contents |
 | --- | --- |
 | `android/app` | Android interface and platform integration |
-| `android/core` | Application logic |
+| `android/core` | Shared application logic |
 | `android/protocol` | Earbud protocol implementations |
-| `desktop/c30-native` | Windows controller |
+| `desktop/c30-native` | Native Windows controller |
 | `data/looks` | App themes |
-| `docs` | Project documentation |
 
 ## License and credits
 
-This project incorporates work from PairFree and is distributed under the [GNU GPL version 3](LICENSE). See [upstream credits](docs/UPSTREAM_CREDITS.md) for attribution. SOUNDPEATS does not endorse this project.
+SoundBeats C30 was built using [PairFree](https://github.com/Omega-Destroyer/PairFree) by Omega-Destroyer and contributors as a base. The project is distributed under the [GNU GPL version 3](LICENSE). See [upstream credits](docs/UPSTREAM_CREDITS.md) for attribution.
+
+SOUNDPEATS does not endorse this independent project.
